@@ -1649,7 +1649,7 @@ internal static Dictionary<string, int> InitCHtmlElementMethodsList()
                     {
                        commonLog.LogEntry("CleanUp Canvas Context error",ex);
                     }
-
+                    
                 }
                 this.___canvasContextCurrent2D = null;
             }
@@ -4422,25 +4422,26 @@ internal static Dictionary<string, int> InitCHtmlElementMethodsList()
 				{
 					if(this.___firstChildWeakReference != null )
 					{
-						return this.___firstChildWeakReference.Target as CHtmlElement;
+						return this.___firstChildWeakReference.Target as ICHtmlElementInterface;
 					}
 					int baseChildCount = base.___childNodes.Count;
 					for(int i = 0; i < baseChildCount; i ++)
 					{
-						CHtmlElement elem = base.___childNodes[i] as CHtmlElement;
+						var elem = base.___childNodes[i] as ICHtmlElementInterface;
                         if (elem == null)
                         {
                             continue;
                         }
-						if(commonHTML.IsSystemHiddenElement(elem.___elementTagType) == false)
+                        var elemAsCHtmlElement = elem as CHtmlElement;
+                        if (commonHTML.IsSystemHiddenElement(elemAsCHtmlElement.___elementTagType) == false)
 						{
-							this.___firstChildWeakReference = new WeakReference(elem, false);
-							return elem;
+							this.___firstChildWeakReference = new WeakReference(elemAsCHtmlElement, false);
+							return elemAsCHtmlElement;
 						}
 						else
 						{
-							continue;
-						}
+                            return elem;
+                        }
 					}
 					return null;
 				}

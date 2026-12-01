@@ -1,10 +1,11 @@
 using Avalonia.Media.Immutable;
 using Avalonia.Metadata;
 using Avalonia.Platform;
+using Microsoft.ClearScript;
+using Microsoft.ClearScript.JavaScript;
 using MultiHtmlCraft.Core;
 using MultiHtmlCraft.Interfaces;
 using Newtonsoft.Json.Serialization;
-
 using NLog;
 using System;
 using System.Collections.Concurrent;
@@ -16,12 +17,11 @@ using System.Net.WebSockets;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using System.Xml.Schema;
 using static System.Net.Mime.MediaTypeNames;
-using Microsoft.ClearScript;
-using Microsoft.ClearScript.JavaScript;
 
 
 namespace MultiHtmlCraft.Core
@@ -590,7 +590,7 @@ namespace MultiHtmlCraft.Core
                     {
                         case "insertBefore":
                             {
-                                System.Diagnostics.Debug.WriteLine($"[CHtmlElement.BindInvokeMember] insertBefore called on tagName={elem.tagName}, args.Length={args.Length}");
+                                
                                 if (args.Length >= 2)
                                 {
                                     var newNode = UnwrapValue(args[0].Value) as CHtmlElement ?? args[0].Value as CHtmlElement;
@@ -657,6 +657,27 @@ namespace MultiHtmlCraft.Core
                                     try
                                     {
                                         var result = elem.removeChild(child);
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(result, typeof(object)),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+                                    catch { }
+                                }
+                                return new DynamicMetaObject(
+                                    Expression.Constant(null, typeof(object)),
+                                    BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                );
+                            }
+                        case "replaceChild":
+                            {
+                                if (args.Length >= 2)
+                                {
+                                    var child1 = UnwrapValue(args[0].Value) as CHtmlElement ?? args[0].Value as CHtmlElement;
+                                    var child2 = UnwrapValue(args[1].Value) as CHtmlElement ?? args[1].Value as CHtmlElement;
+                                    try
+                                    {
+                                        var result = elem.replaceChild(child1, child2);
                                         return new DynamicMetaObject(
                                             Expression.Constant(result, typeof(object)),
                                             BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
@@ -1123,6 +1144,16 @@ namespace MultiHtmlCraft.Core
                             var methods = CHtmlPerformance.CHtmlPerformanceMethods.Keys ?? Enumerable.Empty<string>();
                             return props.Concat(methods);
                         }
+                    case CHtmlWebSocket webSocket:
+                        {
+                            var props = CHtmlWebSocket.CHtmlWebSocketMethodList.Keys ?? Enumerable.Empty<string>();
+                            var methods = CHtmlWebSocket.CHtmlWebSocketProperties.Keys ?? Enumerable.Empty<string>();
+                            return props.Concat(methods);
+                        }
+                    case CHtmlMutationObserver mutationObserver:
+                        {
+                            return CHtmlMutationObserver.CHtmlMutationObserverMethodList.Keys ?? Enumerable.Empty<string>();
+                        }
                     case CHtmlNode node:
                         {
                             var props = CHtmlNode.CHtmlNodeProperties.Keys ?? Enumerable.Empty<string>();
@@ -1250,6 +1281,34 @@ namespace MultiHtmlCraft.Core
                                     BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
                                 );
                             }
+                        }
+                        break;
+                    case CHtmlLocationBase locationbase:
+                        {
+                            var self = locationbase;
+                            object? instanvalue = null;
+
+
+                            switch (binder.Name)
+                            {
+                                case "host":
+                                case "protocol":
+                                    {
+                                         var instancevalue = self.___getPropertyByName(binder.Name);
+
+                                        return new DynamicMetaObject(
+                                                     Expression.Constant(instancevalue),
+                                                     BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                              
+                       
+                                default:
+                                    break;
+
+
+                            }
+                        
                         }
                         break;
                     case CHtmlVideoElement videoElement:
@@ -1774,6 +1833,23 @@ namespace MultiHtmlCraft.Core
                                         return ((IDynamicMetaObjectProvider)parent).GetMetaObject(
                                             Expression.Constant(parent)
                                             );
+                                    case "firstChild":
+                                        var firstChildNode = self.GetDynamicMember(memberName);
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(firstChildNode, typeof(object)),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType),
+                                            firstChildNode
+                                        );
+                                        break;
+                                    case "lastChild":
+                                        var lastChildNode = self.GetDynamicMember(memberName);
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(lastChildNode, typeof(object)),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType),
+                                            lastChildNode
+                                        );
+                                        break;
+
                                     case "childNodes":
                                         var resChildNodes = self.GetDynamicMember(memberName);
                                         return new DynamicMetaObject(
@@ -2014,6 +2090,53 @@ namespace MultiHtmlCraft.Core
 
                                         return new DynamicMetaObject(
                                             Expression.Constant(insertBeforeDel, typeof(Func<object, object, object>)),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    case "replaceChild":
+                                        // insertBefore takes TWO arguments: replaceChild(newNode, referenceNode)
+                                        System.Diagnostics.Debug.WriteLine($"BindGetMember: replaceChild case matched for CHtmlElement {self?.tagName}");
+                                        Func<object, object, object> replaceChildDel = (object newNodeArg, object refNodeArg) =>
+                                        {
+                                            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+                                            {
+                                                System.Diagnostics.Debug.WriteLine("=====  replaceChildDel ENTERED =====");
+                                                System.Diagnostics.Debug.WriteLine($"self = {self?.tagName} ({self?.GetType().Name})");
+                                                System.Diagnostics.Debug.WriteLine($"newNodeArg type = {newNodeArg?.GetType().FullName}");
+                                                System.Diagnostics.Debug.WriteLine($"refNodeArg type = {refNodeArg?.GetType().FullName}");
+                                            }
+
+                                            try
+                                            {
+                                                var argNew = UnwrapValue(newNodeArg) ?? newNodeArg;
+                                                var argRef = UnwrapValue(refNodeArg) ?? refNodeArg;
+
+                                                System.Diagnostics.Debug.WriteLine($"After Unwrap: argNew={argNew?.GetType().FullName}, argRef={argRef?.GetType().FullName}");
+
+                                                if (argNew is CHtmlElement newEl)
+                                                {
+                                                    System.Diagnostics.Debug.WriteLine("Calling self.insertBefore(newEl, ...)");
+                                                    if (argRef is CHtmlElement refEl && argRef is CHtmlElement)
+                                                    {
+                                                        return self.replaceChild(newEl, refEl);
+                                                    }
+                                                    if (argRef == null)
+                                                    {
+                                                        return self.replaceChild(newEl, null);
+                                                    }
+                                                }
+
+                                                System.Diagnostics.Debug.WriteLine("Falling back to SafeInvoke");
+                                                return SafeInvoke(self, "insertBefore", new object[] { argNew, argRef });
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                System.Diagnostics.Debug.WriteLine($"insertBeforeDel EXCEPTION: {ex}");
+                                                return null;
+                                            }
+                                        };
+
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(replaceChildDel, typeof(Func<object, object, object>)),
                                             BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
                                         );
 
@@ -2330,10 +2453,10 @@ namespace MultiHtmlCraft.Core
                                                     var unwrapped = UnwrapValue(selectorArg) ?? selectorArg;
                                                     var selector = unwrapped?.ToString() ?? "*";
 
-                                                    // 内部コレクションを取得
+                                                    
                                                     var rawResult = self.querySelectorAll(selector);
 
-                                                    // 必ず C# の配列（CHtmlElement[]）に変換して返す
+                                                    
                                                     if (rawResult is System.Collections.IEnumerable enumerable)
                                                     {
                                                         var list = new System.Collections.Generic.List<CHtmlElement>();
@@ -2344,7 +2467,7 @@ namespace MultiHtmlCraft.Core
                                                                 list.Add(elem);
                                                             }
                                                         }
-                                                        return list.ToArray(); // ★ここで配列を返すと、JS側で [0] が完全に機能するようになります
+                                                        return list.ToArray(); 
                                                     }
 
                                                     return new CHtmlElement[0];
@@ -2440,6 +2563,18 @@ namespace MultiHtmlCraft.Core
                                                     BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
                                                 );
                                             };
+                                            break;
+                                        case "json":
+                                            {
+                                                Func<object> jsonInvoker = () => self.json();
+
+                                                return new DynamicMetaObject(
+                                                    Expression.Constant(jsonInvoker),
+                                                    BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                                );
+                                            }
+                                            ;
+                                            break;
                                         default:
                                             break;
                                     }
@@ -2469,6 +2604,75 @@ namespace MultiHtmlCraft.Core
                             return new DynamicMetaObject(Expression.Constant(res, typeof(object)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                         }
                      break;
+                    case CHtmlMutationObserver mutationObserver:
+                        {
+                            var self = mutationObserver;
+
+                            switch (binder.Name)
+                            {
+                                case "observe":
+                                    {
+                                        Action<object?, object?> observeAction = (___node, ___option) =>
+                                        {
+                                            System.Diagnostics.Debug.WriteLine(
+                                                $"[observe] node={___node?.GetType().FullName ?? "null"}, option={___option?.GetType().FullName ?? "null"}"
+                                            );
+
+                                            if (___node is not CHtmlNode targetNode)
+                                            {
+                                                System.Diagnostics.Debug.WriteLine("[observe] targetNode is null or not CHtmlNode");
+                                                return;
+                                            }
+
+                                            string? mutationOption = commonHTML.GetStringValue(___option);
+                                            self.observe(targetNode, mutationOption);
+                                        };
+
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(observeAction, typeof(Action<object?, object?>)),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+
+                                case "disconnect":
+                                    {
+                                        Action disconnectAction = () =>
+                                        {
+                                            self.disconnect();
+                                        };
+
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(disconnectAction, typeof(Action)),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+
+                                case "takeRecords":
+                                    {
+                                        
+                                        Func<object?> takeRecordsFunc = () =>
+                                        {
+                                            return self.takeRecords();
+                                        };
+
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(takeRecordsFunc, typeof(Func<object?>)),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+
+                                default:
+                                    break;
+                            }
+
+                            var res = self.GetDynamicMember(binder.Name);
+                            return new DynamicMetaObject(
+                                Expression.Constant(res, typeof(object)),
+                                BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                            );
+                          
+                        }
+                        break;
                     
 
                     case CHtmlCollection collection:
@@ -2607,7 +2811,183 @@ namespace MultiHtmlCraft.Core
 
                             return base.BindGetMember(binder);
                         }
+                    case CHtmlWebSocket webSocket:
+                        {
+                            var self = webSocket;
+                            if(CHtmlWebSocket.CHtmlWebSocketMethodList.ContainsKey(binder.Name))
+                            {
+                                switch (binder.Name)
+                                {
+                                    case "send":
+                                        {
+                                            Action<object> webSocketSendDel = (dataObj) =>
+                                            {
+                                                try
+                                                {
+                                                    object? unwrapped = UnwrapValue(dataObj);
+                                                    if (unwrapped is null)
+                                                    {
+                                                        return;
+                                                    }
 
+                                                    if (unwrapped is string text)
+                                                    {
+                                                        _ = Task.Run(() => self.SendTextAsync(text, CancellationToken.None));
+                                                    }
+                                                    else if (unwrapped is byte[] bytes)
+                                                    {
+                                                        _ = Task.Run(() => self.SendBinaryAsync(bytes, CancellationToken.None));
+                                                    }
+                                                    else if (unwrapped is ArraySegment<byte> segment)
+                                                    {
+                                                        _ = Task.Run(() => self.SendBinaryAsync(segment.ToArray(), CancellationToken.None));
+                                                    }
+                                                    else
+                                                    {
+                                                        
+                                                        string fallbackText = unwrapped.ToString() ?? string.Empty;
+                                                        _ = Task.Run(() => self.SendTextAsync(fallbackText, CancellationToken.None));
+                                                    }
+                                                }
+                                                catch (Exception ex)
+                                                {
+                                                    if (commonLog.LoggingEnabled)
+                                                    {
+                                                        commonLog.LogEntry("WebSocket send() delegate exception: {0}", ex.Message);
+                                                    }
+                                                }
+                                            };
+
+                                            return new DynamicMetaObject(
+                                                Expression.Convert(
+                                                    Expression.Constant(webSocketSendDel),
+                                                    typeof(object)
+                                                ),
+                                                BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                            );
+                                        }
+                                        break;
+                                    case "close":
+                                        {
+                                            Action<object, object> webSocketCloseDel = (nameValue, reason) =>
+                                            {
+                                                try
+                                                {
+
+                                                    string nameStr = UnwrapValue(nameValue)?.ToString() ?? string.Empty;
+                                                    var closeReason = reason;
+                                                    // object optionsArg = args.Length >= 3 ? args[2] : null;
+                                                    if (!string.IsNullOrEmpty(nameStr))
+                                                    {
+                                                        self.close((string)nameStr, closeReason);
+                                                    }
+
+                                                }
+                                                catch (Exception ex)
+                                                {
+                                                    if (commonLog.LoggingEnabled) commonLog.LogEntry("WebSocket close() delegate exception: {0}", ex.Message);
+                                                }
+
+                                            };
+                                            return new DynamicMetaObject(
+                                           Expression.Convert(
+                                               Expression.Constant(webSocketCloseDel),
+                                               typeof(object)
+                                           ),
+                                           BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                        }
+                                        break;
+                                    case "addEventListener":
+
+                                        Action<object, object> addEventListenerDel = (nameValue, funcObj) =>
+                                        {
+                                            try
+                                            {
+
+                                                string nameStr = UnwrapValue(nameValue)?.ToString() ?? string.Empty;
+                                                var handler = funcObj;
+                                                // object optionsArg = args.Length >= 3 ? args[2] : null;
+                                                if (!string.IsNullOrEmpty(nameStr))
+                                                {
+                                                    self.addEventListener((string)nameStr, handler);
+                                                }
+
+                                            }
+                                            catch (Exception ex)
+                                            {
+                                                if (commonLog.LoggingEnabled) commonLog.LogEntry("addEventListener delegate exception: {0}", ex.Message);
+                                            }
+
+                                        };
+                                        return new DynamicMetaObject(
+                                           Expression.Convert(
+                                               Expression.Constant(addEventListenerDel),
+                                               typeof(object)
+                                           ),
+                                           BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                        break;
+                                    case "removeEventListener":
+                                        {
+
+                                            Action<object, object> removeEventListenerDel = (nameValue, funcObj) =>
+                                            {
+                                                try
+                                                {
+
+                                                    string nameStr = UnwrapValue(nameValue)?.ToString() ?? string.Empty;
+                                                    var handler = funcObj;
+                                                    // object optionsArg = args.Length >= 3 ? args[2] : null;
+                                                    if (!string.IsNullOrEmpty(nameStr))
+                                                    {
+                                                        self.removeEventListener((string)nameStr, handler);
+                                                    }
+
+                                                }
+                                                catch (Exception ex)
+                                                {
+                                                    if (commonLog.LoggingEnabled) commonLog.LogEntry("removeEventListener delegate exception: {0}", ex.Message);
+                                                }
+
+                                            };
+                                            return new DynamicMetaObject(
+                                            Expression.Convert(
+                                                Expression.Constant(removeEventListenerDel),
+                                                typeof(object)
+                                            ),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                         );
+                                        }
+                                        break;
+                                    case "dispatchEvent":
+                                        {
+                                            if(commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+                                            {
+                                                commonLog.LogEntry($"TODO {self} dispatchevent is called, but no return object now");
+                                            }
+
+                                            
+                                        }
+                                
+                                        break;
+                                }
+
+                            } else if (CHtmlWebSocket.CHtmlWebSocketProperties.ContainsKey(binder.Name))
+                            {
+                                switch(binder.Name)
+                                {
+                                    default:
+                                        break;
+                                }
+                                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+                                {
+                                    commonLog.LogEntry($"WebSocket TODO {self} {binder.Name} property is called...");
+                                }
+                            }
+
+                        }
+                        break;
 
                     case CHtmlDocument document:
                         {
@@ -2623,9 +3003,9 @@ namespace MultiHtmlCraft.Core
                             // document.body.appendChild (which must resolve as a callable Func, not a CLR method).
                             if (binder.Name == "body" || binder.Name == "BODY")
                             {
-                                var bodyEl = self.body as IDynamicMetaObjectProvider;
+                                var bodyEl = self.body as CHtmlElement;
                                 return new DynamicMetaObject(
-                                    Expression.Constant(bodyEl, typeof(IDynamicMetaObjectProvider)),
+                                    Expression.Constant(bodyEl, typeof(CHtmlElement)),
                                     BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType),
                                     bodyEl
                                 );
