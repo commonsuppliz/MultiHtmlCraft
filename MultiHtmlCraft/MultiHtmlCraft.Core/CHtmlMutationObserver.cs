@@ -1,14 +1,18 @@
 using Microsoft.ClearScript;
 using MultiHtmlCraft.Interfaces;
+using Newtonsoft.Json.Linq;
 using NiL.JS;
 using NLog.Targets;
 using System;
+using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Reflection;
 using System.Threading;
+using System.Xml.Linq;
 
 namespace MultiHtmlCraft.Core
 {
@@ -113,6 +117,51 @@ namespace MultiHtmlCraft.Core
                 CHtmlMutationObserverDispatcher.Register(target, this, options);
             }
         }
+        private static object? TryGetJsProperty(ScriptObject so, string name)
+        {
+            try
+            {
+                dynamic d = so;
+                object? val = name switch
+                {
+                    "childList" => d.childList,
+                    "attributes" => d.attributes,
+                    "characterData" => d.characterData,
+                    "subtree" => d.subtree,
+                    "attributeOldValue" => d.attributeOldValue,
+                    "characterDataOldValue" => d.characterDataOldValue,
+                    "attributeFilter" => d.attributeFilter,
+                    _ => null
+                };
+
+                if (val is not null and not Microsoft.ClearScript.Undefined)
+                {
+                    return val;
+                }
+            }
+            catch
+            {
+                // dynamic 取得で例外が出た場合は GetProperty へフォールバック
+            }
+
+            try
+            {
+                if (so.PropertyNames != null && so.PropertyNames.Contains(name))
+                {
+                    var pVal = so.GetProperty(name);
+                    if (pVal is not null and not Microsoft.ClearScript.Undefined)
+                    {
+                        return pVal;
+                    }
+                }
+            }
+            catch
+            {
+                // 無視
+            }
+
+            return null;
+        }
 
         public void observe(object target, object? options)
         {
@@ -123,39 +172,185 @@ namespace MultiHtmlCraft.Core
             if (target is CHtmlNode node)
             {
                 var init = ConvertOptions(options);
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+                {
+                    commonLog.LogEntry($"[MutationObserver ConvertOptions] childList={init.childList}, " +
+                        $"attributes={init.attributes}, " +
+                        $"characterData={init.characterData}, " +
+                        $"subtree={init.subtree}, " +
+                        $"attributeOldValue={init.attributeOldValue}, " +
+                        $"characterDataOldValue={init.characterDataOldValue}, " +
+                        $"attributeFilter={(init.attributeFilter is null ? "null" : "[" + string.Join(", ", init.attributeFilter) + "]")}"
+                    );
+                };
+
+
                 ___observe_inner(node, init);
             }
         }
-
-        private static CHtmlMutationObserverInit ConvertOptions(object options)
+        static bool ToBoolSafe(object? val)
         {
-            var init = new CHtmlMutationObserverInit();
-            if (options is ScriptObject so)
+            if (val is null || val is Undefined || val == DBNull.Value)
+                return false;
+            if (val is bool b)
+                return b;
+            return Convert.ToBoolean(val);
+        }
+
+        /// <summary>
+        ///             /
+        ///    target = { Microsoft.ClearScript.V8.V8ScriptItem.V8ScriptObject}
+        ///  System.Collections.Generic.IDictionary<string, object>.Keys = Count = 6
+        ///   System.Collections.Generic.IDictionary<string, object>.Values = Count = 6
+        ///
+        /// </summary>
+        /// <param name="target"></param>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public static object? ReadPropertyByMethod(object? target, string name)
+        {
+            if (target is null)
             {
-                bool GetBool(string name) => so.PropertyNames.Contains(name) && Convert.ToBoolean(so.GetProperty(name));
-                init.childList = GetBool("childList");
-                init.attributes = GetBool("attributes");
-                init.characterData = GetBool("characterData");
-                init.subtree = GetBool("subtree");
-                init.attributeOldValue = GetBool("attributeOldValue");
-                init.characterDataOldValue = GetBool("characterDataOldValue");
-                if (so.PropertyNames.Contains("attributeFilter"))
+                return null;
+            }
+
+            var type = target.GetType();
+
+            // 1. 通常の公開インスタンスプロパティ
+            var prop = type.GetProperty(name, BindingFlags.NonPublic | BindingFlags.Instance);
+            if (prop is not null)
+            {
+                return prop.GetValue(target);
+            }
+
+            // 2. 非ジェネリック IDictionary（V8ScriptObject などで実装されるケース）
+            if (target is IDictionary)
+            {
+                var nonGenProp = typeof(IDictionary).GetProperty(name, BindingFlags.NonPublic | BindingFlags.Instance);
+                if (nonGenProp is not null)
                 {
-                    var af = so.GetProperty("attributeFilter");
-                    if (af is ScriptObject afSo)
-                    {
-                        var list = new List<string>();
-                        foreach (var pn in afSo.PropertyNames)
-                        {
-                            var v = afSo.GetProperty(pn)?.ToString();
-                            if (v != null) list.Add(v);
-                        }
-                        init.attributeFilter = list.ToArray();
-                    }
+                    return nonGenProp.GetValue(target);
                 }
             }
+
+            // 3. ジェネリック IDictionary<string, object>
+            var genericDictType = typeof(IDictionary<string, object>);
+            if (genericDictType.IsInstanceOfType(target))
+            {
+                var genProp = genericDictType.GetProperty(name, BindingFlags.Public | BindingFlags.Instance);
+                if (genProp is not null)
+                {
+                    return genProp.GetValue(target);
+                }
+            }
+
+            return null;
+        }
+        private static bool ConvertToBoolFlag(object? raw)
+        {
+            if (raw is null || raw is Microsoft.ClearScript.Undefined)
+            {
+                return false;
+            }
+            if (raw is bool b)
+            {
+                return b;
+            }
+            if (raw is string s)
+            {
+                if (bool.TryParse(s, out bool parsed)) return parsed;
+                if (s == "1") return true;
+                if (s == "0") return false;
+            }
+
+            try
+            {
+                return Convert.ToBoolean(raw);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        internal static CHtmlMutationObserverInit ConvertOptions(object? options)
+        {
+            var init = new CHtmlMutationObserverInit();
+            if (options is null || options is Microsoft.ClearScript.Undefined)
+            {
+                return init;
+
+            }
+
+            try
+            {
+                init.childList = ConvertToBoolFlag(ReadPropertyByMethod(options, "childList"));
+                init.attributes = ConvertToBoolFlag(ReadPropertyByMethod(options, "attributes"));
+                init.characterData = ConvertToBoolFlag(ReadPropertyByMethod(options, "characterData"));
+                init.subtree = ConvertToBoolFlag(ReadPropertyByMethod(options, "subtree"));
+                init.attributeOldValue = ConvertToBoolFlag(ReadPropertyByMethod(options, "attributeOldValue"));
+                init.characterDataOldValue = ConvertToBoolFlag(ReadPropertyByMethod(options, "characterDataOldValue"));
+
+                var afRaw = ReadPropertyByMethod(options, "attributeFilter");
+                if (afRaw is not null && afRaw is not Microsoft.ClearScript.Undefined)
+                {
+                    var list = new List<string>();
+                    var lenRaw = ReadPropertyByMethod(afRaw, "length");
+                    if (lenRaw != null && lenRaw is not Microsoft.ClearScript.Undefined &&
+                        int.TryParse(lenRaw.ToString(), out int len) && len > 0)
+                    {
+                        var getPropInt = afRaw.GetType().GetMethod("GetProperty", new[] { typeof(int) });
+                        if (getPropInt != null)
+                        {
+                            for (int i = 0; i < len; i++)
+                            {
+                                var item = getPropInt.Invoke(afRaw, new object[] { i });
+                                if (item != null && item is not Microsoft.ClearScript.Undefined)
+                                {
+                                    list.Add(item.ToString()!);
+                                }
+                            }
+                        }
+                    }
+                    init.attributeFilter = list.ToArray();
+                }
+            }
+            catch { }
+
             return init;
         }
+        private static bool ConvertToBoolOption(object? raw)
+        {
+            if (raw is null or Microsoft.ClearScript.Undefined)
+            {
+                return false;
+            }
+
+            if (raw is bool b)
+            {
+                return b;
+            }
+
+            if (raw is string s)
+            {
+                if (bool.TryParse(s, out bool parsed))
+                {
+                    return parsed;
+                }
+                if (s == "1") return true;
+                if (s == "0") return false;
+            }
+
+            try
+            {
+                return Convert.ToBoolean(raw);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
 
         private void ____disconnect_inner()
         {

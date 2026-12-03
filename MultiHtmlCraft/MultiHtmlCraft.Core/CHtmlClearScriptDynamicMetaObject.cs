@@ -2615,17 +2615,21 @@ namespace MultiHtmlCraft.Core
                                         Action<object?, object?> observeAction = (___node, ___option) =>
                                         {
                                             System.Diagnostics.Debug.WriteLine(
-                                                $"[observe] node={___node?.GetType().FullName ?? "null"}, option={___option?.GetType().FullName ?? "null"}"
+                                                $"[observeAction EXEC] node={___node?.GetType().FullName ?? "null"}, option={___option?.GetType().FullName ?? "null"}, optVal={___option}"
                                             );
 
                                             if (___node is not CHtmlNode targetNode)
                                             {
-                                                System.Diagnostics.Debug.WriteLine("[observe] targetNode is null or not CHtmlNode");
+                                                System.Diagnostics.Debug.WriteLine("[observeAction] ___node is not CHtmlNode");
                                                 return;
                                             }
 
-                                            string? mutationOption = commonHTML.GetStringValue(___option);
-                                            self.observe(targetNode, mutationOption);
+                                            var init = CHtmlMutationObserver.ConvertOptions(___option);
+                                            System.Diagnostics.Debug.WriteLine(
+                                                $"[observeAction INIT] childList={init.childList}, attributes={init.attributes}, characterData={init.characterData}, subtree={init.subtree}"
+                                            );
+
+                                            self.observe(targetNode, init);
                                         };
 
                                         return new DynamicMetaObject(

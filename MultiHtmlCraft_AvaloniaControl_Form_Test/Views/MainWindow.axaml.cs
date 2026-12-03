@@ -152,7 +152,7 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 //txt.Text = "http://localhost/jstest/ElementGetBouncingRestTest1.html";// getElementById Bouncing Rest Test 1 OK
                 //txt.Text = "http://localhost/jstest/DOMPerserTest1.html";// DomParserTest
                 //txt.Text = "http://localhost:18080/jstest/WebSocketTest1.html";
-                txt.Text = "http://localhost/jstest/MutationObserverTest1.html"; // MutationObervertst 1
+                txt.Text = "http://localhost/jstest/MutationObserverTest2.html"; // MutationObervertst 1
             }
 
             if (btnGo != null && txt != null && _multiView != null)
