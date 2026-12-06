@@ -26,7 +26,7 @@ namespace MultiHtmlCraft.Core
         }
     }
 
-    public class CHtmlMutationObserverInit
+    public class CHtmlMutationObserverOptions
     {
         public bool childList { get; set; }
         public bool attributes { get; set; }
@@ -35,6 +35,21 @@ namespace MultiHtmlCraft.Core
         public bool attributeOldValue { get; set; }
         public bool characterDataOldValue { get; set; }
         public string[]? attributeFilter { get; set; }
+        public CHtmlMutationObserverOptions Clone()
+        {
+            return new CHtmlMutationObserverOptions
+            {
+                childList = childList,
+                attributes = attributes,
+                characterData = characterData,
+                subtree = subtree,
+                attributeOldValue = attributeOldValue,
+                characterDataOldValue = characterDataOldValue,
+                attributeFilter = attributeFilter != null
+                ? new string[](attributeFilter, StringComparer.Ordinal)
+                : null
+            };
+        }
     }
 }
 

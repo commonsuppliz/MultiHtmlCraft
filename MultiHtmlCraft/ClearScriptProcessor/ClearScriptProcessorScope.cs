@@ -1134,7 +1134,7 @@ namespace ClearScriptProcessor
     "Blob", "File", "MutationObserver", "ImageData", "TextDecoder",
     "TextEncoder", "URL", "FormData", "CustomEvent", "Event",
     "MouseEvent", "KeyboardEvent", "TouchEvent", "MessageEvent",
-    "Worker", "SharedWorker", "SpeechSynthesisUtterance", "SpeechRecognition", "MessageChannel"
+    "Worker", "SharedWorker", "SpeechSynthesisUtterance", "SpeechRecognition", "MessageChannel", "MessagePort", "Message"
 };
                 engine.AddHostObject("_classNames", classNames);
   

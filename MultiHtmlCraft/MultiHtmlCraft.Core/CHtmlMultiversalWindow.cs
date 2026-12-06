@@ -48,6 +48,8 @@ namespace MultiHtmlCraft.Core
         internal static readonly Dictionary<string, int> CHtmlMultiversalWindowProperties = InitializeCHtmlMultiversalWindowProperties();
         internal static readonly Dictionary<string, int> CHtmlMultiversalWindowMethods = InitializeCHtmlMultiversalWindowMethods();
 
+        internal static readonly Dictionary<string, int> CHtmlMultiversalWindow___createObjectCallableObjectClassNames = InitializeCHtmlMultiversalWindow___createObjectCallableObjectClassNames();
+
         private static Dictionary<string, int> InitializeCHtmlMultiversalWindowProperties()
         {
             try
@@ -163,6 +165,40 @@ namespace MultiHtmlCraft.Core
                 }
             }
             return new Dictionary<string, int>();
+        }
+        internal static Dictionary<string, int> InitializeCHtmlMultiversalWindow___createObjectCallableObjectClassNames()
+        {
+            var list = new Dictionary<string, int>();
+            list["Image"] = 0;
+            list["Video"] = 1;
+            list["Audio"] = 2;
+            list["XMLHttpRequest"] = 3;
+            list["DOMParser"] = 4;
+            list["MessageChannel"] = 5;
+            list["MessagePort"] = 5;
+            list["MessageEvent"] = 5;
+            list["Message"] = 6;
+            list["Blob"] = 7;
+            list["FileReader"] = 8;
+            list["MutationObserver"] = 9;
+            list["Canvas"] = 10;
+            list["Option"] = 11;
+            list["File"] = 12;
+            list["TextDecoder"] = 13;
+            list["TextEncoder"] = 14;
+            list["URL"] = 15;
+            list["FormData"] = 16;
+            list["CustomEvent"] = 17;
+            list["Event"] = 18;
+            list["MouseEvent"] = 19;
+            list["KeyboardEvent"] = 20;
+            list["TouchEvent"] = 20;
+            list["Worker"] = 21;
+            list["SharedWorker"] = 22;
+            list["SpeechSynthesisUtterance"] = 23;
+            list["SpeechRecognition"] = 24;
+            return list;
+
         }
 
         private static HttpClient? ___httpClient = null;
@@ -5958,7 +5994,7 @@ s               else
                     }
                     if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
                     {
-                        commonLog.LogEntry("MultiversalWindow.___createObject({0}) will create Element as \"{1}\"", ___instanceName, ___mutationObserver);
+                        commonLog.LogEntry("MultiversalWindow.___createObject({0}) will create MutationObserver as \"{1}\"", ___instanceName, ___mutationObserver);
                     }
                     return ___mutationObserver;
                 #endregion

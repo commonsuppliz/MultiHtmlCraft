@@ -2,6 +2,7 @@ using Microsoft.ClearScript;
 using MultiHtmlCraft.Interfaces;
 using Newtonsoft.Json.Linq;
 using NiL.JS;
+using NiL.JS.Statements;
 using NLog.Targets;
 using System;
 using System.Collections;
@@ -40,7 +41,7 @@ namespace MultiHtmlCraft.Core
 
         private readonly List<CHtmlMutationObserverRecord> _queue = new();
         private readonly object _queueLock = new();
-        private record Registration(CHtmlNode Target, CHtmlMutationObserverInit Options);
+        private record Registration(CHtmlNode Target, CHtmlMutationObserverOptions Options);
         private readonly List<Registration> _registrations = new();
 
         private readonly CHtmlMutationCallback _callback; // internal delivery delegate
@@ -107,7 +108,7 @@ namespace MultiHtmlCraft.Core
             catch { }
         }
 
-        private  void ___observe_inner(CHtmlNode target, CHtmlMutationObserverInit options)
+        private  void ___observe_inner(CHtmlNode target, CHtmlMutationObserverOptions options)
         {
             if (target == null) throw new ArgumentNullException(nameof(target));
             if (options == null) throw new ArgumentNullException(nameof(options));
@@ -273,51 +274,109 @@ namespace MultiHtmlCraft.Core
             }
         }
 
-        internal static CHtmlMutationObserverInit ConvertOptions(object? options)
+        internal static CHtmlMutationObserverOptions ConvertOptions(object? options)
         {
-            var init = new CHtmlMutationObserverInit();
+            var init = new CHtmlMutationObserverOptions();
             if (options is null || options is Microsoft.ClearScript.Undefined)
             {
                 return init;
 
             }
-
             try
             {
-                init.childList = ConvertToBoolFlag(ReadPropertyByMethod(options, "childList"));
-                init.attributes = ConvertToBoolFlag(ReadPropertyByMethod(options, "attributes"));
-                init.characterData = ConvertToBoolFlag(ReadPropertyByMethod(options, "characterData"));
-                init.subtree = ConvertToBoolFlag(ReadPropertyByMethod(options, "subtree"));
-                init.attributeOldValue = ConvertToBoolFlag(ReadPropertyByMethod(options, "attributeOldValue"));
-                init.characterDataOldValue = ConvertToBoolFlag(ReadPropertyByMethod(options, "characterDataOldValue"));
-
-                var afRaw = ReadPropertyByMethod(options, "attributeFilter");
-                if (afRaw is not null && afRaw is not Microsoft.ClearScript.Undefined)
+                dynamic dynaOption = options as DynamicObject;
+                try
                 {
-                    var list = new List<string>();
-                    var lenRaw = ReadPropertyByMethod(afRaw, "length");
-                    if (lenRaw != null && lenRaw is not Microsoft.ClearScript.Undefined &&
-                        int.TryParse(lenRaw.ToString(), out int len) && len > 0)
+                    if (dynaOption.childList is not null)
                     {
-                        var getPropInt = afRaw.GetType().GetMethod("GetProperty", new[] { typeof(int) });
-                        if (getPropInt != null)
+                        
+
+                        init.childList = (bool)dynaOption.childList;
+                    }
+                }
+                catch { }
+                try
+                {
+                    if(dynaOption.attributes is not null)
+                    {
+                        init.attributes = (bool)dynaOption.attributes;
+                    }
+                   
+                }
+                catch { }
+                try
+                {
+                    if (dynaOption.characterData is not null)
+                    {
+                        init.characterData = (bool)dynaOption.characterData;
+                    }
+                }
+                catch { }
+                try
+                {
+                    if (dynaOption.subtree is not null)
+                    {
+                        init.subtree = (bool)dynaOption.subtree;
+                    }
+                }
+                catch { }
+                try
+                {
+                    if(dynaOption.characterDataOldValue is not null)
+                    {
+                        init.characterDataOldValue = (bool)dynaOption.characterDataOldValue;
+                    }
+                  
+                }
+                catch { }
+                try
+                {
+                    if(dynaOption.attributeOldValue is not null)
+                    {
+                        init.attributeOldValue = (bool)dynaOption.attributeOldValue;
+                    }
+                }
+                catch { }
+                dynamic objAttributeFilter = dynaOption.attributeFilter;
+
+
+                if (objAttributeFilter != null)
+                {
+                    try
+                    {
+
+
+                        if (objAttributeFilter is IEnumerable enumerable)
                         {
-                            for (int i = 0; i < len; i++)
+                            var list = new List<string>();
+                            foreach (var item in enumerable)
                             {
-                                var item = getPropInt.Invoke(afRaw, new object[] { i });
                                 if (item != null && item is not Microsoft.ClearScript.Undefined)
                                 {
                                     list.Add(item.ToString()!);
                                 }
                             }
+                            init.attributeFilter = list.ToArray();
                         }
                     }
-                    init.attributeFilter = list.ToArray();
+                    catch (Exception ex)
+                    {
+                        if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+                        {
+                            commonLog.LogEntry($"[MutationObserver ConvertOptions] attributeFilter conversion failed: {ex}");
+                        }
+                    }
                 }
             }
-            catch { }
-
+            catch (Exception ex)
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+                {
+                    commonLog.LogEntry($"[MutationObserver ConvertOptions] init has error: {ex}");
+                }
+            }
             return init;
+
         }
         private static bool ConvertToBoolOption(object? raw)
         {
@@ -601,8 +660,8 @@ namespace MultiHtmlCraft.Core
         private class ObserverRegistration
         {
             public WeakReference<CHtmlMutationObserver> Observer { get; }
-            public CHtmlMutationObserverInit Options { get; }
-            public ObserverRegistration(CHtmlMutationObserver observer, CHtmlMutationObserverInit options)
+            public CHtmlMutationObserverOptions Options { get; }
+            public ObserverRegistration(CHtmlMutationObserver observer, CHtmlMutationObserverOptions options)
             { Observer = new WeakReference<CHtmlMutationObserver>(observer); Options = options; }
         }
 
@@ -611,7 +670,7 @@ namespace MultiHtmlCraft.Core
 
         public static CHtmlMutationObserver Create(CHtmlMutationObserver _observer, CHtmlMutationObserver.CHtmlMutationCallback callback) => new(callback);
 
-        internal static void Register(CHtmlNode target, CHtmlMutationObserver observer, CHtmlMutationObserverInit options)
+        internal static void Register(CHtmlNode target, CHtmlMutationObserver observer, CHtmlMutationObserverOptions options)
         {
             var list = _map.GetOrAdd(target, _ => new List<ObserverRegistration>());
             lock (list) { list.Add(new ObserverRegistration(observer, options)); }
@@ -669,7 +728,7 @@ namespace MultiHtmlCraft.Core
         }
 
 
-        private static void Dispatch(CHtmlNode target, Func<CHtmlMutationObserverInit, bool> filter, Func<CHtmlMutationObserverRecord> recordFactory)
+        private static void Dispatch(CHtmlNode target, Func<CHtmlMutationObserverOptions, bool> filter, Func<CHtmlMutationObserverRecord> recordFactory)
         {
             if (!_map.TryGetValue(target, out var list)) return;
             List<CHtmlMutationObserver> observers = new();

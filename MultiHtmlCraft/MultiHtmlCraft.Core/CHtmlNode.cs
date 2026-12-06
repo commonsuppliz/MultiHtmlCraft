@@ -13,9 +13,42 @@ namespace MultiHtmlCraft.Core
     {
         public static readonly Dictionary<string, int> CHtmlNodeProperties = createCHtmNodePropertyNames();
 
+        private readonly List<CHtmlMutationObserverRegistration> _mutationRegistrations = new();
+
+        public IReadOnlyList<CHtmlMutationObserverRegistration> MutationRegistrations => _mutationRegistrations;
 
 
-          
+        internal void UpsertMutationRegistration(CHtmlMutationObserver observer, CHtmlMutationObserverOptions options)
+        {
+            
+            for (int i = 0; i < _mutationRegistrations.Count; i++)
+            {
+                if (ReferenceEquals(_mutationRegistrations[i].Observer, observer))
+                {
+                    _mutationRegistrations[i].Options = options.Clone();
+                    return;
+                }
+            }
+
+            _mutationRegistrations.Add(new CHtmlMutationObserverRegistration
+            {
+                Observer = observer,
+                Target = this,
+                Options = options.Clone()
+            });
+        }
+
+        internal void RemoveMutationRegistration(CHtmlMutationObserver observer)
+        {
+            for (int i = _mutationRegistrations.Count - 1; i >= 0; i--)
+            {
+                if (ReferenceEquals(_mutationRegistrations[i].Observer, observer))
+                {
+                    _mutationRegistrations.RemoveAt(i);
+                }
+            }
+        }
+
         internal IMutilversalObjectType ___multiversalClassType = IMutilversalObjectType.Node;
         internal string ___multiversalClassTypeString = null;
         internal bool ___IsPrototype = false;
