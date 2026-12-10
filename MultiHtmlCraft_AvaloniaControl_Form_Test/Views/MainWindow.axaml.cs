@@ -59,7 +59,7 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 //txt.Text = "http://localhost/canvas/CanvasClipTest1.html";// Canvas Clip Test OK
                 //txt.Text = "http://localhost/jstest/SetTimeoutTest1.html";// SetTimeout Test OK
                 //  txt.Text= "http://localhost/canvas/RequestAnimationFrameRGBATest1.html";//
-                //txt.Text = "http://localhost/phoria.js-master/test3_noGUI.html";
+                // txt.Text = "http://localhost/phoria.js-master/test3_noGUI.html";
                 // txt.Text = "http://localhost/phoria.js-master/test1d_nogui.html";
                 // txt.Text ="http://localhost/canvas/jagarikin/angelic_weapon.html";// Angelic Weapon Test by jagarikin HSLA
                 //txt.Text ="http://localhost/canvas/jagarikin/angelic_weapon_RGBA.html";// Angelic Weapon Test by jagarikin RGBA
@@ -86,7 +86,7 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 // txt.Text = "http://localhost/canvas/CanvasBackBufferTest3.html";// Canvas Back Buffer Test 3 OK
 
 
-                txt.Text = "http://localhost/mariohtml5-master/minTest_NonJquery.html"; // Mario HTML5 Test Non JQuery Test 
+                ///txt.Text = "http://localhost/mariohtml5-master/minTest_NonJquery.html"; // Mario HTML5 Test Non JQuery Test 
 
 
                 //txt.Text = "https://www.joshuakgoldberg.com/FullScreenMario/Source/"; // Canvas Fill Style Test OKÅEìÔΩÅE
@@ -152,9 +152,16 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 //txt.Text = "http://localhost/jstest/ElementGetBouncingRestTest1.html";// getElementById Bouncing Rest Test 1 OK
                 //txt.Text = "http://localhost/jstest/DOMPerserTest1.html";// DomParserTest
                 //txt.Text = "http://localhost:18080/jstest/WebSocketTest1.html";
-                txt.Text = "http://localhost/jstest/MutationObserverTest1.html"; // MutationObervertst 1
+                //txt.Text = "http://localhost/jstest/MutationObserverTest1.html"; // MutationObervertst 1
                 //txt.Text = "http://localhost/jstest/MutationObserverTest2.html"; // MutationObervertst 2
                 //txt.Text = "http://localhost/jstest/SetTimeoutMicrotaskTest1.html"; // SetTimeout Microtask Test 1 OK
+                //txt.Text = "Mario_Game_from_Gemini1.html"; // Mario Game from Gemini Test 1 
+                //txt.Text = "http://localhost/jstest/PerformanceClassTest1.html"; // Performance Class Test 1
+
+                //txt.Text = "http://localhost/canvas/Mario_Game_from_Gemini2_Working.html"; // Mario Game from Gemini Test 2 Debug
+
+                //txt.Text = "http://localhost/canvas/Mario_Game_from_Gemini3_with_Fireball.html"; // Mario Game from Gemini Test 2 Debug, not working.
+               txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest1.html" ; // Xevious Test From Gemini Test 1  Fuurefix suggested by Gemini, not working.
             }
 
             if (btnGo != null && txt != null && _multiView != null)

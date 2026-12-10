@@ -20,22 +20,19 @@ namespace MultiHtmlCraft.Core
 
         internal void UpsertMutationRegistration(CHtmlMutationObserver observer, CHtmlMutationObserverOptions options)
         {
-            
             for (int i = 0; i < _mutationRegistrations.Count; i++)
             {
                 if (ReferenceEquals(_mutationRegistrations[i].Observer, observer))
                 {
-                    _mutationRegistrations[i].Options = options.Clone();
+                    _mutationRegistrations[i].UpdateOptions(options); // または Options = options.Clone()
                     return;
                 }
             }
 
-            _mutationRegistrations.Add(new CHtmlMutationObserverRegistration
-            {
-                Observer = observer,
-                Target = this,
-                Options = options.Clone()
-            });
+            _mutationRegistrations.Add(new CHtmlMutationObserverRegistration(
+                observer,
+                this,
+                options));
         }
 
         internal void RemoveMutationRegistration(CHtmlMutationObserver observer)

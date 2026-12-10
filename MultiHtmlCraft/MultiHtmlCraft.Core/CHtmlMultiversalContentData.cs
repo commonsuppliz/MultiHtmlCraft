@@ -21,12 +21,7 @@ namespace MultiHtmlCraft.Core
         public byte[]? RawData { get; set; }
         public CHtmlMultiversalContentData() { }
 
-        /// <summary>
-        /// HTMLのbyte配列またはファイルから<head>～</head>内のcharsetを抽出する。見つからなければnullを返す。
-        /// </summary>
-        /// <param name="htmlBytes">HTMLファイルのbyte配列（null可）</param>
-        /// <param name="_fileLocation">ファイルパス（null可）</param>
-        /// <returns>charset値、またはnull</returns>
+
         public static string? GetCharsetFromHtmlHeader(byte[]? htmlBytes, string? _fileLocation)
         {
             

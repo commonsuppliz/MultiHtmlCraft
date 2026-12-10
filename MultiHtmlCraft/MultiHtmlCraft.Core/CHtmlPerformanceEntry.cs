@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 using MultiHtmlCraft.Interfaces;
 namespace MultiHtmlCraft.Core
@@ -7,8 +8,67 @@ namespace MultiHtmlCraft.Core
     /// <summary>
     /// Performance Entry of html5
     /// </summary>
-    public sealed class CHtmlPerformanceEntry : CHtmlNode,ICommonObjectInterface 
+    public  class CHtmlPerformanceEntry : CHtmlNode,ICommonObjectInterface 
     {
+        internal static Dictionary<string, object> CHtmlPerformanceEntryPropertyList = createPropetyNameList();
+        static Dictionary<string, object> createPropetyNameList()
+        {
+            Dictionary<string, object> list = new Dictionary<string, object>();
+            list.Add("name", null);
+            list.Add("entryType", null);
+            list.Add("startTime", null);
+            list.Add("duration", null);
+            return list;
+        }
+        private string ___name = "";
+        public string name
+        {
+            get
+            {
+                return ___name;
+            }
+        }
+        private string ___entryType = "";
+        public string entryType
+        {
+            get
+            {
+                return ___entryType;
+            }
+        }
+        private double ___startTime = 0;
+        public double startTime
+        {
+            get
+            {
+                return ___startTime;
+            }
+        }
+
+        private double ___duration = 0;
+        public double duration
+        {
+            get
+            {
+                return ___duration;
+            }
+        }
+        internal void ___setName(string name)
+        {
+            this.___name = name;
+        }
+        internal void ___setEntryType(string entryType)
+        {
+            this.___entryType = entryType;
+        }
+        internal void ___setStartTime(double startTime)
+        {
+            this.___startTime = startTime;
+        }
+        internal void ___setDuration(double duration)
+        {
+            this.___duration = duration;
+        }
 
         #region IPropertBox メンバ
 

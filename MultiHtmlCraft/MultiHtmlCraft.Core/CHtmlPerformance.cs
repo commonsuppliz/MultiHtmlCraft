@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Text;
 using System.Transactions;
 using MultiHtmlCraft.Interfaces;
+using System.Linq.Expressions;
+using System.Xml.Schema;
 namespace MultiHtmlCraft.Core
 {
-    public sealed class CHtmlPerformance : CHtmlNode , ICommonObjectInterface 
+    public sealed class CHtmlPerformance : ICommonObjectInterface , IDynamicMetaObjectProvider
     {
         internal System.WeakReference ___ownerDocumentWeakReference = null;
         internal static Dictionary<string, object> CHtmlPerformanceProperties = createCHtmlPerformancePropertiesList();
@@ -39,6 +42,7 @@ namespace MultiHtmlCraft.Core
 
         private CHtmlPerformanceTiming ___timing = new CHtmlPerformanceTiming();
         private CHtmlPerformanceNavigation ___navigation = new CHtmlPerformanceNavigation();
+        private DateTime ___navigationStartUtc = DateTime.UtcNow;
 
         public string getClassName()
         {
@@ -76,29 +80,30 @@ namespace MultiHtmlCraft.Core
                     break;
             }
             object propValue;
-            if (___properties.TryGetValue(___name, out propValue))
-            {
-                return propValue;
-            }
+
             if (commonLog.LoggingEnabled &&commonLog.LogLevel >= 8)
             {
                commonLog.LogEntry("GetPropertyValue for {0} {1} {2} failed", this.GetType(), this, ___name);
             }
             return null;
         }
+        private Dictionary<string, DateTime> ___markList = new();
         public void mark(object ___markObj)
         {
             if (commonLog.LoggingEnabled &&commonLog.LogLevel >= 8)
             {
-               commonLog.LogEntry("TODO: {0}.mark()", this);
+               commonLog.LogEntry("{0}.mark()", this, ___markObj);
             }
+            double timeStamp = now();
+            ___markList[commonHTML.GetStringValue(___markObj)] = DateTime.Now;
         }
-        public void clearMarks()
+        public void clearMarks(string? ___markName)
         {
             if (commonLog.LoggingEnabled &&commonLog.LogLevel >= 8)
             {
-               commonLog.LogEntry("TODO: {0}.clearMarks()", this);
+               commonLog.LogEntry(" {0}.clearMarks({1})", this, ___markName);
             }
+            ___markList.Remove(___markName);
         }
         public void clearResourceTimings()
         {
@@ -144,21 +149,35 @@ namespace MultiHtmlCraft.Core
                commonLog.LogEntry("TODO: {0}.setResourceTimingBufferSize()", this);
             }
         }
-        public DateTime now()
+        public double now()
         {
-            if (commonLog.LoggingEnabled &&commonLog.LogLevel >= 8)
+            if (commonLog.LoggingEnabled &&commonLog.LogLevel >= 11)
             {
-               commonLog.LogEntry("calling navigator.performance.now(). retuns DateTime.Now.", this);
+               commonLog.LogEntry($"calling {this}.performance.now(). retuns Environment.TickCount64.", this);
             }
-            return DateTime.Now;
+            return Environment.TickCount64;
         }
         public object measure(object measureName,object  startMarkName, object endMarkName)
         {
             if (commonLog.LoggingEnabled &&commonLog.LogLevel >= 8)
             {
-               commonLog.LogEntry("TODO: {0}.measure()", this);
+               commonLog.LogEntry($"{this}.measure({measureName}, {startMarkName}, {endMarkName})");
             }
-            return null;
+            DateTime? markStartTime = ___markList[commonHTML.GetStringValue(startMarkName)];
+            DateTime? markEndTime = ___markList[commonHTML.GetStringValue(endMarkName)];
+
+            var measureReuslt = new CHtmlPerformanceMeasure();
+            if (markStartTime != null && markEndTime != null)
+            {
+                TimeSpan diff = markEndTime.Value - markStartTime.Value;
+                double measureDiff = diff.TotalMilliseconds;
+                measureReuslt.___setDuration(measureDiff);
+                if(commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                {
+                    commonLog.LogEntry($"{this} measure result duration is {measureDiff} ms");
+                }
+            }
+            return measureReuslt;
         }
         public CHtmlPerformanceEntriesList getEntriesByName(object name, object entryType)
         {
@@ -197,7 +216,7 @@ namespace MultiHtmlCraft.Core
         }
         public void ___setPropertyByName(string ___name, object ___val)
         {
-            this.___properties[___name] = ___val;
+            
         }
         public void ___setPropertyByIndex(int ___index, object val)
         {
@@ -223,8 +242,8 @@ namespace MultiHtmlCraft.Core
             }
 
             return ___name.Equals("timing", StringComparison.OrdinalIgnoreCase)
-                || ___name.Equals("navigation", StringComparison.OrdinalIgnoreCase)
-                || ___properties.ContainsKey(___name);
+                || ___name.Equals("navigation", StringComparison.OrdinalIgnoreCase);
+                
         }
         public bool ___hasPropertyByIndex(int ___index)
         {
@@ -327,6 +346,10 @@ namespace MultiHtmlCraft.Core
             {
                commonLog.LogEntry("___setProtoType {0} {1} called : {2}", this.GetType(), this, ___object);
             }
+        }
+        public DynamicMetaObject GetMetaObject(Expression parameter)
+        {
+            return new CHtmlClearScriptDynamicMetaObject<CHtmlPerformance>(parameter, this);
         }
         public override string ToString()
         {

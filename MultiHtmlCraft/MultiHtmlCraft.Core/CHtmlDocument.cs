@@ -28736,7 +28736,7 @@ namespace MultiHtmlCraft.Core
                                         {
 #if WINDOWS
 
-                                            if (___multiData != null && _grCon.CHtmlGraphicContainerGraphics != null)
+                                            if (___multiData != null && _grCon.CHtmlGraphicContainerGraphics != null && ___multiData.backgroundImage_WeakReference != null)
                                             {
                                                 var scaledImage = ___multiData.backgroundImage_WeakReference.Target as  System.Drawing.Image;
                                                 var textureBrush = new System.Drawing.TextureBrush(scaledImage, System.Drawing.Drawing2D.WrapMode.Tile);

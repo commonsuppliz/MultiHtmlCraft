@@ -239,7 +239,9 @@ namespace MultiHtmlCraft.Core
             {
                 case "status":
                     return status;
-                   
+                case "ok":
+                    return ok;
+
 
                 default:
                     object ___propValue = null;

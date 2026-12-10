@@ -1772,25 +1772,43 @@ namespace MultiHtmlCraft.WinFormsControl
             var eventArgsSpec = ___createMultiversalKeyboardEventArgsSpecFromKeyEventArgs(e);
             ___fireWindoworDocumentEvent("keydown", null, eventArgsSpec);
         }
-        
+        private bool _isHandlingKeyUp = false;
 
         private void CHtmlMultiHtmlCraft_WinControl_KeyUp(object? sender, KeyEventArgs e)
         {
-            base.OnKeyUp(e);
-            MultiHtmlCraft.Core.commonLog.LogEntry("[WinformsControl] OnKeyUp override: KeyCode={0}", e.KeyCode);
-            ___fireWindoworDocumentEvent("keyup", null, new CHtmlMultiversalKeyboardEventArgsSpec()
+            if (_isHandlingKeyUp) return;
+            try
             {
-                Key = e.KeyCode.ToString(),
-                AltKey = e.Alt,
-                CtrlKey = e.Control,
-                ShiftKey = e.Shift,
-            });
+                _isHandlingKeyUp = true;
+                base.OnKeyUp(e);
+                MultiHtmlCraft.Core.commonLog.LogEntry("[WinformsControl] OnKeyUp override: KeyCode={0}", e.KeyCode);
+                ___fireWindoworDocumentEvent("keyup", null, new CHtmlMultiversalKeyboardEventArgsSpec()
+                {
+                    Key = e.KeyCode.ToString(),
+                    AltKey = e.Alt,
+                    CtrlKey = e.Control,
+                    ShiftKey = e.Shift,
+                });
+            }
+            finally
+            {
+                _isHandlingKeyUp = false;
+            }
         }
+        private bool _isHandlingKeyPress= false;
         private void CHtmlMultiHtmlCraft_WinControl_KeyPress(object? sender, KeyPressEventArgs e)
         {
-;
-            var eventArgsSpec = ___createMultiversalKeyboardEventArgsSpecFromKeyEventArgs(e);
-            ___fireWindoworDocumentEvent("keypress", null, eventArgsSpec);
+            if (_isHandlingKeyPress) return;
+            try
+            {
+                _isHandlingKeyPress = true;
+                var eventArgsSpec = ___createMultiversalKeyboardEventArgsSpecFromKeyEventArgs(e);
+                ___fireWindoworDocumentEvent("keypress", null, eventArgsSpec);
+            }
+            finally
+            {
+                _isHandlingKeyPress = false;
+            }
         }
 
 

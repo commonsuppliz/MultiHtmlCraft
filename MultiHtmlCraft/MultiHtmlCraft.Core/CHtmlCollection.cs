@@ -1155,8 +1155,10 @@ namespace MultiHtmlCraft.Core
         
         public IEnumerator<object> GetEnumerator()
         {
-            //yield return base.ToArray().GetEnumerator();
-            yield return base.GetEnumerator();
+            for (int i = 0; i < this.Count; i++)
+            {
+                yield return this[i];
+            }
         }
 
 

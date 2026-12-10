@@ -37,6 +37,13 @@ namespace MultiHtmlCraft.Core
         public string[]? attributeFilter { get; set; }
         public CHtmlMutationObserverOptions Clone()
         {
+            string[]? attributeFilterNew = null;
+            if (this.attributeFilter != null)
+            {
+                attributeFilterNew = new string[this.attributeFilter.Length];
+                Array.Copy(this.attributeFilter, attributeFilterNew, this.attributeFilter.Length);
+            }
+            { }
             return new CHtmlMutationObserverOptions
             {
                 childList = childList,
@@ -45,9 +52,7 @@ namespace MultiHtmlCraft.Core
                 subtree = subtree,
                 attributeOldValue = attributeOldValue,
                 characterDataOldValue = characterDataOldValue,
-                attributeFilter = attributeFilter != null
-                ? new string[](attributeFilter, StringComparer.Ordinal)
-                : null
+                attributeFilter = attributeFilterNew
             };
         }
     }

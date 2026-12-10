@@ -177,14 +177,15 @@ namespace MultiHtmlCraft.Core
 
 
 
-            this.___CanvasInstructionsList = new System.Collections.Generic.List<CHtmlCanvasContextInstruction>();
+            this.___CanvasInstructionsList = new BoundedInstructionList<CHtmlCanvasContextInstruction>(4000);
 
         }
+
         public CHtmlCanvasContext2D(bool isPrototype)
         {
             this.___properties = new System.Collections.Generic.Dictionary<string, object>(System.StringComparer.OrdinalIgnoreCase);
 
-            this.___CanvasInstructionsList = new System.Collections.Generic.List<CHtmlCanvasContextInstruction>();
+            this.___CanvasInstructionsList = new BoundedInstructionList<CHtmlCanvasContextInstruction>(4000);
 
         }
         // Provide ClearScript with a stable host proxy to avoid dynamic binding paths
@@ -233,7 +234,7 @@ namespace MultiHtmlCraft.Core
         internal static PointF PointNaN = new PointF(float.NaN, float.NaN);
         internal float ___CanvasRotateAngle = 0;
 
-        internal System.Collections.Generic.List<CHtmlCanvasContextInstruction> ___CanvasInstructionsList;
+        internal BoundedInstructionList<CHtmlCanvasContextInstruction> ___CanvasInstructionsList;
 
         internal int ___CanvasInstructionSavedPoint = 0;
 
@@ -3673,7 +3674,15 @@ namespace MultiHtmlCraft.Core
 
         public void clearRect(double x, double y, double w, double h)
         {
-            ___setCanvasActivityIntoDocument();
+            if (x == 0 && y == 0 && w == this.___CanvasWidth && h == this.___CanvasHeight)
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                {
+                    commonLog.LogEntry($"clearRect called for entire canvas. Resetting instruction list and clearing graphics.");
+                }
+                this.___CanvasInstructionsList.Clear();
+            }
+                ___setCanvasActivityIntoDocument();
 #if WINDOWS
             var gr = this.___getactiveC2DGraphicsFromBaseImage();
             if (gr != null)
@@ -3689,6 +3698,7 @@ namespace MultiHtmlCraft.Core
                     skCanvas.Save();
                     skCanvas.ClipRect(new SKRect((float)x, (float)y, (float)(x + w), (float)(y + h)));
                     skCanvas.Clear(SKColors.Transparent);
+                   
                     skCanvas.Restore();
                 }
             }
@@ -4387,6 +4397,23 @@ namespace MultiHtmlCraft.Core
                 commonLog.LogEntry($"{this}: createPattern() called with {_canvasElementPattern} , {repeatArg} ");
             }
             return pattern;
+        }
+    }
+    public class BoundedInstructionList<T> : System.Collections.Generic.List<T>
+    {
+        private readonly int _maxCount;
+        public BoundedInstructionList(int maxCount) : base(maxCount)
+        {
+            _maxCount = maxCount;
+        }
+
+        public new void Add(T item)
+        {
+            if (this.Count >= _maxCount)
+            {
+                this.Clear();
+            }
+            base.Add(item);
         }
     }
 

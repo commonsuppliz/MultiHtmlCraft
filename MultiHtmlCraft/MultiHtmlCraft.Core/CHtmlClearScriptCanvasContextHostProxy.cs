@@ -1,10 +1,15 @@
+using Microsoft.ClearScript;
 using System;
+using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 
 namespace MultiHtmlCraft.Core
 {
     // Lightweight proxy to expose stable CLR methods to ClearScript (avoid dynamic binding paths)
+
+
+    [DefaultScriptUsage(ScriptAccess.None)]
     public class CHtmlClearScriptCanvasContextHostProxy
     {
         private readonly CHtmlCanvasContext2D _canvas;
@@ -46,6 +51,7 @@ namespace MultiHtmlCraft.Core
             catch { }
             return v;
         }
+        [ScriptMember]
         public object? globalCompositeOperation
         {
             get
@@ -66,7 +72,8 @@ namespace MultiHtmlCraft.Core
                 }
             }
         }
-
+        
+        [ScriptMember]
         public object? globalAlpha
         {
             get
@@ -94,17 +101,24 @@ namespace MultiHtmlCraft.Core
 
         private static bool TryToDouble(object? v, out double result)
         {
+            if (v is double d) { result = d; return true; }
+            if (v is int i) { result = i; return true; }
+            if (v is float f) { result = f; return true; }
+            if (v is long l) { result = l; return true; }
+
             result = 0.0;
             if (v == null) return false;
+
             var u = Unwrap(v) ?? v;
+            if (u is double d2) { result = d2; return true; }
+            if (u is int i2) { result = i2; return true; }
+            if (u is float f2) { result = f2; return true; }
+            if (u is long l2) { result = l2; return true; }
+            if (u is short s) { result = s; return true; }
+            if (u is string str && double.TryParse(str, out var p)) { result = p; return true; }
+
             try
             {
-                if (u is double d) { result = d; return true; }
-                if (u is float f) { result = f; return true; }
-                if (u is int i) { result = i; return true; }
-                if (u is long l) { result = l; return true; }
-                if (u is short s) { result = s; return true; }
-                if (u is string str && double.TryParse(str, out var p)) { result = p; return true; }
                 result = Convert.ToDouble(u);
                 return true;
             }
@@ -196,42 +210,41 @@ namespace MultiHtmlCraft.Core
         }
 
         // Exposed convenience methods - implement common ones directly to avoid reflection and ClearScript dynamic helper issues
-        public void moveTo(object x, object y)
+
+        [ScriptMember]
+        public void moveTo(double dx, double dy)
         {
             try
             {
                 if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
                 {
-                    commonLog.LogEntry("Proxy.moveTo called with ({0},{1})", x?.GetType().FullName ?? "<null>", y?.GetType().FullName ?? "<null>");
-                    commonLog.LogEntry("Canvas state: Width={0}, Height={1}", _canvas.Width, _canvas.Height);
+                    commonLog.LogEntry($"Proxy.moveTo called with ({dx},{dy});");
                 }
-                if (TryToDouble(x, out var dx) && TryToDouble(y, out var dy))
-                {
+
                     _canvas.moveTo(dx, dy);
-                }
+                
             }
             catch (Exception ex)
             {
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.moveTo exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
-
-        public void lineTo(object x, object y)
+        [ScriptMember]
+        public void lineTo(double dx, double dy)
         {
             try
             {
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry("Proxy.lineTo called with ({0},{1})", x?.GetType().FullName ?? "<null>", y?.GetType().FullName ?? "<null>");
-                if (TryToDouble(x, out var dx) && TryToDouble(y, out var dy))
-                {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry($"Proxy.lineTo called with ({dx},{dy})");
+
                     _canvas.lineTo(dx, dy);
-                }
+                
             }
             catch (Exception ex)
             {
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.lineTo exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
-
+        [ScriptMember]
         public void stroke()
         {
             try
@@ -244,7 +257,7 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.stroke exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
-
+        [ScriptMember]
         public void beginPath()
         {
             try
@@ -257,22 +270,23 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.beginPath exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        [ScriptMember]
 
-        public void clearRect(object x, object y, object w, object h)
+        public void clearRect(double dx, double dy, double dw, double dh)
         {
             try
             {
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry("Proxy.clearRect called with types ({0},{1},{2},{3})", x?.GetType().FullName ?? "<null>", y?.GetType().FullName ?? "<null>", w?.GetType().FullName ?? "<null>", h?.GetType().FullName ?? "<null>");
-                if (TryToDouble(x, out var dx) && TryToDouble(y, out var dy) && TryToDouble(w, out var dw) && TryToDouble(h, out var dh))
-                {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry($"Proxy.clearRect called with types ({dx},{dy},{dw},{dh})");
+
                     _canvas.clearRect(dx, dy, dw, dh);
-                }
+                
             }
             catch (Exception ex)
             {
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.clearRect exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        [ScriptMember]
 
         public void closePath()
         {
@@ -286,7 +300,7 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.closePath exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
-
+        [ScriptMember]
         public void clip()
         {
             try
@@ -299,7 +313,7 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.clip exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
-  
+        [ScriptMember]
 
         public void fill()
         {
@@ -313,6 +327,7 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.fill exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        [ScriptMember]
         public object createPattern(params object[] args)
         {
 
@@ -328,6 +343,7 @@ namespace MultiHtmlCraft.Core
             return _canvas.createPattern(args[0], args[1]);
 
         }
+        [ScriptMember]
 
         public void putImageData(params object[] args)
         {
@@ -340,7 +356,7 @@ namespace MultiHtmlCraft.Core
             _canvas.putImageData(args[0], args[1], args[2]);
 
         }
-
+        [ScriptMember]
         public object? getImageData(params object[] args)
         {
             if(commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
@@ -358,7 +374,7 @@ namespace MultiHtmlCraft.Core
             }
             return null;
         }
-
+        [ScriptMember]
         public object? createImageData(params object[] args)
         {
             try
@@ -374,8 +390,16 @@ namespace MultiHtmlCraft.Core
                         if (args[0] != null && args[0].GetType().Name == "CHtmlImageData")
                         {
                             IsImgeDataImageIsDefined = true;
-                            w = commonHTML.GetDoubleFromObject(args[0], 0);
-                            h = commonHTML.GetDoubleFromObject(args[1], 0);
+
+                            var imgType = args[0].GetType();
+                            var widthProp = imgType.GetProperty("width", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.IgnoreCase);
+                            var heightProp = imgType.GetProperty("height", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.IgnoreCase);
+
+                            double parsedW = widthProp != null ? commonHTML.GetDoubleFromObject(widthProp.GetValue(args[0]), 0) : 0;
+                            double parsedH = heightProp != null ? commonHTML.GetDoubleFromObject(heightProp.GetValue(args[0]),0) : 0;
+
+                            w = parsedW;
+                            h = parsedH;
                         }
                         break;
                     case 2:
@@ -411,55 +435,71 @@ namespace MultiHtmlCraft.Core
             return null;
         }
         
+        [ScriptMember]
         public void transform(double a, double b, double c, double d, double e, double f)
         {
             _canvas.transform(a, b, c, d, e, f);
         }
+        [ScriptMember]
         public void setTransform(double a, double b, double c, double d, double e, double f)
         { 
             _canvas.setTransform(a, b, c, d, e, f);
         }
-        public void translate(object x, object y)
+        [ScriptMember]
+        public void translate(double dx, double dy)
         {
             try
             {
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry("Proxy.translate called with ({0},{1})", x?.GetType().FullName ?? "<null>", y?.GetType().FullName ?? "<null>");
-                if (TryToDouble(x, out var dx) && TryToDouble(y, out var dy))
-                {
-                    _canvas.translate(dx, dy);
-                }
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry($"Proxy.translate called with ({dx},{dy})");
+                _canvas.translate(dx, dy);
+
             }
             catch (Exception ex)
             {
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.translate exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
-
-        public void rotate(object angle)
+        [ScriptMember]
+        public void rotate(double angle)
         {
             try
             {
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry("Proxy.rotate called with ({0})", angle?.GetType().FullName ?? "<null>");
-                if (TryToDouble(angle, out var a))
-                {
-                    _canvas.rotate(a);
-                }
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry($"Proxy.rotate called with ({angle})");
+
+                    _canvas.rotate(angle);
+                
             }
             catch (Exception ex)
             {
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.rotate exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        [ScriptMember]
         public void scale(params object[] args)
         {
-            if(commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+            try
             {
-                commonLog.LogEntry("Proxy.scale called");
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                    commonLog.LogEntry("Proxy.scale called");
+                if (args == null || args.Length == 0) return;
+
+                double sx = commonHTML.GetDoubleFromObject(args[0], 1);
+                double sy = args.Length >= 2 ? commonHTML.GetDoubleFromObject(args[1], 1) : sx;
+
+                // _canvas.scale ‚ª double ‚ðŽó‚¯Žæ‚éê‡
+                _canvas.scale(sx, sy);
+
+                // ¦ ‚à‚µ _canvas.scale ‚ª float ‚ðŽó‚¯Žæ‚éê‡‚Í‚±‚¿‚ç‚É•ÏXF
+                // _canvas.scale((float)sx, (float)sy);
             }
-            _canvas.scale(commonHTML.GetDoubleFromObject(args[0], 0), commonHTML.GetDoubleFromObject(args[1], 0));
+            catch (Exception ex)
+            {
+                try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.scale exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
+            }
         }
 
         // Added save / restore forwarding so ClearScript JS ctx.save() / ctx.restore() exist
+        [ScriptMember]
         public void save()
         {
             try
@@ -472,7 +512,7 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.save exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
-
+        [ScriptMember]
         public void restore()
         {
             try
@@ -485,28 +525,28 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.restore exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
-
-        public void fillRect(object x, object y, object w, object h)
+        [ScriptMember]
+    
+        public void fillRect(double dx, double dy, double dw, double dh)
         {
             try
             {
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry("Proxy.fillRect called with types ({0},{1},{2},{3})", x?.GetType().FullName ?? "<null>", y?.GetType().FullName ?? "<null>", w?.GetType().FullName ?? "<null>", h?.GetType().FullName ?? "<null>");
-                if (TryToDouble(x, out var dx) && TryToDouble(y, out var dy) && TryToDouble(w, out var dw) && TryToDouble(h, out var dh))
-                {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry($"Proxy.fillRect called with  ({dx}, {dy},{dw},{dh})");
                     _canvas.fillRect(dx, dy, dw, dh);
-                }
+                
             }
             catch (Exception ex)
             {
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.fillRect exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
-
+        [ScriptMember]
         public void strokeRect(object x, object y, object w, object h)
         {
             try
             {
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry("Proxy.strokeRect called with types ({0},{1},{2},{3})", x?.GetType().FullName ?? "<null>", y?.GetType().FullName ?? "<null>", w?.GetType().FullName ?? "<null>", h?.GetType().FullName ?? "<null>");
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                    commonLog.LogEntry("Proxy.strokeRect called with types ({0},{1},{2},{3})", x?.GetType().FullName ?? "<null>", y?.GetType().FullName ?? "<null>", w?.GetType().FullName ?? "<null>", h?.GetType().FullName ?? "<null>");
                 if (TryToDouble(x, out var dx) && TryToDouble(y, out var dy) && TryToDouble(w, out var dw) && TryToDouble(h, out var dh))
                 {
                     _canvas.strokeRect(dx, dy, dw, dh);
@@ -517,12 +557,14 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.strokeRect exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
-
+        [ScriptMember]
+       
         public void arc(object x, object y, object radius, object startAngle, object endAngle, object anticlockwise = null)
         {
             try
             {
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry("Proxy.arc called");
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                    commonLog.LogEntry("Proxy.arc called");
                 if (TryToDouble(x, out var dx) && TryToDouble(y, out var dy) && TryToDouble(radius, out var dr) && TryToDouble(startAngle, out var ds) && TryToDouble(endAngle, out var de))
                 {
                     _canvas.arc(dx, dy, dr, ds, de, anticlockwise != null && Convert.ToBoolean(anticlockwise));
@@ -533,37 +575,37 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.arc exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        [ScriptMember]
 
-        public void ellipse(object x, object y, object radiusX, object radiusY, object rotation, object startAngle, object endAngle, object anticlockwise = null)
+        public void ellipse(double dx, double dy, double drx, double dry, double drot, double ds, double de, bool anticlockwise = false)
         {
             try
             {
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry("Proxy.ellipse called");
-                if (TryToDouble(x, out var dx) && TryToDouble(y, out var dy) && TryToDouble(radiusX, out var drx) && TryToDouble(radiusY, out var dry) && TryToDouble(rotation, out var drot) && TryToDouble(startAngle, out var ds) && TryToDouble(endAngle, out var de))
-                {
-                    _canvas.ellipse(dx, dy, drx, dry, drot, ds, de, anticlockwise != null && Convert.ToBoolean(anticlockwise));
-                }
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                    commonLog.LogEntry("Proxy.ellipse called");
+                _canvas.ellipse(dx, dy, drx, dry, drot, ds, de, anticlockwise);
             }
             catch (Exception ex)
             {
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.ellipse exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
-        public void arcTo(object x1, object y1, object x2, object y2, object radius)
+        [ScriptMember]
+        public void arcTo(double dx1, double dy1, double dx2, double dy2, double dr)
         {
             try
             {
                 if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry("Proxy.arcTo called");
-                if (TryToDouble(x1, out var dx1) && TryToDouble(y1, out var dy1) && TryToDouble(x2, out var dx2) && TryToDouble(y2, out var dy2) && TryToDouble(radius, out var dr))
-                {
+
                    _canvas.arcTo(dx1, dy1, dx2, dy2, dr, false);
-                }
+                
             }
             catch (Exception ex)
             {
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.arcTo exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        [ScriptMember]
 
         // Expose gradient creation methods so they appear as functions to ClearScript/JS
         public object? createRadialGradient(object x0, object y0, object r0, object x1, object y1, object r1)
@@ -587,7 +629,7 @@ namespace MultiHtmlCraft.Core
                 return null;
             }
         }
-
+        [ScriptMember]
         public object? createLinearGradient(object x0, object y0, object x1, object y1, object p5 = null, object p6 = null)
         {
             try
@@ -619,42 +661,31 @@ namespace MultiHtmlCraft.Core
 
         // Fallback: reflection-based invoke for less-common methods
         public object? Invoke(string methodName, params object[] args) => InvokeMethod(methodName, args);
-
+        [ScriptMember]
         public object? strokeStyle
         {
             get
             {
-                try
-                {
-                    var prop = _canvas.GetType().GetProperty("strokeStyle", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-                    return prop?.GetValue(_canvas);
-                }
+                try { return _canvas.strokeStyle; }
                 catch (Exception ex)
                 {
-                    if (commonLog.LoggingEnabled)
-                        commonLog.LogEntry("Proxy.strokeStyle getter exception: {0}\n{1}", ex.Message, ex.ToString());
+                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.strokeStyle getter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
                     return null;
                 }
             }
             set
             {
-                try
-                {
-                    var prop = _canvas.GetType().GetProperty("strokeStyle", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-                    if (prop != null && prop.CanWrite)
-                    {
-                        prop.SetValue(_canvas, value);
-                    }
-                }
+                try { _canvas.strokeStyle = value; }
                 catch (Exception ex)
                 {
-                    if (commonLog.LoggingEnabled)
-                        commonLog.LogEntry("Proxy.strokeStyle setter exception: {0}\n{1}", ex.Message, ex.ToString());
+                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.strokeStyle setter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
                 }
             }
         }
+        private string? _lastFillStyleStr;
 
         // Added fillStyle proxy to forward assignments from JS (e.g. ctx.fillStyle = gradient)
+        [ScriptMember]
         public object? fillStyle
         {
             get
@@ -672,18 +703,23 @@ namespace MultiHtmlCraft.Core
             }
             set
             {
-                try
-                {
+                
+    
+                    if (value is string s)
+                    {
+                        
+                        if (string.Equals(_lastFillStyleStr, s, StringComparison.Ordinal)) return;
+                        _lastFillStyleStr = s;
+                    }
+                    else
+                    {
+                        _lastFillStyleStr = null;
+                    }
                     _canvas.fillStyle = value;
-
-                }
-                catch (Exception ex)
-                {
-                    if (commonLog.LoggingEnabled)
-                        commonLog.LogEntry("Proxy.fillStyle setter exception: {0}\n{1}", ex.Message, ex.ToString());
-                }
+                
             }
         }
+        [ScriptMember]
 
         public object? lineWidth
         {
@@ -714,6 +750,7 @@ namespace MultiHtmlCraft.Core
                 }
             }
         }
+        [ScriptMember]
         public object? lineJoin
         {
             get
@@ -743,6 +780,7 @@ namespace MultiHtmlCraft.Core
                 }
             }
         }
+        [ScriptMember]
         public object? lineCap
         {
             get
@@ -773,6 +811,7 @@ namespace MultiHtmlCraft.Core
             }
         }
         // --- Added missing font, textAlign, textBaseline, measureText, fillText, strokeText proxies ---
+        [ScriptMember]
         public object? font
         {
             get
@@ -793,7 +832,7 @@ namespace MultiHtmlCraft.Core
                 }
             }
         }
-
+        [ScriptMember]
         public object? textAlign
         {
             get
@@ -814,6 +853,7 @@ namespace MultiHtmlCraft.Core
                 }
             }
         }
+        [ScriptMember]
 
         public object? shadowBlur
         {
@@ -836,6 +876,7 @@ namespace MultiHtmlCraft.Core
                 }
             }
         }
+        [ScriptMember]
         public object? shadowColor
         {
             get
@@ -858,6 +899,7 @@ namespace MultiHtmlCraft.Core
                 }
             }
         }
+        [ScriptMember]
         public object? textBaseline
         {
             get
@@ -878,6 +920,7 @@ namespace MultiHtmlCraft.Core
                 }
             }
         }
+        [ScriptMember]
 
         public object? measureText(object text)
         {
@@ -893,7 +936,8 @@ namespace MultiHtmlCraft.Core
                 return null;
             }
         }
-        
+        [ScriptMember]
+
         public void bezierCurveTo(object cp1x, object cp1y, object cp2x, object cp2y, object x, object y)
         {
             try
@@ -918,30 +962,24 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.bezierCurveTo exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        [ScriptMember]
 
-        
-        public void quadraticCurveTo(object cpx, object cpy, object x, object y)
+
+        public void quadraticCurveTo(double cpx, double cpy, double x, double y)
         {
             try
             {
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
-                {
-                    commonLog.LogEntry("Proxy.quadraticCurveTo called with types ({0},{1},{2},{3})",
-                        cpx?.GetType().FullName ?? "<null>", cpy?.GetType().FullName ?? "<null>",
-                        x?.GetType().FullName ?? "<null>", y?.GetType().FullName ?? "<null>");
-                }
 
-                if (TryToDouble(cpx, out var a) && TryToDouble(cpy, out var b)
-                    && TryToDouble(x, out var c) && TryToDouble(y, out var d))
-                {
-                    _canvas.quadraticCurveTo(a, b, c, d);
-                }
+
+                    _canvas.quadraticCurveTo(cpx, cpy, x, y);
+                
             }
             catch (Exception ex)
             {
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.quadraticCurveTo exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        [ScriptMember]
 
         public void fillText(object text, object x, object y, object maxWidth = null)
         {
@@ -967,6 +1005,7 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.fillText exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        [ScriptMember]
 
         public void strokeText(object text, object x, object y, object maxWidth = null)
         {
@@ -995,6 +1034,7 @@ namespace MultiHtmlCraft.Core
 
         // --- Added drawImage overloads to forward JS calls to underlying canvas ---
         // drawImage(image, dx, dy)
+        [ScriptMember]
         public void drawImage(object image, object dx, object dy)
         {
             try
@@ -1013,6 +1053,7 @@ namespace MultiHtmlCraft.Core
         }
 
         // drawImage(image, dx, dy, dw, dh) or drawImage(image, dx, dy, ow, oh) (object overload)
+        [ScriptMember]
         public void drawImage(object image, object dx, object dy, object ow, object oh)
         {
             try
@@ -1039,6 +1080,7 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.drawImage(image, dx, dy, ow, oh) exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        [ScriptMember]
 
         // drawImage(image, ox, oy, ow, oh)  -- keep as forwarding with objects (canvas has object-typed overload)
         public void drawImage(object image, object ox, object oy, object ow, object oh, bool _dummy = false)
@@ -1055,6 +1097,7 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.drawImage(object) exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        [ScriptMember]
 
         public void drawImage(object image, double dx, double dy, double dw, double dh)
         {

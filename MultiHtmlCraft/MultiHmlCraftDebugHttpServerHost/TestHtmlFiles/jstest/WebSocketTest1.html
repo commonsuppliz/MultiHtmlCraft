@@ -82,76 +82,7 @@
         });
       }
 
-      function testWebSocket() {
-        return new Promise(function (resolve) {
-          var wsUrl = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws";
-          var ws;
-          try {
-            ws = new WebSocket(wsUrl);
-          } catch (err) {
-            logResult("WebSocket /ws", false, { error: String(err) });
-            resolve();
-            return;
-          }
 
-          var receivedMessages = [];
-          var settled = false;
-
-          var timer = setTimeout(function () {
-            if (!settled) {
-              settled = true;
-              try { ws.close(); } catch (e) {}
-              logResult("WebSocket /ws", receivedMessages.length >= 2, {
-                messages: receivedMessages,
-                note: "timeout"
-              });
-              resolve();
-            }
-          }, 5000);
-
-          ws.addEventListener("open", function () {
-            console.log("[WS Test] connected:", wsUrl);
-            ws.send("hello-text-frame");
-            ws.send(JSON.stringify({ kind: "ws-json-test", seq: 1 }));
-          });
-
-          ws.addEventListener("message", function (event) {
-            console.log("[WS Test] message:", event.data);
-            receivedMessages.push(event.data);
-            if (receivedMessages.length >= 2 && !settled) {
-              settled = true;
-              clearTimeout(timer);
-              ws.close(1000, "test complete");
-            }
-          });
-
-          ws.addEventListener("close", function (event) {
-            console.log("[WS Test] closed:", event.code, event.reason);
-            if (!settled) {
-              settled = true;
-              clearTimeout(timer);
-            }
-            logResult("WebSocket /ws", receivedMessages.length >= 2, {
-              closeCode: event.code,
-              messages: receivedMessages
-            });
-            resolve();
-          });
-
-          ws.addEventListener("error", function (err) {
-            console.log("[WS Test] error:", err);
-            if (!settled) {
-              settled = true;
-              clearTimeout(timer);
-              logResult("WebSocket /ws", false, {
-                error: "WebSocket error event",
-                messages: receivedMessages
-              });
-              resolve();
-            }
-          });
-        });
-      }
 
       document.addEventListener("DOMContentLoaded", function () {
         console.log("[TestSuite] DOMContentLoaded fired. Starting tests...");

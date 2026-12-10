@@ -2,6 +2,7 @@ using Microsoft.ClearScript;
 using MultiHtmlCraft.Interfaces;
 using Newtonsoft.Json.Linq;
 using NiL.JS;
+using NiL.JS.Core;
 using NiL.JS.Statements;
 using NLog.Targets;
 using System;
@@ -41,13 +42,15 @@ namespace MultiHtmlCraft.Core
 
         private readonly List<CHtmlMutationObserverRecord> _queue = new();
         private readonly object _queueLock = new();
-        private record Registration(CHtmlNode Target, CHtmlMutationObserverOptions Options);
-        private readonly List<Registration> _registrations = new();
+  
+        private readonly List<CHtmlMutationObserverRegistration> _registrations = new();
 
         private readonly CHtmlMutationCallback _callback; // internal delivery delegate
         private ScriptObject? _scriptCallback; // JS function passed from ClearScript
 
         private IMutilversalObjectType ___mulstiversalType = IMutilversalObjectType.MutationObserver;
+        private readonly CHtmlMutationObserverMicrotaskScheduler _scheduler;
+        private readonly List<CHtmlMutationObserverRecord> _pendingRecords = new();
 
         [ScriptUsage(ScriptAccess.None)]
         public CHtmlMutationObserver()
@@ -67,6 +70,11 @@ namespace MultiHtmlCraft.Core
             }
             else { }
 
+        }
+        internal void EnqueueRecord(CHtmlMutationObserverRecord record)
+        {
+            _pendingRecords.Add(record);
+            _scheduler.Schedule(this);
         }
         // JS friendly constructor: new MutationObserver(function(records, observer){ ... })
         public CHtmlMutationObserver(params object[] args)
@@ -112,11 +120,32 @@ namespace MultiHtmlCraft.Core
         {
             if (target == null) throw new ArgumentNullException(nameof(target));
             if (options == null) throw new ArgumentNullException(nameof(options));
+
+            var clonedOptions = options.Clone();
+            CHtmlMutationObserverRegistration registration;
+
             lock (_registrations)
             {
-                _registrations.Add(new Registration(target, options));
-                CHtmlMutationObserverDispatcher.Register(target, this, options);
+                registration = UpsertRegistrationLocked(target, clonedOptions);
             }
+
+            CHtmlMutationObserverDispatcher.Register(target, this, registration.Options);
+        }
+
+        private CHtmlMutationObserverRegistration UpsertRegistrationLocked(CHtmlNode target, CHtmlMutationObserverOptions options)
+        {
+            for (int i = 0; i < _registrations.Count; i++)
+            {
+                if (ReferenceEquals(_registrations[i].Target, target))
+                {
+                    _registrations[i].Options = options;
+                    return _registrations[i];
+                }
+            }
+
+            var created = new CHtmlMutationObserverRegistration(this, target, options);
+            _registrations.Add(created);
+            return created;
         }
         private static object? TryGetJsProperty(ScriptObject so, string name)
         {
@@ -277,95 +306,75 @@ namespace MultiHtmlCraft.Core
         internal static CHtmlMutationObserverOptions ConvertOptions(object? options)
         {
             var init = new CHtmlMutationObserverOptions();
-            if (options is null || options is Microsoft.ClearScript.Undefined)
+            if (options is null || options is Undefined)
             {
                 return init;
-
             }
+
             try
             {
-                dynamic dynaOption = options as DynamicObject;
-                try
+                if (options is ScriptObject scriptObj)
                 {
-                    if (dynaOption.childList is not null)
-                    {
-                        
+                    var props = new HashSet<string>(scriptObj.PropertyNames ?? Array.Empty<string>(), StringComparer.Ordinal);
 
-                        init.childList = (bool)dynaOption.childList;
-                    }
-                }
-                catch { }
-                try
-                {
-                    if(dynaOption.attributes is not null)
+                    if (props.Contains("childList"))
                     {
-                        init.attributes = (bool)dynaOption.attributes;
+                        var val = scriptObj.GetProperty("childList");
+                        if (val is not null and not Undefined)
+                            init.childList = commonData.convertObjectToBoolean(val);
                     }
-                   
-                }
-                catch { }
-                try
-                {
-                    if (dynaOption.characterData is not null)
-                    {
-                        init.characterData = (bool)dynaOption.characterData;
-                    }
-                }
-                catch { }
-                try
-                {
-                    if (dynaOption.subtree is not null)
-                    {
-                        init.subtree = (bool)dynaOption.subtree;
-                    }
-                }
-                catch { }
-                try
-                {
-                    if(dynaOption.characterDataOldValue is not null)
-                    {
-                        init.characterDataOldValue = (bool)dynaOption.characterDataOldValue;
-                    }
-                  
-                }
-                catch { }
-                try
-                {
-                    if(dynaOption.attributeOldValue is not null)
-                    {
-                        init.attributeOldValue = (bool)dynaOption.attributeOldValue;
-                    }
-                }
-                catch { }
-                dynamic objAttributeFilter = dynaOption.attributeFilter;
 
-
-                if (objAttributeFilter != null)
-                {
-                    try
+                    if (props.Contains("attributes"))
                     {
+                        var val = scriptObj.GetProperty("attributes");
+                        if (val is not null and not Undefined)
+                            init.attributes = commonData.convertObjectToBoolean(val);
+                    }
 
+                    if (props.Contains("characterData"))
+                    {
+                        var val = scriptObj.GetProperty("characterData");
+                        if (val is not null and not Undefined)
+                            init.characterData = commonData.convertObjectToBoolean(val);
+                    }
 
-                        if (objAttributeFilter is IEnumerable enumerable)
+                    if (props.Contains("subtree"))
+                    {
+                        var val = scriptObj.GetProperty("subtree");
+                        if (val is not null and not Undefined)
+                            init.subtree = commonData.convertObjectToBoolean(val);
+                    }
+
+                    if (props.Contains("characterDataOldValue"))
+                    {
+                        var val = scriptObj.GetProperty("characterDataOldValue");
+                        if (val is not null and not Undefined)
+                            init.characterDataOldValue = commonData.convertObjectToBoolean(val);
+                    }
+
+                    if (props.Contains("attributeOldValue"))
+                    {
+                        var val = scriptObj.GetProperty("attributeOldValue");
+                        if (val is not null and not Undefined)
+                            init.attributeOldValue = commonData.convertObjectToBoolean(val);
+                    }
+
+                    if (props.Contains("attributeFilter"))
+                    {
+                        var filterObj = scriptObj.GetProperty("attributeFilter");
+                        if (filterObj is not null and not Undefined)
                         {
-                            var list = new List<string>();
-                            foreach (var item in enumerable)
-                            {
-                                if (item != null && item is not Microsoft.ClearScript.Undefined)
-                                {
-                                    list.Add(item.ToString()!);
-                                }
-                            }
-                            init.attributeFilter = list.ToArray();
+                            init.attributeFilter = ExtractAttributeFilter(filterObj);
                         }
                     }
-                    catch (Exception ex)
-                    {
-                        if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
-                        {
-                            commonLog.LogEntry($"[MutationObserver ConvertOptions] attributeFilter conversion failed: {ex}");
-                        }
-                    }
+
+                    return init;
+                }
+
+               
+                if (options is CHtmlMutationObserverOptions directOptions)
+                {
+                    return directOptions.Clone();
                 }
             }
             catch (Exception ex)
@@ -375,9 +384,57 @@ namespace MultiHtmlCraft.Core
                     commonLog.LogEntry($"[MutationObserver ConvertOptions] init has error: {ex}");
                 }
             }
+
             return init;
 
         }
+        private static string[]? ExtractAttributeFilter(object filterObj)
+        {
+            try
+            {
+                if (filterObj is ScriptObject filterScriptObj)
+                {
+                  
+                    var countObj = filterScriptObj.GetProperty("length");
+                    if (countObj != null && int.TryParse(countObj.ToString(), out int length) && length > 0)
+                    {
+                        var list = new List<string>(length);
+                        for (int i = 0; i < length; i++)
+                        {
+                            var item = filterScriptObj.GetProperty(i);
+                            if (item != null && item is not Undefined)
+                            {
+                                list.Add(item.ToString()!);
+                            }
+                        }
+                        return list.ToArray();
+                    }
+                }
+
+                if (filterObj is IEnumerable enumerable and not string)
+                {
+                    var list = new List<string>();
+                    foreach (var item in enumerable)
+                    {
+                        if (item != null && item is not Undefined)
+                        {
+                            list.Add(item.ToString()!);
+                        }
+                    }
+                    return list.ToArray();
+                }
+            }
+            catch (Exception ex)
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+                {
+                    commonLog.LogEntry($"[MutationObserver ConvertOptions] attributeFilter conversion failed: {ex}");
+                }
+            }
+
+            return null;
+        }
+
         private static bool ConvertToBoolOption(object? raw)
         {
             if (raw is null or Microsoft.ClearScript.Undefined)
@@ -441,6 +498,17 @@ namespace MultiHtmlCraft.Core
             }
         }
         public object takeRecords() => ___takeRecords_Inner().Select(ConvertRecordToJs).ToArray();
+        internal void FlashRecords()
+        {
+            List<CHtmlMutationObserverRecord> records;
+            lock (_queueLock)
+            {
+                if (_queue.Count == 0) return;
+                records = new List<CHtmlMutationObserverRecord>(_queue);
+                _queue.Clear();
+            }
+            try { _callback(records, this); } catch { }
+        }
 
         internal void Enqueue(CHtmlMutationObserverRecord record)
         {
@@ -655,123 +723,5 @@ namespace MultiHtmlCraft.Core
 
     }
 
-    public static class CHtmlMutationObserverDispatcher
-    {
-        private class ObserverRegistration
-        {
-            public WeakReference<CHtmlMutationObserver> Observer { get; }
-            public CHtmlMutationObserverOptions Options { get; }
-            public ObserverRegistration(CHtmlMutationObserver observer, CHtmlMutationObserverOptions options)
-            { Observer = new WeakReference<CHtmlMutationObserver>(observer); Options = options; }
-        }
 
-        private static readonly ConcurrentDictionary<CHtmlNode, List<ObserverRegistration>> _map = new();
-        private static int _deliveryScheduled;
-
-        public static CHtmlMutationObserver Create(CHtmlMutationObserver _observer, CHtmlMutationObserver.CHtmlMutationCallback callback) => new(callback);
-
-        internal static void Register(CHtmlNode target, CHtmlMutationObserver observer, CHtmlMutationObserverOptions options)
-        {
-            var list = _map.GetOrAdd(target, _ => new List<ObserverRegistration>());
-            lock (list) { list.Add(new ObserverRegistration(observer, options)); }
-        }
-
-        internal static void Unregister(CHtmlNode target, CHtmlMutationObserver observer)
-        {
-            if (!_map.TryGetValue(target, out var list)) return;
-            lock (list)
-            {
-                list.RemoveAll(r => !r.Observer.TryGetTarget(out var o) || o == observer);
-                if (list.Count == 0) _map.TryRemove(target, out _);
-            }
-        }
-
-        public static void NodeChildAdded(CHtmlNode parent, CHtmlNode added, CHtmlNode? previousSibling, CHtmlNode? nextSibling)
-            => NotifyChildList(parent, new List<CHtmlNode> { added }, null, previousSibling, nextSibling);
-        public static void NodeChildRemoved(CHtmlNode parent, CHtmlNode removed, CHtmlNode? previousSibling, CHtmlNode? nextSibling)
-            => NotifyChildList(parent, null, new List<CHtmlNode> { removed }, previousSibling, nextSibling);
-        public static void NodeAttributeChanged(CHtmlNode target, string attributeName, string? oldValue)
-            => NotifyAttribute(target, attributeName, oldValue);
-        public static void NodeCharacterDataChanged(CHtmlNode target, string? oldValue)
-            => NotifyCharacterData(target, oldValue);
-
-        private static void NotifyChildList(CHtmlNode target, List<CHtmlNode>? added, List<CHtmlNode>? removed, CHtmlNode? prev, CHtmlNode? next)
-        {
-            Dispatch(target, opt => opt.childList, () => new CHtmlMutationObserverRecord
-            {
-                Type = "childList",
-                Target = target,
-                AddedNodes = added,
-                RemovedNodes = removed,
-                PreviousSiblingId = prev != null ? prev.GetHashCode().ToString() : null,
-                NextSiblingId = next != null ? next.GetHashCode().ToString() : null
-            });
-        }
-        private static void NotifyAttribute(CHtmlNode target, string attributeName, string? oldValue)
-        {
-            Dispatch(target, opt => opt.attributes && (opt.attributeFilter == null || opt.attributeFilter.Contains(attributeName)), () => new CHtmlMutationObserverRecord
-            {
-                Type = "attributes",
-                Target = target,
-                AttributeName = attributeName,
-                OldValue = oldValue
-            });
-        }
-        private static void NotifyCharacterData(CHtmlNode target, string? oldValue)
-        {
-            Dispatch(target, opt => opt.characterData, () => new CHtmlMutationObserverRecord
-            {
-                Type = "characterData",
-                Target = target,
-                OldValue = oldValue
-            });
-        }
-
-
-        private static void Dispatch(CHtmlNode target, Func<CHtmlMutationObserverOptions, bool> filter, Func<CHtmlMutationObserverRecord> recordFactory)
-        {
-            if (!_map.TryGetValue(target, out var list)) return;
-            List<CHtmlMutationObserver> observers = new();
-            lock (list)
-            {
-                foreach (var reg in list)
-                {
-                    if (!reg.Observer.TryGetTarget(out var observer)) continue;
-                    if (filter(reg.Options)) observers.Add(observer);
-                }
-            }
-            if (observers.Count == 0) return;
-            var record = recordFactory();
-            foreach (var obs in observers) obs.Enqueue(record);
-            ScheduleDelivery();
-        }
-
-        private static void ScheduleDelivery()
-        {
-            if (Interlocked.Exchange(ref _deliveryScheduled, 1) == 0)
-            {
-                ThreadPool.QueueUserWorkItem(_ =>
-                {
-                    try { Deliver(); }
-                    finally { Interlocked.Exchange(ref _deliveryScheduled, 0); }
-                });
-            }
-        }
-
-        private static void Deliver()
-        {
-            foreach (var kv in _map)
-            {
-                var list = kv.Value;
-                lock (list)
-                {
-                    foreach (var reg in list)
-                    {
-                        if (!reg.Observer.TryGetTarget(out var observer)) continue;
-                        observer.DeliverQueued();
-                    }
-                }
-            }
-        }
-    }
 }

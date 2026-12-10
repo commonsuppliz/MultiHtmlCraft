@@ -266,8 +266,21 @@ namespace ClearScriptProcessor
                         if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
                         {
                             commonLog.LogEntry("CallFunctionInternal: Detected ScriptObject, invoking directly.");
+                            /*
+                            foreach (var t in AppDomain.CurrentDomain.GetAssemblies().SelectMany(a => { try { return a.GetTypes(); } catch { return Type.EmptyTypes; } }))
+                            {
+                                var props = t.GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.FlattenHierarchy)
+                                             .Where(p => p.Name == "Current").ToList();
+                                if (props.Count > 1)
+                                {
+                                    System.Diagnostics.Debug.WriteLine($"★★★ Problem Class is found {t.FullName} ★★★");
+                                    foreach (var p in props) System.Diagnostics.Debug.WriteLine($"   - 宣言元: {p.DeclaringType?.FullName} ({p.PropertyType.Name})");
+                                }
+                            }
+                            */
                         }
 #endif
+
                         return scriptObject.InvokeAsFunction(args ?? Array.Empty<object>());
 
                     }

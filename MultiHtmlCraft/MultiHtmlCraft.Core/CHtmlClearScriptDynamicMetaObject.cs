@@ -2603,7 +2603,98 @@ namespace MultiHtmlCraft.Core
                             var res = self.GetDynamicMember(binder.Name);
                             return new DynamicMetaObject(Expression.Constant(res, typeof(object)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                         }
-                     break;
+                        break;
+                    case CHtmlPerformance performance:
+                        {
+                            var self = performance;
+                            try
+                            {
+                                if (CHtmlPerformance.CHtmlPerformanceMethods.ContainsKey(binder.Name))
+                                {
+                                    switch (binder.Name)
+                                    {
+                                        case "now":
+                                            {
+                                                Func<object> nowInvoker = () => self.now();
+                                                return new DynamicMetaObject(
+                                                    Expression.Constant(nowInvoker),
+                                                    BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                                );
+                                            }
+                                        case "mark":
+                                            {
+                                                Action<object> markInvoker = (object nameArg) =>
+                                                {
+                                                    var nameStr = UnwrapValue(nameArg)?.ToString() ?? string.Empty;
+                                                    if (!string.IsNullOrEmpty(nameStr))
+                                                    {
+                                                        self.mark(nameStr);
+                                                    }
+                                                };
+                                                return new DynamicMetaObject(
+                                                    Expression.Constant(markInvoker),
+                                                    BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                                );
+                                            }
+                                        case "clearMarks":
+                                            {
+                                                Action<object> clearMarksInvoker = (object nameArg) =>
+                                                {
+                                                    var nameStr = UnwrapValue(nameArg)?.ToString() ?? string.Empty;
+                                                    if (!string.IsNullOrEmpty(nameStr))
+                                                    {
+                                                        self.clearMarks(nameStr);
+                                                    }
+                                                };
+                                                return new DynamicMetaObject(
+                                                    Expression.Constant(clearMarksInvoker),
+                                                    BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                                );
+                                            }
+                                        case "clearMeasures":
+                                            {
+                                                Action<object> clearMeasuresInvoker = (object nameArg) =>
+                                                {
+                                                    var nameStr = UnwrapValue(nameArg)?.ToString() ?? string.Empty;
+                                                    if (!string.IsNullOrEmpty(nameStr))
+                                                    {
+                                                        self.clearMeasures(nameStr);
+                                                    }
+                                                };
+                                                return new DynamicMetaObject(
+                                                    Expression.Constant(clearMeasuresInvoker),
+                                                    BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                                );
+                                            }
+                                        case "clearResourceTimings":
+                                            {
+                                                Action clearResourceTimingsInvoker = () =>
+                                                {
+                                                    self.clearResourceTimings();
+                                                };
+                                                return new DynamicMetaObject(
+                                                    Expression.Constant(clearResourceTimingsInvoker),
+                                                    BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                                );
+                                            }
+                                        default:
+                                            break;
+                                    }
+                                }
+                                else if (CHtmlPerformance.CHtmlPerformanceProperties.ContainsKey(binder.Name))
+                                {
+                                    switch (binder.Name)
+                                    {
+                                        default:
+                                            break;
+                                    }
+                                }
+                            }
+                            catch { }
+                            
+                            return new DynamicMetaObject(Expression.Constant(self, typeof(object)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                        }
+                        break;
                     case CHtmlMutationObserver mutationObserver:
                         {
                             var self = mutationObserver;
@@ -3616,12 +3707,8 @@ namespace MultiHtmlCraft.Core
                             }
                         }
                         break;
-                    case CHtmlPerformance cHtmlPerformance:
-                        {
-                            var self = cHtmlPerformance;
 
-                            return base.BindGetMember(binder);
-                        }
+                        
                     case CHtmlWindowEvent windowEvent:
                         {
                             var self = windowEvent;
@@ -3699,9 +3786,9 @@ namespace MultiHtmlCraft.Core
                             switch (name)
                             {
                                 case "moveTo":
-                                    return new DynamicMetaObject(Expression.Constant((Action<object, object>)proxyContext.moveTo), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    return new DynamicMetaObject(Expression.Constant((Action<double, double>)proxyContext.moveTo), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                                 case "lineTo":
-                                    return new DynamicMetaObject(Expression.Constant((Action<object, object>)proxyContext.lineTo), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    return new DynamicMetaObject(Expression.Constant((Action<double, double>)proxyContext.lineTo), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                                 case "stroke":
                                     return new DynamicMetaObject(Expression.Constant((Action)proxyContext.stroke), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                                 case "fill":
@@ -3711,15 +3798,15 @@ namespace MultiHtmlCraft.Core
                                 case "closePath":
                                     return new DynamicMetaObject(Expression.Constant((Action)proxyContext.closePath), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                                 case "clearRect":
-                                    return new DynamicMetaObject(Expression.Constant((Action<object, object, object, object>)proxyContext.clearRect), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    return new DynamicMetaObject(Expression.Constant((Action<double, double, double, double>)proxyContext.clearRect), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                                 case "fillRect":
-                                    return new DynamicMetaObject(Expression.Constant((Action<object, object, object, object>)proxyContext.fillRect), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    return new DynamicMetaObject(Expression.Constant((Action<double, double, double, double>)proxyContext.fillRect), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                                 case "strokeRect":
                                     return new DynamicMetaObject(Expression.Constant((Action<object, object, object, object>)proxyContext.strokeRect), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                                 case "translate":
-                                    return new DynamicMetaObject(Expression.Constant((Action<object, object>)proxyContext.translate), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    return new DynamicMetaObject(Expression.Constant((Action<double, double>)proxyContext.translate), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                                 case "rotate":
-                                    return new DynamicMetaObject(Expression.Constant((Action<object>)proxyContext.rotate), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    return new DynamicMetaObject(Expression.Constant((Action<double>)proxyContext.rotate), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                                 case "save":
                                     return new DynamicMetaObject(Expression.Constant((Action)proxyContext.save), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                                 case "restore":
@@ -4293,7 +4380,7 @@ namespace MultiHtmlCraft.Core
             }
 
             var fallback = actual ?? value?.Value;
-            return new DynamicMetaObject(Expression.Constant(fallback, typeof(object)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+           return new DynamicMetaObject(Expression.Constant(fallback, typeof(object)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
         }
 
         public override DynamicMetaObject BindGetIndex(GetIndexBinder binder, DynamicMetaObject[] indexes)
