@@ -358,9 +358,33 @@ namespace MultiHtmlCraft.Core
             {"progress", 316 },
             {"change", 317  },
             {"click", 318  },
-            {"files" , 319   },
+            {"files" , 319},
+            {"nodeVakue", 319},
+            {"naturalWidth", 320},
+            {"naturalHeight", 321},
+            { "currentSrc", 322},
+            { "crossOrigin", 323},
+            { "crossorigin", 324},
+            { "srcset", 325},
+            { "sizes", 326},
+            { "useMap", 327},
+            { "usemap", 328},
+            { "isMap", 329},
+            { "ismap", 330},
+            { "isContentEditable", 331},
+            { "contentEditable", 332},
+            { "spellcheck", 333},
+            { "spellCheck", 334},
+            { "draggable", 335},
+            { "dropzone", 336},
+            { "hidden", 337},
+            { "itemid", 338},
+            { "itemprop", 339},
+            { "itemref", 340},
+            { "itemscope", 341},
+            { "itemtype", 342},
+            { "translate", 343}
 
-            { "nodeVakue", 319   }
 
 
 
