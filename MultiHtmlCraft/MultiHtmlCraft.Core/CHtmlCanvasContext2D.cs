@@ -770,47 +770,75 @@ namespace MultiHtmlCraft.Core
 
         public void ellipse(double x, double y, double rx, double ry, double rotation, double startAngle, double endAngle, bool anticlockwise)
         {
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+            {
+                commonLog.LogEntry($"{this}.ellipse({x}, {y}, {rx}, {ry}, {rotation}, {startAngle}, {endAngle}, {anticlockwise}) method called. Current instruction count: " + (this.___CanvasInstructionsList != null ? this.___CanvasInstructionsList.Count : 0));
+            }
+
+            double safeX = double.IsNaN(x) ? 0 : x;
+            double safeY = double.IsNaN(y) ? 0 : y;
+            if (double.IsNaN(safeX) || double.IsNaN(safeY) || double.IsNaN(rx) || double.IsNaN(ry) || double.IsNaN(rotation) || double.IsNaN(startAngle) || double.IsNaN(endAngle))
+                return;
+
+            if (this.___CanvasTranslatePoint.X != 0 || this.___CanvasTranslatePoint.Y != 0)
+            {
+                safeX += this.___CanvasTranslatePoint.X;
+                safeY += this.___CanvasTranslatePoint.Y;
+            }
+
 #if DEBUG
             try
             {
 #endif
-            if (this.___CanvasInstructionsList != null)
-            {
-                this.___CanvasInstructionsList.Add(new CHtmlCanvasContextInstruction
+                if (this.___CanvasInstructionsList != null)
                 {
-                    InstructionType = CanvasInstructionType.Ellipse,
-                    point = new PointFSpec((float)x, (float)y),
-                    rx = (float)rx,
-                    ry = (float)ry,
-                    rotation = (float)rotation,
-                    startAngle = (float)startAngle,
-                    endAngle = (float)endAngle,
-                    anticlockwise = anticlockwise
-                });
-            }
+                    this.___CanvasInstructionsList.Add(new CHtmlCanvasContextInstruction
+                    {
+                        InstructionType = CanvasInstructionType.Ellipse,
+                        point = new PointFSpec((float)safeX, (float)safeY),
+                        rx = (float)rx,
+                        ry = (float)ry,
+                        rotation = (float)rotation,
+                        startAngle = (float)startAngle,
+                        endAngle = (float)endAngle,
+                        anticlockwise = anticlockwise
+                    });
+                }
 #if DEBUG
             }
             catch { }
 #endif
+
 #if WINDOWS
-            if (this.___CanvasGdiGraphicPath == null) this.___CanvasGdiGraphicPath = new GraphicsPath();
-            this.___CanvasGdiGraphicPath.AddEllipse((float)(x - rx), (float)(y - ry), (float)(rx * 2), (float)(ry * 2));
+    if (this.___CanvasGdiGraphicPath == null) this.___CanvasGdiGraphicPath = new GraphicsPath();
+    this.___CanvasGdiGraphicPath.AddEllipse((float)(safeX - rx), (float)(safeY - ry), (float)(rx * 2), (float)(ry * 2));
 #endif
+
 #if !WINDOWS
-            if (this.___CanvasSkiaGraphicPath == null) {
+            if (this.___CanvasSkiaGraphicPath == null)
+            {
                 this.___CanvasSkiaGraphicPath = new SKPath();
-            } else {
-                this.___CanvasSkiaGraphicPath.Reset(); 
             }
-            
 
-            this.___CanvasSkiaGraphicPath.AddOval(new SKRect((float)(x - rx), (float)(y - ry), (float)(x + rx), (float)(y + ry)));
+            float cx = (float)safeX;
+            float cy = (float)safeY;
+            float rdx = (float)rx;
+            float rdy = (float)ry;
+            double totalAngleRad = this.___CanvasRotateAngle + rotation;
 
+            using (var ovalPath = new SKPath())
+            {
+                ovalPath.AddOval(new SKRect(cx - rdx, cy - rdy, cx + rdx, cy + rdy));
 
-            var _matrix = SkiaSharp.SKMatrix.CreateRotation((float)rotation, (float)x, (float)y);
-            this.___CanvasSkiaGraphicPath.Transform(_matrix);
+                if (Math.Abs(totalAngleRad) > 1e-6)
+                {
+                    float degrees = (float)(totalAngleRad * 180.0 / Math.PI);
+                    var matrix = SKMatrix.CreateRotation(degrees, cx, cy);
+                    ovalPath.Transform(matrix);
+                }
 
-
+                this.___CanvasSkiaGraphicPath.AddPath(ovalPath);
+            }
 #endif
         }
 
@@ -940,6 +968,11 @@ namespace MultiHtmlCraft.Core
                 {
                     this.___canvas2DBrush.Dispose();
                     this.___canvas2DBrush = null;
+
+                }
+                if(commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                {
+                    commonLog.LogEntry($"{this}.fillStyle set to {value?.ToString() ?? "null"}");
                 }
                 this.___contextFillStyleAsObject = value;
                 // Force recreation on next draw if it's an extension object (gradient/pattern)
@@ -952,6 +985,7 @@ namespace MultiHtmlCraft.Core
                 {
                     this.___createBrushFromFillStyleObject(Color.Transparent);
                 }
+                return;
             }
             get { return commonHTML.GetStringValue(this.___contextFillStyleAsObject); }
         }
@@ -3378,9 +3412,9 @@ namespace MultiHtmlCraft.Core
         /// </summary>
 		public void stroke()
         {
-            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
             {
-                commonLog.LogEntry("entering CanvasContext stroke()");
+                commonLog.LogEntry($"{this} entering CanvasContext stroke()");
             }
 
             if (this.___IsDisposing == true)

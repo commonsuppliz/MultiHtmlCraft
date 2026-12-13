@@ -475,7 +475,7 @@ namespace MultiHtmlCraft.Core
                     {
 
 
-                            System.Threading.TimerCallback tb = new System.Threading.TimerCallback(this.MultiversalTimer_Elapsed);
+                            System.Threading.TimerCallback tb = new System.Threading.TimerCallback(this.CHtmlMultiversaWindowlTimer_Elapsed);
                             this.___multiHtmlCraftWindowTimer = new System.Threading.Timer(tb);
                             this.___multiHtmlCraftWindowTimer.Change(_maxInterval, _minInterval);
                     }
@@ -1587,7 +1587,7 @@ namespace MultiHtmlCraft.Core
         private Stopwatch ___multiversalWindowTimerExuecuteTimeStopwatch = new Stopwatch();
         private Stopwatch ___multiversalWindowTimerElapsedTimeStopwatch = new Stopwatch();
 #endif 
-        private void MultiversalTimer_Elapsed(object _o)
+        public void CHtmlMultiversaWindowlTimer_Elapsed(object _o)
         {
           
             if (!System.Threading.Monitor.TryEnter(this.___multiHtmlCraftWindowTimerLockingObject))

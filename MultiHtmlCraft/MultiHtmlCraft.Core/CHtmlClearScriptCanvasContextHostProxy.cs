@@ -525,6 +525,74 @@ namespace MultiHtmlCraft.Core
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.restore exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
+        // CHtmlClearScriptCanvasContextHostProxy 内に追加するメソッド群
+        [ScriptMember]
+        public void fillRectList(string color, object? coords)
+        {
+            if (string.IsNullOrEmpty(color) || coords == null) return;
+
+            try
+            {
+                // 色が変わったときだけ _canvas.fillStyle を更新
+                if (!string.Equals(_lastFillStyleStr, color, StringComparison.Ordinal))
+                {
+                    _lastFillStyleStr = color;
+                    _canvas.fillStyle = color;
+                }
+
+                // パターンA: すでに double[] としてマーシャリングされている場合（最速）
+                if (coords is double[] dArr)
+                {
+                    for (int i = 0; i + 3 < dArr.Length; i += 4)
+                    {
+                        _canvas.fillRect(dArr[i], dArr[i + 1], dArr[i + 2], dArr[i + 3]);
+                    }
+                    return;
+                }
+
+                // パターンB: object[] として渡された場合
+                if (coords is object[] oArr)
+                {
+                    for (int i = 0; i + 3 < oArr.Length; i += 4)
+                    {
+                        if (TryToDouble(oArr[i], out var x) &&
+                            TryToDouble(oArr[i + 1], out var y) &&
+                            TryToDouble(oArr[i + 2], out var w) &&
+                            TryToDouble(oArr[i + 3], out var h))
+                        {
+                            _canvas.fillRect(x, y, w, h);
+                        }
+                    }
+                    return;
+                }
+
+                // パターンC: ClearScript の ScriptObject（JS配列）として渡された場合
+                if (coords is Microsoft.ClearScript.ScriptObject scriptObj)
+                {
+                    var lenObj = scriptObj.GetProperty("length");
+                    int len = lenObj != null ? Convert.ToInt32(lenObj) : 0;
+                    for (int i = 0; i + 3 < len; i += 4)
+                    {
+                        if (TryToDouble(scriptObj.GetProperty(i), out var x) &&
+                            TryToDouble(scriptObj.GetProperty(i + 1), out var y) &&
+                            TryToDouble(scriptObj.GetProperty(i + 2), out var w) &&
+                            TryToDouble(scriptObj.GetProperty(i + 3), out var h))
+                        {
+                            _canvas.fillRect(x, y, w, h);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                try
+                {
+                    if (commonLog.LoggingEnabled)
+                        commonLog.LogEntry("Proxy.fillRectList exception: {0}\n{1}", ex.Message, ex.ToString());
+                }
+                catch { }
+            }
+        }
         [ScriptMember]
     
         public void fillRect(double dx, double dy, double dw, double dh)
@@ -1078,6 +1146,33 @@ namespace MultiHtmlCraft.Core
             catch (Exception ex)
             {
                 try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.drawImage(image, dx, dy, ow, oh) exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
+            }
+        }
+        [ScriptMember]
+        public void rect(object x, object y, object w, object h)
+        {
+            try
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                {
+                    commonLog.LogEntry("Proxy.rect called with types ({0},{1},{2},{3})",
+                        x?.GetType().FullName ?? "<null>",
+                        y?.GetType().FullName ?? "<null>",
+                        w?.GetType().FullName ?? "<null>",
+                        h?.GetType().FullName ?? "<null>");
+                }
+
+                if (TryToDouble(x, out var dx) &&
+                    TryToDouble(y, out var dy) &&
+                    TryToDouble(w, out var dw) &&
+                    TryToDouble(h, out var dh))
+                {
+                    _canvas.rect(dx, dy, dw, dh);
+                }
+            }
+            catch (Exception ex)
+            {
+                try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.rect exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
             }
         }
         [ScriptMember]

@@ -46,12 +46,11 @@ The following table lists representative Web APIs provided by `MultiHtmlCraft.Co
 | `MediaElement` | audio support Implemented | video no-op at present |
 | `WebGLContext` | Present (limited) | Mostly no-op at present |
 | `AudioContext` | Present (limited) | Mostly no-op at present |
-| `XMLHttpRequest` | Implemented (basic) | Basic GET/POST, headers, events (`readyState`, `onload`, `onerror`, etc.) |
+| `XMLHttpRequest` | Implemented  | Basic GET/POST, headers, events (`readyState`, `onload`, `onerror`, `responseXML` etc.) |
 | `fetch` | Implemented |  headers, response handling |
 | `WebSocket` | Implemented | provides basic WebSocket handling |
 | `MutationObserver` | Implemented | provides basic MutationObserver functictionarity|
 | Window basic events (`load`, `resize`, `click`, etc.) | Implemented (basic) | Event listener registration and dispatch supported |
-
 | `Element.addEventListener()` / `Element.removeEventListener()` | Implemented | DOM event handling supported |
 
 
@@ -67,6 +66,8 @@ See the solution explorer for the full project list and references.
 ## Layout Engine & Architecture
 
 - Modular architecture with clear separation of concerns: parsing, DOM, rendering, and scripting.
+- Parse HTML, XML, and SVG into a DOM tree (HtmlDocument, XmlDocument, SvgDocument)
+- HTMLDocuement can be rendered using a layout engine that supports CSS and basic HTML elements with script integration.
 - The core library (`MultiHtmlCraft.Core`) handles HTML parsing, DOM modeling, and rendering abstractions.
 - Script engine integrations are provided by separate projects that implement the `IScriptProcessor` interface.
 - The rendering front-end requires further layout engine needs many improvements.

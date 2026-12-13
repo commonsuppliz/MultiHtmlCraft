@@ -3,6 +3,34 @@
   "WorkspaceRootPath": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview",
+      "RelativeMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{683E233C-A34C-A6D0-1FC6-BEBC9BBF83F5}|MultiHtmlCraft_AvaloniaControl_Form_Test\\MultiHtmlCraft.AvaloniaControl_Form_Test.csproj|c:\\users\\user\\source\\repos\\multihtmlcraft\\multihtmlcraft_avaloniacontrol_form_test\\views\\mainwindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{683E233C-A34C-A6D0-1FC6-BEBC9BBF83F5}|MultiHtmlCraft_AvaloniaControl_Form_Test\\MultiHtmlCraft.AvaloniaControl_Form_Test.csproj|solutionrelative:multihtmlcraft_avaloniacontrol_form_test\\views\\mainwindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9D463BE9-C74A-6FA3-BFF3-E636B41E72AE}|MultiHtmlCraft\\MultiHtmlCraft.Core\\MultiHtmlCraft.Core.csproj|c:\\users\\user\\source\\repos\\multihtmlcraft\\multihtmlcraft\\multihtmlcraft.core\\chtmlnativearray.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9D463BE9-C74A-6FA3-BFF3-E636B41E72AE}|MultiHtmlCraft\\MultiHtmlCraft.Core\\MultiHtmlCraft.Core.csproj|solutionrelative:multihtmlcraft\\multihtmlcraft.core\\chtmlnativearray.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9D463BE9-C74A-6FA3-BFF3-E636B41E72AE}|MultiHtmlCraft\\MultiHtmlCraft.Core\\MultiHtmlCraft.Core.csproj|c:\\users\\user\\source\\repos\\multihtmlcraft\\multihtmlcraft\\multihtmlcraft.core\\chtmlclearscriptdynamicmetaobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9D463BE9-C74A-6FA3-BFF3-E636B41E72AE}|MultiHtmlCraft\\MultiHtmlCraft.Core\\MultiHtmlCraft.Core.csproj|solutionrelative:multihtmlcraft\\multihtmlcraft.core\\chtmlclearscriptdynamicmetaobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16C949F2-4606-882C-BE92-77C28F3B6CDD}|MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\MultiHtmlCraft.AvaroniaControl.csproj|c:\\users\\user\\source\\repos\\multihtmlcraft\\multihtmlcraft\\multihtmlcraft.avaroniacontrol\\multihtmlcraft.avaroniacontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{16C949F2-4606-882C-BE92-77C28F3B6CDD}|MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\MultiHtmlCraft.AvaroniaControl.csproj|solutionrelative:multihtmlcraft\\multihtmlcraft.avaroniacontrol\\multihtmlcraft.avaroniacontrol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{16C949F2-4606-882C-BE92-77C28F3B6CDD}|MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\MultiHtmlCraft.AvaroniaControl.csproj|c:\\users\\user\\source\\repos\\multihtmlcraft\\multihtmlcraft\\multihtmlcraft.avaroniacontrol\\core14.profile.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{16C949F2-4606-882C-BE92-77C28F3B6CDD}|MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\MultiHtmlCraft.AvaroniaControl.csproj|solutionrelative:multihtmlcraft\\multihtmlcraft.avaroniacontrol\\core14.profile.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\CHANGELOG.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
       "RelativeMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|solutionrelative:CHANGELOG.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
     },
@@ -13,14 +41,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{9D463BE9-C74A-6FA3-BFF3-E636B41E72AE}|MultiHtmlCraft\\MultiHtmlCraft.Core\\MultiHtmlCraft.Core.csproj|c:\\users\\user\\source\\repos\\multihtmlcraft\\multihtmlcraft\\multihtmlcraft.core\\chtmlwebsocket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{9D463BE9-C74A-6FA3-BFF3-E636B41E72AE}|MultiHtmlCraft\\MultiHtmlCraft.Core\\MultiHtmlCraft.Core.csproj|solutionrelative:multihtmlcraft\\multihtmlcraft.core\\chtmlwebsocket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview",
-      "RelativeMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
-      "RelativeMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|C:\\Users\\USER\\Pictures\\MultiHtmlCraftolog6.jpg||{58961B49-13E0-48C0-9258-13CBC4D40279}"
@@ -77,11 +97,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 1872,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 10,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 10,
               "Title": "MultiHtmlCraftolog6.jpg",
               "DocumentMoniker": "C:\\Users\\USER\\Pictures\\MultiHtmlCraftolog6.jpg",
               "RelativeDocumentMoniker": "..\\..\\..\\Pictures\\MultiHtmlCraftolog6.jpg",
@@ -89,45 +109,8 @@
               "RelativeToolTip": "..\\..\\..\\Pictures\\MultiHtmlCraftolog6.jpg",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
               "WhenOpened": "2026-10-28T07:10:57.026Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "CHtmlWebSocket.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlWebSocket.cs",
-              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlWebSocket.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlWebSocket.cs",
-              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlWebSocket.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T08:07:39.986Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "CHANGELOG.md [\u30D7\u30EC\u30D3\u30E5\u30FC]",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\CHANGELOG.md",
-              "RelativeDocumentMoniker": "CHANGELOG.md",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\CHANGELOG.md [\u30D7\u30EC\u30D3\u30E5\u30FC]",
-              "RelativeToolTip": "CHANGELOG.md [\u30D7\u30EC\u30D3\u30E5\u30FC]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-11-30T07:48:05.342Z",
-              "EditorCaption": " [\u30D7\u30EC\u30D3\u30E5\u30FC]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "CHANGELOG.md",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\CHANGELOG.md",
-              "RelativeDocumentMoniker": "CHANGELOG.md",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\CHANGELOG.md",
-              "RelativeToolTip": "CHANGELOG.md",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-11-30T07:41:26.777Z",
-              "EditorCaption": ""
+              "IsPinned": true,
+              "OwnerCaption": "%3"
             },
             {
               "$type": "Bookmark",
@@ -151,67 +134,61 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "CHtmlGraphicContainer.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlGraphicContainer.cs",
-              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlGraphicContainer.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlGraphicContainer.cs",
-              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlGraphicContainer.cs",
-              "ViewState": "AgIAADYAAAAAAAAAAAAgwEIAAAAGAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "MainWindow.axaml.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft_AvaloniaControl_Form_Test\\Views\\MainWindow.axaml.cs",
+              "RelativeDocumentMoniker": "MultiHtmlCraft_AvaloniaControl_Form_Test\\Views\\MainWindow.axaml.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft_AvaloniaControl_Form_Test\\Views\\MainWindow.axaml.cs",
+              "RelativeToolTip": "MultiHtmlCraft_AvaloniaControl_Form_Test\\Views\\MainWindow.axaml.cs",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAAAKMAAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-09T18:32:23.162Z"
+              "WhenOpened": "2026-12-12T20:14:48.54Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "MulversalRenderer.Core.Test.csproj",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft.Test\\MulversalRenderer.Core.Test.csproj",
-              "RelativeDocumentMoniker": "MultiHtmlCraft.Test\\MulversalRenderer.Core.Test.csproj",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft.Test\\MulversalRenderer.Core.Test.csproj",
-              "RelativeToolTip": "MultiHtmlCraft.Test\\MulversalRenderer.Core.Test.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAA6AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-11-09T18:29:34.908Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "MultiHtmlCraft_WinFormsTest.csproj",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft_Winforms_Test\\MultiHtmlCraft_WinFormsTest.csproj",
-              "RelativeDocumentMoniker": "MultiHtmlCraft_Winforms_Test\\MultiHtmlCraft_WinFormsTest.csproj",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft_Winforms_Test\\MultiHtmlCraft_WinFormsTest.csproj",
-              "RelativeToolTip": "MultiHtmlCraft_Winforms_Test\\MultiHtmlCraft_WinFormsTest.csproj",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-11-09T18:28:21.261Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "CHtmlMultiHtmlCraft_WinformsControl.cs",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\CHtmlMultiHtmlCraft_WinformsControl.cs",
-              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\CHtmlMultiHtmlCraft_WinformsControl.cs",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\CHtmlMultiHtmlCraft_WinformsControl.cs",
-              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\CHtmlMultiHtmlCraft_WinformsControl.cs",
-              "ViewState": "AgIAAG0AAAAAAAAAAAAQwLEAAAA8AAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "MultiHtmlCraft.AvaroniaControl.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\MultiHtmlCraft.AvaroniaControl.cs",
+              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\MultiHtmlCraft.AvaroniaControl.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\MultiHtmlCraft.AvaroniaControl.cs",
+              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\MultiHtmlCraft.AvaroniaControl.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAkwBsAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-09T18:27:44.786Z"
+              "WhenOpened": "2026-12-12T20:02:37.654Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "MultiHtmlCraft.WinformsControl.csproj",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\MultiHtmlCraft.WinformsControl.csproj",
-              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\MultiHtmlCraft.WinformsControl.csproj",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\MultiHtmlCraft.WinformsControl.csproj",
-              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\MultiHtmlCraft.WinformsControl.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-11-09T18:25:31.844Z"
+              "DocumentIndex": 6,
+              "Title": "Core14.profile.xml",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\Core14.profile.xml",
+              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\Core14.profile.xml",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\Core14.profile.xml",
+              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\Core14.profile.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-12-12T20:02:35.862Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAACkAAAAAAAAAAAAAADAAAAB0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-08-08T20:26:57.953Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "README.md [\u30D7\u30EC\u30D3\u30E5\u30FC]",
               "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md",
               "RelativeDocumentMoniker": "README.md",
@@ -219,11 +196,142 @@
               "RelativeToolTip": "README.md [\u30D7\u30EC\u30D3\u30E5\u30FC]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
               "WhenOpened": "2026-08-08T20:28:07.092Z",
-              "EditorCaption": " [\u30D7\u30EC\u30D3\u30E5\u30FC]"
+              "EditorCaption": " [\u30D7\u30EC\u30D3\u30E5\u30FC]",
+              "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 4,
+              "Title": "CHtmlClearScriptDynamicMetaObject.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlClearScriptDynamicMetaObject.cs",
+              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlClearScriptDynamicMetaObject.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlClearScriptDynamicMetaObject.cs",
+              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlClearScriptDynamicMetaObject.cs",
+              "ViewState": "AgIAAG4MAAAAAAAAAAAAAG4MAABvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T20:14:43.964Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CHtmlNativeArray.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlNativeArray.cs",
+              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlNativeArray.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlNativeArray.cs",
+              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlNativeArray.cs",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAqwIIAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T20:14:46.282Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CHtmlWebSocket.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlWebSocket.cs",
+              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlWebSocket.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlWebSocket.cs",
+              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlWebSocket.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T08:07:39.986Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CHANGELOG.md [\u30D7\u30EC\u30D3\u30E5\u30FC]",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\CHANGELOG.md",
+              "RelativeDocumentMoniker": "CHANGELOG.md",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\CHANGELOG.md [\u30D7\u30EC\u30D3\u30E5\u30FC]",
+              "RelativeToolTip": "CHANGELOG.md [\u30D7\u30EC\u30D3\u30E5\u30FC]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-11-30T07:48:05.342Z",
+              "EditorCaption": " [\u30D7\u30EC\u30D3\u30E5\u30FC]",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CHANGELOG.md",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\CHANGELOG.md",
+              "RelativeDocumentMoniker": "CHANGELOG.md",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\CHANGELOG.md",
+              "RelativeToolTip": "CHANGELOG.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-11-30T07:41:26.777Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "CHtmlGraphicContainer.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlGraphicContainer.cs",
+              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlGraphicContainer.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlGraphicContainer.cs",
+              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlGraphicContainer.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAgwEIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-09T18:32:23.162Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MulversalRenderer.Core.Test.csproj",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft.Test\\MulversalRenderer.Core.Test.csproj",
+              "RelativeDocumentMoniker": "MultiHtmlCraft.Test\\MulversalRenderer.Core.Test.csproj",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft.Test\\MulversalRenderer.Core.Test.csproj",
+              "RelativeToolTip": "MultiHtmlCraft.Test\\MulversalRenderer.Core.Test.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-09T18:29:34.908Z",
+              "OwnerCaption": "MulversalRenderer.Core.Test.csproj"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MultiHtmlCraft_WinFormsTest.csproj",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft_Winforms_Test\\MultiHtmlCraft_WinFormsTest.csproj",
+              "RelativeDocumentMoniker": "MultiHtmlCraft_Winforms_Test\\MultiHtmlCraft_WinFormsTest.csproj",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft_Winforms_Test\\MultiHtmlCraft_WinFormsTest.csproj",
+              "RelativeToolTip": "MultiHtmlCraft_Winforms_Test\\MultiHtmlCraft_WinFormsTest.csproj",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-09T18:28:21.261Z",
+              "OwnerCaption": "MultiHtmlCraft_WinFormsTest.csproj"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CHtmlMultiHtmlCraft_WinformsControl.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\CHtmlMultiHtmlCraft_WinformsControl.cs",
+              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\CHtmlMultiHtmlCraft_WinformsControl.cs",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\CHtmlMultiHtmlCraft_WinformsControl.cs",
+              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\CHtmlMultiHtmlCraft_WinformsControl.cs",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAQwLEAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-09T18:27:44.786Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MultiHtmlCraft.WinformsControl.csproj",
+              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\MultiHtmlCraft.WinformsControl.csproj",
+              "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\MultiHtmlCraft.WinformsControl.csproj",
+              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\MultiHtmlCraft.WinformsControl.csproj",
+              "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.WinformsControl\\MultiHtmlCraft.WinformsControl.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-09T18:25:31.844Z",
+              "OwnerCaption": "MultiHtmlCraft.WinformsControl.csproj"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft.Test\\Program.cs",
               "RelativeDocumentMoniker": "MultiHtmlCraft.Test\\Program.cs",
@@ -231,11 +339,12 @@
               "RelativeToolTip": "MultiHtmlCraft.Test\\Program.cs",
               "ViewState": "AgIAAIwAAAAAAAAAAAAQwLoAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-09T18:37:55.167Z"
+              "WhenOpened": "2026-11-09T18:37:55.167Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 12,
               "Title": "MultiHtmlCraft.AvaroniaControl.csproj",
               "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\MultiHtmlCraft.AvaroniaControl.csproj",
               "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\MultiHtmlCraft.AvaroniaControl.csproj",
@@ -243,11 +352,12 @@
               "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.AvaroniaControl\\MultiHtmlCraft.AvaroniaControl.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-11-09T18:24:34.422Z"
+              "WhenOpened": "2026-11-09T18:24:34.422Z",
+              "OwnerCaption": "MultiHtmlCraft.AvaroniaControl.csproj"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 19,
               "Title": "ClearScriptProcessor.csproj",
               "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\ClearScriptProcessor\\ClearScriptProcessor.csproj",
               "RelativeDocumentMoniker": "MultiHtmlCraft\\ClearScriptProcessor\\ClearScriptProcessor.csproj",
@@ -255,11 +365,12 @@
               "RelativeToolTip": "MultiHtmlCraft\\ClearScriptProcessor\\ClearScriptProcessor.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-11-09T18:24:24.752Z"
+              "WhenOpened": "2026-11-09T18:24:24.752Z",
+              "OwnerCaption": "ClearScriptProcessor.csproj"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 11,
               "Title": "MultiHtmlCraft.Core.csproj",
               "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\MultiHtmlCraft.Core.csproj",
               "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.Core\\MultiHtmlCraft.Core.csproj",
@@ -267,11 +378,12 @@
               "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.Core\\MultiHtmlCraft.Core.csproj",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-11-09T18:21:36.346Z"
+              "WhenOpened": "2026-11-09T18:21:36.346Z",
+              "OwnerCaption": "MultiHtmlCraft.Core.csproj"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 20,
               "Title": "CHtmlConsole.cs",
               "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlConsole.cs",
               "RelativeDocumentMoniker": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlConsole.cs",
@@ -279,11 +391,12 @@
               "RelativeToolTip": "MultiHtmlCraft\\MultiHtmlCraft.Core\\CHtmlConsole.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAOcAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-22T14:54:17.605Z"
+              "WhenOpened": "2026-09-22T14:54:17.605Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 21,
               "Title": ".gitignore",
               "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\.gitignore",
               "RelativeDocumentMoniker": ".gitignore",
@@ -291,19 +404,8 @@
               "RelativeToolTip": ".gitignore",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-08-22T10:07:19.729Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "README.md",
-              "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md",
-              "RelativeDocumentMoniker": "README.md",
-              "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md",
-              "RelativeToolTip": "README.md",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-08-08T20:26:57.953Z"
+              "WhenOpened": "2026-08-22T10:07:19.729Z",
+              "OwnerCaption": "%3"
             }
           ]
         },

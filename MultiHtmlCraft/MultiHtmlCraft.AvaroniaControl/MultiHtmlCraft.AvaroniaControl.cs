@@ -31,10 +31,104 @@ namespace MultiHtmlCraft.AvaroniaControl
         private static readonly System.Collections.Generic.Dictionary<(SkiaSharp.SKTypeface, float), SkiaSharp.SKPaint> _skPaintCache = new System.Collections.Generic.Dictionary<(SkiaSharp.SKTypeface, float), SkiaSharp.SKPaint>();
         CHtmlGraphicContainer? _avaloniaGraphicContainer = null;
 
+        private IDisposable? _frameSubscription;
+        private TimeSpan? _lastElapsed;
+        private bool _isFrameLoopRunning;
+       
+
 
         private readonly Canvas _canvas;
+        private TopLevel? _topLevel;
+        private bool _isLoopRunning = false;
+        private TimeSpan _lastFrameTime = TimeSpan.Zero;
 
+        private void MultiversalAvaroniaControl_AttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
+        {
+            _topLevel = TopLevel.GetTopLevel(this);
+            StartAnimationLoop();
+        }
 
+        private void MultiversalAvaroniaControl_DetachedFromVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
+        {
+            _isLoopRunning = false;
+            _topLevel = null;
+        }
+
+        private void StartAnimationLoop()
+        {
+            if (_isLoopRunning || _topLevel == null) return;
+            _isLoopRunning = true;
+            _lastFrameTime = TimeSpan.Zero;
+            _topLevel.RequestAnimationFrame(OnAnimationFrame);
+        }
+
+        private void OnAnimationFrame(TimeSpan timestamp)
+        {
+            if (!_isLoopRunning || _topLevel == null) return;
+
+            
+            if (___multiversalWindow != null)
+            {
+              
+                ___multiversalWindow.CHtmlMultiversaWindowlTimer_Elapsed(timestamp -_lastFrameTime);
+            }
+
+            
+            this.InvalidateVisual();
+
+            
+            _topLevel.RequestAnimationFrame(OnAnimationFrame);
+        
+        }
+
+        protected void StartFrameLoop()
+        {
+            if (_isFrameLoopRunning)
+                return;
+
+            var topLevel = TopLevel.GetTopLevel(this);
+            if (topLevel is null)
+                return;
+
+            _isFrameLoopRunning = true;
+            _lastElapsed = null;
+            ScheduleNextFrame(topLevel);
+        }
+
+        // 必要に応じてアニメーションループを停止する
+        protected void StopFrameLoop()
+        {
+            _isFrameLoopRunning = false;
+            _lastElapsed = null;
+            _frameSubscription?.Dispose();
+            _frameSubscription = null;
+        }
+
+        private void ScheduleNextFrame(TopLevel topLevel)
+        {
+            if (!_isFrameLoopRunning)
+                return;
+
+         
+
+        }
+
+        protected virtual void OnFrameTick(TimeSpan delta, TimeSpan elapsed)
+        {
+     
+        }
+
+        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnAttachedToVisualTree(e);
+            // 常時ループにせず、アニメーションや補間が必要なときだけ StartFrameLoop() を呼ぶのがおすすめ
+        }
+
+        protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            StopFrameLoop();
+            base.OnDetachedFromVisualTree(e);
+        }
         private static SkiaSharp.SKFont GetOrCreateSkFont(SkiaSharp.SKTypeface tf, float size)
         {
             var key = (tf, size);
@@ -179,8 +273,8 @@ namespace MultiHtmlCraft.AvaroniaControl
             this.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Stretch;
 
 
-            this.AttachedToVisualTree += MultiversalAvaroniaControl_AttachedToVisualTree;
-            this.DetachedFromVisualTree += MultiversalAvaroniaControl_DetachedFromVisualTree;
+           // this.AttachedToVisualTree += MultiversalAvaroniaControl_AttachedToVisualTree;
+           // this.DetachedFromVisualTree += MultiversalAvaroniaControl_DetachedFromVisualTree;
         }
 
         // 削除: ScrollViewer_PropertyChanged メソッド（CachedScrollViewer_PropertyChanged に統合）
@@ -189,34 +283,17 @@ namespace MultiHtmlCraft.AvaroniaControl
         {
             add
             {
-                throw new NotImplementedException();
+                commonLog.LogEntry("TODO ILogicalScrollable.ScrollInvalidated event subscription attempted, but not implemented.");
             }
 
             remove
             {
-                throw new NotImplementedException();
+                commonLog.LogEntry("TODO ILogicalScrollable.ScrollInvalidated event remove subscription attempted, but not implemented.");
             }
         }
 
-        private void MultiversalAvaroniaControl_AttachedToVisualTree(object? sender, Avalonia.VisualTreeAttachmentEventArgs e)
-        {
-            Debug.WriteLine($"Attached. Bounds={Bounds}");
 
-            // 内部で作成した ScrollViewer がある場合はそれを使用
-            // 外部の ScrollViewer は探さない
-            if (_cachedScrollViewer == null || !_isScrollViewerCacheValid)
-            {
-                FindAndCacheScrollViewer();
-            }
 
-            CacheRenderScaling();
-            InvalidateVisual();
-        }
-
-        private void MultiversalAvaroniaControl_DetachedFromVisualTree(object? sender, Avalonia.VisualTreeAttachmentEventArgs e)
-        {
-            ClearAllCache();
-        }
 
         // Minimal navigate implementation: creates document via core library and raises DocumentLoaded when done.
         public async Task navigate(string URL, params object[] args)

@@ -65,7 +65,7 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 //txt.Text ="http://localhost/canvas/jagarikin/angelic_weapon_RGBA.html";// Angelic Weapon Test by jagarikin RGBA
                 // txt.Text = "http://localhost/canvas/CanvasBeginPathClosePathMove.html"; // Canvas BeginPath ClosePath MoveTo Test OK
 
-               // txt.Text = "http://localhost/phoria.js-master/test1t_noGUI.html"; // Phoria Textbure
+                // txt.Text = "http://localhost/phoria.js-master/test1t_noGUI.html"; // Phoria Textbure
                 // txt.Text = "http://localhost/canvas/CanvasClipTest1.html"; // Canvas Clip Test OK
                 //txt.Text = "http://localhost/mariohtml5-master/minTest.html"; // Mario HTML5 Test OnProgress
                 ///txt.Text = "http://localhost/canvas/CanvasMouseMoveTest1.html"; //
@@ -160,9 +160,20 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
 
                 //txt.Text = "http://localhost/canvas/Mario_Game_from_Gemini2_Working.html"; // Mario Game from Gemini Test 2 Debug
 
-                //txt.Text = "http://localhost/canvas/Mario_Game_from_Gemini3_with_Fireball.html"; // Mario Game from Gemini Test 2 Debug, not working.
-               txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest1.html" ; // Xevious Test From Gemini Test 1  Fuurefix suggested by Gemini, not working.
+                txt.Text = "http://localhost/canvas/Mario_Game_from_Gemini3_with_Fireball.html"; // Mario Game from Gemini Test 2 Debug, not working.
+                //txt.Text = "http://localhost/canvas/Mario_Game_from_Gemini3_Working.html"; //
+                //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest1.html" ; // Xevious Test From Gemini Test 1  Fuurefix suggested by Gemini, not working.
+                //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest2.html";// Xevious Test From Gemini Test 2 Fuurefix suggested by Gemini,
+
+                //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest4.html";// Xevious Test From Gemini Test 4 Fuurefix suggested by Gemini, 
+                //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest3.html";// Xevious Test From Gemini Test 3 Fuurefix suggested by Gemini,
+
+                //txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini_StrokeTest1.html";// Xevious Test From Gemini Stroke Test 1 Fuurefix suggested by Gemini,
+                //txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini_TroidTest1.html"; // Xevious Test From Gemini Troid Test 1 Fuurefix suggested by Gemini,
+                //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest1.html"; // Xevious Test From Gemini Test 1 Fuurefix suggested by Gemini,
             }
+
+
 
             if (btnGo != null && txt != null && _multiView != null)
             {
