@@ -10,12 +10,14 @@ using Avalonia.Remote.Protocol.Input;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Microsoft.ClearScript;
 using MultiHtmlCraft.Core;
 using MultiHtmlCraft.Interfaces;
 using NiL.JS.Expressions;
 using System;
 using System.Diagnostics;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -34,9 +36,12 @@ namespace MultiHtmlCraft.AvaroniaControl
         private IDisposable? _frameSubscription;
         private TimeSpan? _lastElapsed;
         private bool _isFrameLoopRunning;
-       
+        private CancellationTokenSource? _loopCts;
 
 
+
+
+        private readonly object _loopLock = new();
         private readonly Canvas _canvas;
         private TopLevel? _topLevel;
         private bool _isLoopRunning = false;
@@ -56,10 +61,27 @@ namespace MultiHtmlCraft.AvaroniaControl
 
         private void StartAnimationLoop()
         {
-            if (_isLoopRunning || _topLevel == null) return;
-            _isLoopRunning = true;
-            _lastFrameTime = TimeSpan.Zero;
-            _topLevel.RequestAnimationFrame(OnAnimationFrame);
+            TopLevel? topLevel;
+            CancellationToken token;
+
+            lock (_loopLock)
+            {
+                if (_isFrameLoopRunning)
+                    return;
+
+                topLevel = TopLevel.GetTopLevel(this);
+                if (topLevel is null)
+                    return;
+
+                _loopCts?.Dispose();
+                _loopCts = new CancellationTokenSource();
+                token = _loopCts.Token;
+
+                _isFrameLoopRunning = true;
+                _lastElapsed = null;
+            }
+
+            ScheduleNextFrame(topLevel, token);
         }
 
         private void OnAnimationFrame(TimeSpan timestamp)
@@ -83,34 +105,145 @@ namespace MultiHtmlCraft.AvaroniaControl
 
         protected void StartFrameLoop()
         {
-            if (_isFrameLoopRunning)
-                return;
+            TopLevel? topLevel;
+            CancellationToken token;
 
-            var topLevel = TopLevel.GetTopLevel(this);
-            if (topLevel is null)
-                return;
+            lock (_loopLock)
+            {
+                if (_isFrameLoopRunning)
+                    return;
 
-            _isFrameLoopRunning = true;
-            _lastElapsed = null;
-            ScheduleNextFrame(topLevel);
+                topLevel = TopLevel.GetTopLevel(this);
+                if (topLevel is null)
+                    return;
+
+                _loopCts?.Dispose();
+                _loopCts = new CancellationTokenSource();
+                token = _loopCts.Token;
+
+                _isFrameLoopRunning = true;
+                _lastElapsed = null;
+            }
+
+            ScheduleNextFrame(topLevel, token);
         }
 
-        // 必要に応じてアニメーションループを停止する
+        
         protected void StopFrameLoop()
         {
-            _isFrameLoopRunning = false;
-            _lastElapsed = null;
-            _frameSubscription?.Dispose();
-            _frameSubscription = null;
+            IDisposable? subscriptionToDispose;
+            CancellationTokenSource? ctsToCancel;
+
+            lock (_loopLock)
+            {
+                _isFrameLoopRunning = false;
+                _lastElapsed = null;
+
+                ctsToCancel = _loopCts;
+                _loopCts = null;
+
+                subscriptionToDispose = _frameSubscription;
+                _frameSubscription = null;
+            }
+
+            try
+            {
+                ctsToCancel?.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+                
+            }
+            finally
+            {
+                ctsToCancel?.Dispose();
+            }
+
+            subscriptionToDispose?.Dispose();
         }
-
-        private void ScheduleNextFrame(TopLevel topLevel)
+        protected virtual bool OnFrameTick(TimeSpan delta, TimeSpan elapsed, CancellationToken cancellationToken)
         {
-            if (!_isFrameLoopRunning)
-                return;
+            if (cancellationToken.IsCancellationRequested || !_isFrameLoopRunning || VisualRoot is null)
+                return false;
 
-         
+           
+   
 
+            try
+            {
+                
+           
+
+                if (cancellationToken.IsCancellationRequested || !_isFrameLoopRunning)
+                    return false;
+                // Call into the script library to handle frame updates
+
+
+
+                return true;
+            }
+            catch (ScriptEngineException ex)
+            {
+                
+                HandleFrameScriptError(ex);
+                return false;
+            }
+            catch (ObjectDisposedException)
+            {
+                
+                return false;
+            }
+            catch (OperationCanceledException)
+            {
+                return false;
+            }
+        }
+        protected virtual void HandleFrameScriptError(Exception ex)
+        {
+            if(MultiHtmlCraft.Core.commonLog.LoggingEnabled && MultiHtmlCraft.Core.commonLog.LogLevel >= 7)
+            {
+                MultiHtmlCraft.Core.commonLog.LogEntry($"AvaoniaUI RequestAnimationFrame loop script error: {ex}");
+            }
+        }
+        private void ScheduleNextFrame(TopLevel topLevel, CancellationToken token)
+        {
+            lock (_loopLock)
+            {
+                if (!_isFrameLoopRunning || token.IsCancellationRequested || VisualRoot is null)
+                {
+                    _isFrameLoopRunning = false;
+                    return;
+                }
+            }
+
+            // RequestAnimationFrame は void を返すため代入せずに呼ぶ
+            topLevel.RequestAnimationFrame(elapsed =>
+            {
+                if (token.IsCancellationRequested || !_isFrameLoopRunning || VisualRoot is null)
+                {
+                    StopFrameLoop();
+                    return;
+                }
+
+                var delta = _lastElapsed.HasValue ? elapsed - _lastElapsed.Value : TimeSpan.Zero;
+                _lastElapsed = elapsed;
+
+                var shouldContinue = OnFrameTick(delta, elapsed, token);
+                if (!shouldContinue || token.IsCancellationRequested || !_isFrameLoopRunning || VisualRoot is null)
+                {
+                    StopFrameLoop();
+                    return;
+                }
+
+                var currentTopLevel = TopLevel.GetTopLevel(this);
+                if (currentTopLevel is null)
+                {
+                    StopFrameLoop();
+                    return;
+                }
+
+                ScheduleNextFrame(currentTopLevel, token);
+            });
         }
 
         protected virtual void OnFrameTick(TimeSpan delta, TimeSpan elapsed)

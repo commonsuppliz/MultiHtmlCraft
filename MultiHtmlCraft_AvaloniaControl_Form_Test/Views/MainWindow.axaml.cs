@@ -160,7 +160,7 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
 
                 //txt.Text = "http://localhost/canvas/Mario_Game_from_Gemini2_Working.html"; // Mario Game from Gemini Test 2 Debug
 
-                txt.Text = "http://localhost/canvas/Mario_Game_from_Gemini3_with_Fireball.html"; // Mario Game from Gemini Test 2 Debug, not working.
+                //txt.Text = "http://localhost/canvas/Mario_Game_from_Gemini3_with_Fireball.html"; // Mario Game from Gemini Test 2 Debug, not working.
                 //txt.Text = "http://localhost/canvas/Mario_Game_from_Gemini3_Working.html"; //
                 //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest1.html" ; // Xevious Test From Gemini Test 1  Fuurefix suggested by Gemini, not working.
                 //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest2.html";// Xevious Test From Gemini Test 2 Fuurefix suggested by Gemini,
@@ -171,6 +171,7 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 //txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini_StrokeTest1.html";// Xevious Test From Gemini Stroke Test 1 Fuurefix suggested by Gemini,
                 //txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini_TroidTest1.html"; // Xevious Test From Gemini Troid Test 1 Fuurefix suggested by Gemini,
                 //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest1.html"; // Xevious Test From Gemini Test 1 Fuurefix suggested by Gemini,
+                txt.Text = "http://localhost/jstest/windowScreentest1.html"; // Window Screen Test 1 Fuurefix suggested by Gemini,
             }
 
 

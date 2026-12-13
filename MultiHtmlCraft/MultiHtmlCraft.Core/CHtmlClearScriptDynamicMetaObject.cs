@@ -1001,6 +1001,18 @@ namespace MultiHtmlCraft.Core
                             var props = CHtmlCanvas2DImageData.CHtmlCanvas2DImageDataProperties.Keys ?? Enumerable.Empty<string>();
                             return props;
                         }
+                    case CHtmlScreenOrientation screenOrientation:
+                        {
+                            var props = CHtmlScreenOrientation.CHtmlScreenOrientationPropertyList.Keys ?? Enumerable.Empty<string>();
+                            var methods = CHtmlScreenOrientation.CHtmlScreenOrientationMethodList.Keys ?? Enumerable.Empty<string>();
+                            return props.Concat(methods);
+                        }
+                    case CHtmlScreen screen:
+                        {
+                            var props = CHtmlScreen.CHtmlScreenPropertyList.Keys ?? Enumerable.Empty<string>();
+
+                            return props;
+                        }
                     case CHtmlVideoElement videoElement:
                         {
                             var props = CHtmlElement.CHtmlElementProperties?.Keys ?? Enumerable.Empty<string>();
@@ -2543,7 +2555,14 @@ namespace MultiHtmlCraft.Core
                             return new DynamicMetaObject(Expression.Constant(res, typeof(object)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                         }
                         break;
-                    
+                    case CHtmlScreen cHtmlScreen:
+                        {
+                            var self = cHtmlScreen;
+                            var res = self.GetDynamicMember(binder.Name);
+                            return new DynamicMetaObject(Expression.Constant(res, typeof(object)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                        }
+                        break;
+
                     case CHtmlFetchResponse fetchresponse:
                     {
                             var self = fetchresponse;

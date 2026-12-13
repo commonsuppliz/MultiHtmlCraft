@@ -331,6 +331,8 @@ namespace MultiHtmlCraft.Core
         public CHtmlWindowEvent ___event = null;
         internal CHtmlPerformance ___performance = null;
 
+        internal CHtmlScreen ___screen = null;
+
         internal CHtmlWebSpeechSynthehesis ___speechSynthehesis = null;
 
         public delegate void controlVoidDelegete();
@@ -553,6 +555,10 @@ namespace MultiHtmlCraft.Core
             {
                 this.___navigator = new CHtmlNavigator();
             }
+            if(this.___screen == null)
+            {
+                this.___screen = new CHtmlScreen();
+            }
 
             this.___WindowURLObjectInstance = new CHtmlWindowURL();
             if (this.___event == null)
@@ -674,6 +680,17 @@ namespace MultiHtmlCraft.Core
                     this.___performance = new CHtmlPerformance();
                 }
                 return this.___performance;
+            }
+        }
+        public object screen
+        {
+            get
+            {
+                if (this.___screen == null)
+                {
+                    this.___screen = new CHtmlScreen();
+                }
+                return this.___screen;
             }
         }
 
@@ -2755,6 +2772,8 @@ namespace MultiHtmlCraft.Core
 
                     case "devicePixelRatio":
                         return 1.0;
+                    case "screen":
+                        return this.___screen;
 
                     case "CanvasRenderingContext2D":
                         return new CHtmlCanvasContext2D();
@@ -4836,11 +4855,24 @@ s               else
         }
         public object scrollTo(Object[] args)
         {
-            return null;
+            if (args == null || args.Length < 2)
+            {
+                return null;
+            }
+            else
+            {
+                return null;
+            }
         }
         public object scrollBy(Object[] args)
         {
-            return null;
+            if (args == null || args.Length < 2)
+            {
+                return null;
+            }else
+            {
+                return null;
+            }
         }
         public object moveTo(Object[] args)
         {

@@ -768,6 +768,23 @@ namespace ClearScriptProcessor
                 catch { }
                 try
                 {
+                    _v8Engine.AddHostObject("__host_window_scrollTo_delegate", new Func<object, object>((arg) =>
+                    {
+                        try { var a = normalizeHostDelegateArgs(arg); return ((IMultiversalWindow)window).scrollTo(a); } catch { return null; }
+                    }));
+                }
+                catch { }
+                try
+                {
+                    _v8Engine.AddHostObject("__host_window_scrollBy_delegate", new Func<object, object>((arg) =>
+                    {
+                        try { var a = normalizeHostDelegateArgs(arg); return ((IMultiversalWindow)window).scrollBy(a); } catch { return null; }
+                    }));
+                }
+                catch { }
+
+                try
+                {
                     _v8Engine.AddHostObject("__host_window_requestAnimationFrame_delegate", new Func<object, object>((arg) =>
                     {
                         try { var a = normalizeHostDelegateArgs(arg); return ((IMultiversalWindow)window).requestAnimationFrame(a); } catch { return null; }
@@ -790,6 +807,7 @@ namespace ClearScriptProcessor
                     }));
                 }
                 catch { }
+
                 // Additionally, try to call document-level interval/timeouts which ultimately
                 // should delegate to CHtmlDocument.setIntervalInner / setTimeoutInner. This
                 // helps in cases where the window implementation does not directly forward to
@@ -891,7 +909,8 @@ namespace ClearScriptProcessor
                 target.setInterval = function(){ try { if (typeof __host_window_setInterval_delegate !== 'undefined') return __host_window_setInterval_delegate(Array.prototype.slice.call(arguments)); if (host && typeof host.setInterval === 'function') return host.setInterval.apply(host, arguments); } catch(e){} return undefined; };
                 target.clearTimeout = function(id){ try { if (host && typeof host.clearTimeout === 'function') return host.clearTimeout(id); } catch(e){} return undefined; };
                 target.clearInterval = function(id){ try { if (host && typeof host.clearInterval === 'function') return host.clearInterval(id); } catch(e){} return undefined; };
-
+                target.scrollTo = function(){ try { if (typeof __host_window_scrollTo_delegate !== 'undefined') return __host_window_scrollTo_delegate(Array.prototype.slice.call(arguments)); if (host && typeof host.scrollTo === 'function') return host.scrollTo.apply(host, arguments); } catch(e){}  return undefined; };
+                                target.scrollBy = function(){ try { if (typeof __host_window_scrollBy_delegate !== 'undefined') return __host_window_scrollBy_delegate(Array.prototype.slice.call(arguments)); if (host && typeof host.scrollBy === 'function') return host.scrollBy.apply(host, arguments); } catch(e){}  return undefined; };
 
                  target.getComputedStyle = function(){ try { if (typeof __host_window_getComputedStyle_delegate !== 'undefined') return __host_window_getComputedStyle_delegate(Array.prototype.slice.call(arguments)); if (host && typeof host.getComputedStyle === 'function') return host.getComputedStyle.apply(host, arguments); } catch(e){} return undefined; };
 

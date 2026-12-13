@@ -1191,6 +1191,7 @@ namespace MultiHtmlCraft.Core
                         }
                         try { 
                         processor.put("performance", doc.___window.performance);
+                        processor.put("screen", doc.___window.screen);
                         }
                         catch { }
                         // Ensure the document host object is exposed to ClearScript as a host object
@@ -31942,7 +31943,10 @@ namespace MultiHtmlCraft.Core
 
         public void scrollTo_viaWindow(object p1, object p2)
         {
-
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
+            {
+                commonLog.LogEntry("scrollTo_viaWindow({0},{1}) is called", p1, p2);
+            }
         }
         public void captureEvents(object oEvent)
         {
