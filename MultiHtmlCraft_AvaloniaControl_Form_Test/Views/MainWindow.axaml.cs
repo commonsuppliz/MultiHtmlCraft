@@ -165,13 +165,19 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest1.html" ; // Xevious Test From Gemini Test 1  Fuurefix suggested by Gemini, not working.
                 //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest2.html";// Xevious Test From Gemini Test 2 Fuurefix suggested by Gemini,
 
-                //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest4.html";// Xevious Test From Gemini Test 4 Fuurefix suggested by Gemini, 
+
                 //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest3.html";// Xevious Test From Gemini Test 3 Fuurefix suggested by Gemini,
 
                 //txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini_StrokeTest1.html";// Xevious Test From Gemini Stroke Test 1 Fuurefix suggested by Gemini,
-                //txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini_TroidTest1.html"; // Xevious Test From Gemini Troid Test 1 Fuurefix suggested by Gemini,
+                //txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini_TroidTest1.html"; // Xevious Test From Gemini Troid Test 1 Fuurefix suggested by Gemini, Enemy is working , Generally OK
                 //txt.Text = "http://localhost/canvas/Xevious_Game_from_GeminiTest1.html"; // Xevious Test From Gemini Test 1 Fuurefix suggested by Gemini,
-                txt.Text = "http://localhost/jstest/windowScreentest1.html"; // Window Screen Test 1 Fuurefix suggested by Gemini,
+                //txt.Text = "http://localhost/jstest/windowScreentest1.html"; // Window Screen Test 1 Fuurefix suggested by Gemini,
+                //txt.Text = "http://localhost/jstest/HTMLCSSStyleOverflowTest1.html"; // HTML CSS Style Overflow Test 1 Fuurefix suggested by Gemini,
+                //txt.Text = "http://localhost/jstest/GetComputesStyleTest2.html"; // Get Computed Style Test 2 Fuurefix suggested by Gemini,
+                //txt.Text = "http://localhost/jstest/XMLHttpRequestTest3.html"; // XMLHttpRequest Test 3 Fuurefix suggested by Gemini,
+                // txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini5.html"; // Xevious Test From Gemini Test 4 Fuurefix suggested by Gemini, Not OK, Ground is Not Plr
+                // txt.Text = "http://localhost/canvas/Xevius_Only_GroundDrawingNaskaTest4.html"; // Xevious Only Drawing Background 2
+                txt.Text = "http://localhost/canvas/CanvasTransraleScaleTest1.html"; // Camvas Translate and Scale Test 1
             }
 
 

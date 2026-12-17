@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Net.Http.Headers;
 using System.Net.WebSockets;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -1115,6 +1116,12 @@ namespace MultiHtmlCraft.Core
                             var methods = CHtmlCSSStyleSheet.CHtmlCSSStyleSheetMethods.Keys ?? Enumerable.Empty<string>();
                             return props.Concat(methods);
                         }
+                    case CHtmlCSSStyleDeclaration cssStyleDeclaration:
+                        {
+                            var props = CHtmlCSSStyleDeclaration.CHtmlCSSStyleDeclarationPropertiesList.Keys ?? Enumerable.Empty<string>();
+                            var methods = CHtmlCSSStyleDeclaration.CHtmlCSSStyleDeclarationMethodList.Keys ?? Enumerable.Empty<string>();
+                            return props.Concat(methods);
+                        }
                     case CHtmlTextRectangle textRect:
                         {
                             var props = CHtmlTextRectangle.CHtmlTextRectangleProperties.Keys ?? Enumerable.Empty<string>();
@@ -1166,6 +1173,7 @@ namespace MultiHtmlCraft.Core
                         {
                             return CHtmlMutationObserver.CHtmlMutationObserverMethodList.Keys ?? Enumerable.Empty<string>();
                         }
+
                     case CHtmlNode node:
                         {
                             var props = CHtmlNode.CHtmlNodeProperties.Keys ?? Enumerable.Empty<string>();
@@ -1295,6 +1303,368 @@ namespace MultiHtmlCraft.Core
                             }
                         }
                         break;
+                    case CHtmlXMLHttpRequest xhr:
+                        {
+
+                            var self = xhr;
+
+                            switch (binder.Name)
+                            {
+                                case "open":
+                                    {
+                                        Func<object, object, object, object, object, object> openDel = (methodArg, urlArg, asyncArg, userArg, passwordArg) =>
+                                        {
+                                            try
+                                            {
+                                                var method = UnwrapValue(methodArg)?.ToString() ?? string.Empty;
+                                                var url = UnwrapValue(urlArg)?.ToString() ?? string.Empty;
+                                                var async = UnwrapValue(asyncArg) as bool? ?? true;
+                                                var user = UnwrapValue(userArg)?.ToString() ?? string.Empty;
+                                                var password = UnwrapValue(passwordArg)?.ToString() ?? string.Empty;
+                                                self.open(method, url, async, user, password);
+                                            }
+                                            catch { }
+                                            return null!;
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(openDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                                case "send":
+                                    {
+                                        Func<object, object> sendDel = (bodyArg) =>
+                                        {
+                                            try
+                                            {
+                                                var body = UnwrapValue(bodyArg)?.ToString() ?? string.Empty;
+                                                self.send(body);
+                                            }
+                                            catch { }
+                                            return null!;
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(sendDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                                case "setRequestHeader":
+                                    {
+                                        Func<object, object, object> setRequestHeaderDel = (headerArg, valueArg) =>
+                                        {
+                                            try
+                                            {
+                                                var header = UnwrapValue(headerArg)?.ToString() ?? string.Empty;
+                                                var value = UnwrapValue(valueArg)?.ToString() ?? string.Empty;
+                                                self.setRequestHeader(header, value);
+                                            }
+                                            catch { }
+                                            return null!;
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(setRequestHeaderDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                                case "onload":
+                                    {
+                                        Func<object, object> onloadDel = (handlerArg) =>
+                                        {
+                                            try
+                                            {
+                                                var handler = UnwrapValue(handlerArg);
+                                                self.onload = handler;
+                                            }
+                                            catch { }
+                                            return null!;
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(onloadDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                                case "onerror":
+                                    {
+                                        Func<object, object> onerrorDel = (handlerArg) =>
+                                        {
+                                            try
+                                            {
+                                                var handler = UnwrapValue(handlerArg);
+                                                self.onerror = handler;
+                                            }
+                                            catch { }
+                                            return null!;
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(onerrorDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                                case "addEventListener":
+                                    {
+                                        Func<object, object, object> addEventListenerDel = (eventArg, handlerArg) =>
+                                        {
+                                            try
+                                            {
+                                                var eventName = UnwrapValue(eventArg)?.ToString() ?? string.Empty;
+                                                var handler = UnwrapValue(handlerArg);
+                                                self.addEventListener(eventName, handler);
+                                            }
+                                            catch { }
+                                            return null!;
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(addEventListenerDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                                case "removeEventListener":
+                                    {
+                                        Func<object, object, object> removeEventListenerDel = (eventArg, handlerArg) =>
+                                        {
+                                            try
+                                            {
+                                                var eventName = UnwrapValue(eventArg)?.ToString() ?? string.Empty;
+                                                var handler = UnwrapValue(handlerArg);
+                                                self.removeEventListener(eventName, handler);
+                                            }
+                                            catch { }
+                                            return null!;
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(removeEventListenerDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                                case "abort":
+                                    {
+                                        Action abortDel = () =>
+                                        {
+                                            try { self.abort(); } catch { }
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(abortDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                                case "getResponseHeader":
+                                    {
+                                        Func<object, object> getResponseHeaderDel = (headerArg) =>
+                                        {
+                                            try
+                                            {
+                                                var header = UnwrapValue(headerArg)?.ToString() ?? string.Empty;
+                                                return self.getResponseHeader(header) ?? string.Empty;
+                                            }
+                                            catch { return string.Empty; }
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(getResponseHeaderDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                                case "getAllResponseHeaders":
+                                    {
+                                        Func<object> getAllResponseHeadersDel = () =>
+                                        {
+                                            try
+                                            {
+                                                return self.getAllResponseHeaders() ?? string.Empty;
+                                            }
+                                            catch { return string.Empty; }
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(getAllResponseHeadersDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                                case "overrideMimeType":
+                                    {
+                                        Func<object, object> overrideMimeTypeDel = (mimeArg) =>
+                                        {
+                                            try
+                                            {
+                                                var mime = UnwrapValue(mimeArg)?.ToString() ?? string.Empty;
+                                                self.overrideMimeType(mime);
+                                            }
+                                            catch { }
+                                            return null!;
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(overrideMimeTypeDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                    }
+                                    break;
+                                case "readyState":
+                                    {
+                                        var readyStateValue = self.readyState;
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(readyStateValue),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+                                    break;
+                                case "status":
+                                    {
+                                        var statusValue = self.status;
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(statusValue),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+                                    break;
+                                case "responseXML":
+                                    {
+                                        var responseXMLValue = self.responseXML;
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(responseXMLValue),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+                                    break;
+                                case "responseText":
+                                    {
+                                        var responseTextValue = self.responseText;
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(responseTextValue),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+                                    break;
+                                case "responseType":
+                                    {
+                                        var responseTypeValue = self.responseType;
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(responseTypeValue),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+                                    break;
+                                case "response":
+                                    {
+                                        var responseValue = self.response;
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(responseValue),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+                                    break;
+                                case "timeout":
+                                    {
+                                        var timeoutValue = self.timeout;
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(timeoutValue),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+                                    break;
+                                case "responseURL":
+                                    {
+                                        var responseURLValue = self.responseURL;
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(responseURLValue),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+                                    break;
+
+                            }
+
+                        }
+                        break;
+                       
+
+                    case CHtmlCSSStyleDeclaration cssDeclaration:
+                        {
+                            var self = cssDeclaration;
+                            switch(binder.Name)
+                            {
+
+                            }
+                        }
+                        break;
+                        /*
+                    case CHtmlCSSStyleSheet sheet:
+                        {
+                            var self = sheet;
+                            var name = binder.Name;
+                            if (commonLog.LoggingEnabled && commonLog.LogLevel > 7)
+                            {
+                                commonLog.LogEntry($"[BindGetMember] CHtmlCSSStyleSheet binder.Name={name}");
+                            }
+
+
+                            if (CHtmlCSSStyleSheet.CHtmlCSSStyleSheetMethods.ContainsKey(name))
+                            {
+                                switch (name)
+                                {
+                                    case "getPropertyValue":
+                                        Func<object, object> getPropertyValueDel = (arg) =>
+                                        {
+                                            try
+                                            {
+                                                var n = (UnwrapValue(arg) ?? arg)?.ToString() ?? string.Empty;
+                                                return self.getPropertyValue(n) ?? string.Empty;
+                                            }
+                                            catch { return string.Empty; }
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(getPropertyValueDel, typeof(Func<object, object>)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+
+                                    case "setProperty":
+
+                                        Func<object, object, object> setProperty2Del = (nameArg, valueArg) =>
+                                        {
+                                            try
+                                            {
+                                                var n = (UnwrapValue(nameArg) ?? nameArg)?.ToString() ?? string.Empty;
+                                                var v = (UnwrapValue(valueArg) ?? valueArg)?.ToString() ?? string.Empty;
+                                                self.setProperty(n, v);
+                                            }
+                                            catch { }
+                                            return null!;
+                                        };
+
+                                        Func<object, object, object, object> setProperty3Del = (nameArg, valueArg, priorityArg) =>
+                                        {
+                                            try
+                                            {
+                                                var n = (UnwrapValue(nameArg) ?? nameArg)?.ToString() ?? string.Empty;
+                                                var v = (UnwrapValue(valueArg) ?? valueArg)?.ToString() ?? string.Empty;
+
+                                                self.setProperty(n, v);
+                                            }
+                                            catch { }
+                                            return null!;
+                                        };
+
+
+                                        var wrapper = new Func<object[], object>((args) =>
+                                        {
+                                            try
+                                            {
+                                                if (args == null || args.Length == 0) return null;
+                                                var n = (UnwrapValue(args[0]) ?? args[0])?.ToString() ?? string.Empty;
+                                                var v = args.Length > 1 ? (UnwrapValue(args[1]) ?? args[1])?.ToString() ?? string.Empty : string.Empty;
+                                                // 3rd arg ignored
+                                                self.setProperty(n, v);
+                                            }
+                                            catch { }
+                                            return null;
+                                        });
+
+                                        return new DynamicMetaObject(Expression.Constant(wrapper, wrapper.GetType()), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+
+                                    case "getPropertyCSSValue":
+                                        Func<object, object> getPropertyCSSValueDel = (arg) =>
+                                        {
+                                            try
+                                            {
+                                                var n = (UnwrapValue(arg) ?? arg)?.ToString() ?? string.Empty;
+                                                return self.getPropertyCSSValue(n) ?? string.Empty;
+                                            }
+                                            catch { return string.Empty; }
+                                        };
+                                        return new DynamicMetaObject(Expression.Constant(getPropertyCSSValueDel, typeof(Func<object, object>)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                }
+                            }
+
+
+                            var propInfo = GetCachedProperty(typeof(CHtmlCSSStyleSheet), name);
+                            if (propInfo != null)
+                            {
+                                return new DynamicMetaObject(Expression.Property(Expression.Constant(self), propInfo), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                            }
+
+
+                            try
+                            {
+                                var dyn = self.___getPropertyByName(name);
+                                return new DynamicMetaObject(Expression.Constant(dyn, typeof(object)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                            }
+                            catch { }
+
+                            break;
+
+                        }
+                        */
                     case CHtmlLocationBase locationbase:
                         {
                             var self = locationbase;
@@ -3888,108 +4258,7 @@ namespace MultiHtmlCraft.Core
                         }
 
 
-                    case CHtmlCSSStyleSheet sheet:
-                        {
-                            var self = sheet;
-                            var name = binder.Name;
-                            if (commonLog.LoggingEnabled && commonLog.LogLevel > 7)
-                            {
-                                commonLog.LogEntry($"[BindGetMember] CHtmlCSSStyleSheet binder.Name={name}");
-                            }
-
-
-                            if (CHtmlCSSStyleSheet.CHtmlCSSStyleSheetMethods.ContainsKey(name))
-                            {
-                                switch (name)
-                                {
-                                    case "getPropertyValue":
-                                        Func<object, object> getPropertyValueDel = (arg) =>
-                                        {
-                                            try
-                                            {
-                                                var n = (UnwrapValue(arg) ?? arg)?.ToString() ?? string.Empty;
-                                                return self.getPropertyValue(n) ?? string.Empty;
-                                            }
-                                            catch { return string.Empty; }
-                                        };
-                                        return new DynamicMetaObject(Expression.Constant(getPropertyValueDel, typeof(Func<object, object>)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
-
-                                    case "setProperty":
-
-                                        Func<object, object, object> setProperty2Del = (nameArg, valueArg) =>
-                                        {
-                                            try
-                                            {
-                                                var n = (UnwrapValue(nameArg) ?? nameArg)?.ToString() ?? string.Empty;
-                                                var v = (UnwrapValue(valueArg) ?? valueArg)?.ToString() ?? string.Empty;
-                                                self.setProperty(n, v);
-                                            }
-                                            catch { }
-                                            return null!;
-                                        };
-
-                                        Func<object, object, object, object> setProperty3Del = (nameArg, valueArg, priorityArg) =>
-                                        {
-                                            try
-                                            {
-                                                var n = (UnwrapValue(nameArg) ?? nameArg)?.ToString() ?? string.Empty;
-                                                var v = (UnwrapValue(valueArg) ?? valueArg)?.ToString() ?? string.Empty;
-
-                                                self.setProperty(n, v);
-                                            }
-                                            catch { }
-                                            return null!;
-                                        };
-
-
-                                        var wrapper = new Func<object[], object>((args) =>
-                                        {
-                                            try
-                                            {
-                                                if (args == null || args.Length == 0) return null;
-                                                var n = (UnwrapValue(args[0]) ?? args[0])?.ToString() ?? string.Empty;
-                                                var v = args.Length > 1 ? (UnwrapValue(args[1]) ?? args[1])?.ToString() ?? string.Empty : string.Empty;
-                                                // 3rd arg ignored
-                                                self.setProperty(n, v);
-                                            }
-                                            catch { }
-                                            return null;
-                                        });
-
-                                        return new DynamicMetaObject(Expression.Constant(wrapper, wrapper.GetType()), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
-
-                                    case "getPropertyCSSValue":
-                                        Func<object, object> getPropertyCSSValueDel = (arg) =>
-                                        {
-                                            try
-                                            {
-                                                var n = (UnwrapValue(arg) ?? arg)?.ToString() ?? string.Empty;
-                                                return self.getPropertyCSSValue(n) ?? string.Empty;
-                                            }
-                                            catch { return string.Empty; }
-                                        };
-                                        return new DynamicMetaObject(Expression.Constant(getPropertyCSSValueDel, typeof(Func<object, object>)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
-                                }
-                            }
-
-
-                            var propInfo = GetCachedProperty(typeof(CHtmlCSSStyleSheet), name);
-                            if (propInfo != null)
-                            {
-                                return new DynamicMetaObject(Expression.Property(Expression.Constant(self), propInfo), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
-                            }
-
-
-                            try
-                            {
-                                var dyn = self.___getPropertyByName(name);
-                                return new DynamicMetaObject(Expression.Constant(dyn, typeof(object)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
-                            }
-                            catch { }
-
-                            break;
-
-                        }
+                
                     case ICHtmlCSSStyleDeclaration iCSssSyleDeclaration:
                         {
                             var self = iCSssSyleDeclaration;
@@ -4356,7 +4625,137 @@ namespace MultiHtmlCraft.Core
                         try { sheet.SetDynamicMember(binder.Name, UnwrapValue(actual) ?? actual); } catch (Exception ex) { if (commonLog.LoggingEnabled) commonLog.LogEntry("CSS.SetDynamicMember: {0}", ex.Message); }
                         break;
                     case CHtmlXMLHttpRequest xhr:
-                        try { xhr.SetDynamicMember(binder.Name, UnwrapValue(actual) ?? actual); } catch (Exception ex) { if (commonLog.LoggingEnabled) commonLog.LogEntry("XHR.SetDynamicMember: {0}", ex.Message); }
+                        var restrictions =
+          BindingRestrictions.GetTypeRestriction(
+              this.Expression,
+              this.LimitType);
+
+                        switch (binder.Name)
+                        {
+                            case "open":
+                                {
+                                    Func<object, object, object, object> open =
+                                        (method, url, async) =>
+                                        {
+                                            xhr.open(
+                                                UnwrapValue(method) ?? method,
+                                                UnwrapValue(url) ?? url,
+                                                UnwrapValue(async) ?? async);
+
+                                            return null!;
+                                        };
+
+                                    return new DynamicMetaObject(
+                                        Expression.Constant(open),
+                                        restrictions);
+                                }
+
+                            case "send":
+                                {
+                                    // 引数なし、または undefined/null 相当を許容する
+                                    Func<object?[], object?> send = sendArgs =>
+                                    {
+                                        object?[] actualArgs = sendArgs ?? Array.Empty<object?>();
+
+                                        if (actualArgs.Length == 0)
+                                        {
+                                            xhr.send();
+                                        }
+                                        else
+                                        {
+                                            xhr.send(actualArgs[0]);
+                                        }
+
+                                        return null;
+                                    };
+
+                                    return new DynamicMetaObject(
+                                        Expression.Constant(
+                                            send,
+                                            typeof(Func<object?[], object?>)),
+                                        restrictions);
+                                }
+
+                            case "setRequestHeader":
+                                {
+                                    Func<object, object, object> setRequestHeader =
+                                        (name, value) =>
+                                        {
+                                            string headerName =
+                                                UnwrapValue(name)?.ToString() ?? string.Empty;
+
+                                            object headerValue =
+                                                UnwrapValue(value) ?? value;
+
+                                            xhr.setRequestHeader(
+                                                headerName,
+                                                headerValue);
+
+                                            return null!;
+                                        };
+
+                                    return new DynamicMetaObject(
+                                        Expression.Constant(
+                                            setRequestHeader,
+                                            typeof(Func<object, object, object>)),
+                                        restrictions);
+                                }
+
+                            case "abort":
+                                {
+                                    Action abort = () =>
+                                    {
+                                        xhr.abort();
+                                    };
+
+                                    return new DynamicMetaObject(
+                                        Expression.Constant(abort),
+                                        restrictions);
+                                }
+
+                            case "getAllResponseHeaders":
+                                {
+                                    Func<object> getAllResponseHeaders =
+                                        () => xhr.getAllResponseHeaders();
+
+                                    return new DynamicMetaObject(
+                                        Expression.Constant(getAllResponseHeaders),
+                                        restrictions);
+                                }
+
+                            case "getResponseHeader":
+                                {
+                                    Func<object, object> getResponseHeader =
+                                        name =>
+                                        {
+                                            var headerName = UnwrapValue(name) ?? name;
+                                            return xhr.getResponseHeader(headerName);
+                                        };
+
+                                    return new DynamicMetaObject(
+                                        Expression.Constant(getResponseHeader),
+                                        restrictions);
+                                }
+
+                            case "addEventListener":
+                                {
+                                    Func<object, object, object, object> addEventListener =
+                                        (name, handler, options) =>
+                                        {
+                                            xhr.addEventListener(
+                                                UnwrapValue(name) ?? name,
+                                                UnwrapValue(handler) ?? handler,
+                                                UnwrapValue(options) ?? options);
+
+                                            return null!;
+                                        };
+
+                                    return new DynamicMetaObject(
+                                        Expression.Constant(addEventListener),
+                                        restrictions);
+                                }
+                                break;
+                        }
                         break;
                     default:
                         // If target exposes a SetDynamicMember via reflection, try ca

@@ -1,7 +1,9 @@
 using MultiHtmlCraft.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Xml.Linq;
 
 namespace MultiHtmlCraft.Core
@@ -13,9 +15,39 @@ namespace MultiHtmlCraft.Core
     /// - Provides toString() via CLR ToString(), ClearScript binder will expose a callable delegate.
     /// - Stores values case-insensitively.
     /// </summary>
-    public class CHtmlCSSStyleDeclaration : ICHtmlCSSStyleDeclaration ,  ICommonObjectInterface
+    public class CHtmlCSSStyleDeclaration : ICHtmlCSSStyleDeclaration ,  ICommonObjectInterface, IDynamicMetaObjectProvider
     {
-        IMutilversalObjectType ICommonObjectInterface.multiversalClassType => IMutilversalObjectType.CSSStyleDeclaration;
+        internal static Dictionary<string, int> CHtmlCSSStyleDeclarationPropertiesList = createCHtmlCSSStyleDeclarationPropertiesList();
+
+        internal static Dictionary<string, int> CHtmlCSSStyleDeclarationMethodList = createCHtmlCSSStyleDeclarationMethodList();
+        private static Dictionary<string, int> createCHtmlCSSStyleDeclarationPropertiesList()
+        {
+            var list = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            var cssprops = typeof(CHtmlCSSStyleSheet).GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+            int index = 0;
+            foreach (var prop in cssprops)
+            {
+                list[prop.Name] = index++;
+            }
+
+
+            return list;
+
+        }
+        public static Dictionary<string, int> createCHtmlCSSStyleDeclarationMethodList()
+        {
+            var list = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            var cssprops = typeof(CHtmlCSSStyleSheet).GetMethods(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+            int index = 0;
+            foreach (var prop in cssprops)
+            {
+                list[prop.Name] = index++;
+            }
+            return list;
+        }
+
+
+            IMutilversalObjectType ICommonObjectInterface.multiversalClassType => IMutilversalObjectType.CSSStyleDeclaration;
         internal ICHtmlCSSStyleDeclaration? ____parentStyleSheet = null;
 
         private readonly Dictionary<string, string> ___properties = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -40,6 +72,20 @@ namespace MultiHtmlCraft.Core
                     this.___properties[kv.Key] = kv.Value ?? string.Empty;
                 }
             }
+        }
+        public DynamicMetaObject GetMetaObject(Expression parameter)
+        {
+            return new CHtmlClearScriptDynamicMetaObject<CHtmlCSSStyleDeclaration>(parameter, this);
+        }
+        public object GetDynamicMember(string name)
+        {
+            object objValue = null;
+            objValue = this.___getPropertyByName(name);
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
+            {
+                commonLog.LogEntry("{0}.GetDynamicMember({1} returns : {2}", this, name, objValue);
+            }
+            return objValue;
         }
 
         public string this[string name]
@@ -277,6 +323,8 @@ namespace MultiHtmlCraft.Core
             }
             return null;
         }
+
+
 
 
         #endregion

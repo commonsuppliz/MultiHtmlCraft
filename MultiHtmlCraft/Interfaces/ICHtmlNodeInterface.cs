@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace MultiHtmlCraft.Interfaces
 {
-    public interface ICHtmlNodeInterface
+    public interface ICHtmlNodeInterface : ICHtmlEventTarget
     {
         string baseURI { get;  }
         bool isConnected { get; }

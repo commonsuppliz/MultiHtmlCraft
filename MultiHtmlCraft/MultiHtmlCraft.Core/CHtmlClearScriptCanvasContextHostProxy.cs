@@ -498,7 +498,7 @@ namespace MultiHtmlCraft.Core
             }
         }
 
-        // Added save / restore forwarding so ClearScript JS ctx.save() / ctx.restore() exist
+        // Added save  forwarding so ClearScript JS ctx.save()  exist
         [ScriptMember]
         public void save()
         {
@@ -513,17 +513,15 @@ namespace MultiHtmlCraft.Core
             }
         }
         [ScriptMember]
+
         public void restore()
         {
-            try
+            
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
             {
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry("Proxy.restore called");
-                _canvas.restore();
+                commonLog.LogEntry("Proxy restore() method called.");
             }
-            catch (Exception ex)
-            {
-                try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.restore exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
-            }
+            _canvas.restore();
         }
         // CHtmlClearScriptCanvasContextHostProxy ì‡Ç…í«â¡Ç∑ÇÈÉÅÉ\ÉbÉhåQ
         [ScriptMember]

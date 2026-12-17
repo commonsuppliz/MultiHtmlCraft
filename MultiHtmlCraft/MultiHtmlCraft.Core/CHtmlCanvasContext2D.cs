@@ -281,7 +281,9 @@ namespace MultiHtmlCraft.Core
 #endif
             if (this.___CanvasInstructionsList != null)
             {
+                    /*
                 this.___CanvasInstructionsList.Clear(); // Clear previous instructions when beginning a new path 
+                    */
                 this.___CanvasInstructionsList.Add(new CHtmlCanvasContextInstruction { InstructionType = CanvasInstructionType.BeginPath });
             }
 #if DEBUG
@@ -329,11 +331,13 @@ namespace MultiHtmlCraft.Core
         public void moveTo(double x, double y)
         {
             this.___currentPointF = new PointF((float)x, (float)y);
+            /*
             if (this.___CanvasTranslatePoint.X != 0 || this.___CanvasTranslatePoint.Y != 0)
             {
                 x += this.___CanvasTranslatePoint.X;
-                y *= this.___CanvasTranslatePoint.Y;
+                y += this.___CanvasTranslatePoint.Y;
             }
+            */
 #if WINDOWS
             if (this.___CanvasGdiGraphicPath == null) this.___CanvasGdiGraphicPath = new GraphicsPath();
             this.___CanvasGdiGraphicPath.StartFigure();
@@ -360,12 +364,13 @@ namespace MultiHtmlCraft.Core
                                    // continue to add line (may become zero-length)
 
             }
-
+            /*
             if (this.___CanvasTranslatePoint.X != 0 || this.___CanvasTranslatePoint.Y != 0)
             {
                 x += this.___CanvasTranslatePoint.X;
-                y *= this.___CanvasTranslatePoint.Y;
+                y += this.___CanvasTranslatePoint.Y;
             }
+            */
 #if WINDOWS
             if (this.___CanvasGdiGraphicPath == null) this.___CanvasGdiGraphicPath = new GraphicsPath();
             this.___CanvasGdiGraphicPath.AddLine(this.___currentPointF, new PointF((float)x, (float)y));
@@ -3124,14 +3129,9 @@ namespace MultiHtmlCraft.Core
                 
                 if (skCanvas != null)
                 {
-                    if (___isCanvasInstructionListEmpty == false)
-                    {
-                        return this.___setSkiaCanvasInstructionProperties(skCanvas);
-                    }
-                    else
-                    {
+
                         return skCanvas;
-                    }
+                    
                 }
             }
             catch (Exception ex)
@@ -3156,88 +3156,132 @@ namespace MultiHtmlCraft.Core
         /// <returns></returns>
         private SKCanvas ___setSkiaCanvasInstructionProperties(SKCanvas skCanvas)
         {
+            if (skCanvas == null || this.___CanvasInstructionsList == null)
+            {
+                return skCanvas;
+            }
+
+            int saveDepth = 0;
             int currentInstructCount = this.___CanvasInstructionsList.Count;
+            if(commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+            {
+                commonLog.LogEntry($"{this} ___setSkiaCanvasInstructionProperties enter with currentInstructCount : {currentInstructCount}");
+            }
+
             try
             {
                 for (int ic = 0; ic < currentInstructCount; ic++)
                 {
                     CHtmlCanvasContextInstruction ___instruct = this.___CanvasInstructionsList[ic];
-                    if (___instruct.InstructionType == CanvasInstructionType.Save)
+                    if (___instruct == null)
                     {
-                        skCanvas.Save();
                         continue;
                     }
-                    else
-                    {
-                        switch (___instruct.InstructionType)
-                        {
-                            case CanvasInstructionType.ResetTransform:
-                                skCanvas.ResetMatrix();
-                                continue;
-                            case CanvasInstructionType.Save:
-                                skCanvas.Save();
-                                continue;
-                            case CanvasInstructionType.Restore:
-                                skCanvas.Restore();
-                                continue;
-                            case CanvasInstructionType.Translate:
-                                skCanvas.Translate(___instruct.point.X, ___instruct.point.Y);
-                                continue;
-                            case CanvasInstructionType.Rotate:
-                                skCanvas.RotateDegrees(___instruct.floatValue);
-                                continue;
-                            case CanvasInstructionType.Scale:
-                                skCanvas.Scale(___instruct.point.X, ___instruct.point.Y);
-                                continue;
-                            case CanvasInstructionType.Transform:
-                            case CanvasInstructionType.SetTransform:
-                                if (___instruct.matrix != null)
-                                {
-                                    try
-                                    {
-                                        // Convert CHtmlCanvasInstructionMatrix to SKMatrix
-                                        // A: ScaleX, B: SkewY, C: SkewX, D: ScaleY, E: TransX, F: TransY
-                                        SKMatrix skMatrix = new SKMatrix(
-                                            (float)___instruct.matrix.A, (float)___instruct.matrix.C, (float)___instruct.matrix.E,
-                                            (float)___instruct.matrix.B, (float)___instruct.matrix.D, (float)___instruct.matrix.F,
-                                            0, 0, 1);
 
-                                        if (___instruct.InstructionType == CanvasInstructionType.SetTransform)
-                                        {
-                                            skCanvas.SetMatrix(skMatrix);
-                                        }
-                                        else
-                                        {
-                                            skCanvas.Concat(skMatrix);
-                                        }
-                                    }
-                                    catch (Exception transException)
-                                    {
-                                        if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
-                                        {
-                                            commonLog.LogEntry("SkiaSharp Canvas Transform Operation Error", transException);
-                                        }
-                                        goto ReturnCanvasPhase;
-                                    }
-                                }
-                                continue;
-                            case CanvasInstructionType.Clip:
-                                if (this.___CanvasSkiaGraphicPath != null)
+                    switch (___instruct.InstructionType)
+                    {
+                        case CanvasInstructionType.ResetTransform:
+                            skCanvas.ResetMatrix();
+                            continue;
+
+                        case CanvasInstructionType.Save:
+                            skCanvas.Save();
+                            saveDepth++;
+                            continue;
+
+                        case CanvasInstructionType.Restore:
+                            if (saveDepth > 0)
+                            {
+                                skCanvas.Restore();
+                                saveDepth--;
+                            }
+                            else
+                            {
+                                try
                                 {
-                                    try
+                                    skCanvas.Restore();
+                                }
+                                catch
+                                {
+                                    // 元の行列スタックが空の場合は無視
+                                }
+                            }
+                            continue;
+
+                        case CanvasInstructionType.Translate:
+                            if (!float.IsNaN(___instruct.point.X) &&
+                                    !float.IsNaN(___instruct.point.Y))
+                            {
+                                skCanvas.Translate(___instruct.point.X, ___instruct.point.Y);
+                            }
+                            continue;
+
+                        case CanvasInstructionType.Scale:
+                            if (!float.IsNaN(___instruct.point.X) &&
+                                    !float.IsNaN(___instruct.point.Y))
+                            {
+                                skCanvas.Scale(___instruct.point.X, ___instruct.point.Y);
+                            }
+                            continue;
+
+                        case CanvasInstructionType.Rotate:
+                            if (!float.IsNaN(___instruct.floatValue))
+                            {
+                                skCanvas.RotateDegrees(___instruct.floatValue);
+                            }
+                            continue;
+
+                        case CanvasInstructionType.Transform:
+                        case CanvasInstructionType.SetTransform:
+                            if (___instruct.matrix != null)
+                            {
+                                float a = (float)___instruct.matrix.A; // ScaleX
+                                float b = (float)___instruct.matrix.B; // SkewY
+                                float c = (float)___instruct.matrix.C; // SkewX
+                                float d = (float)___instruct.matrix.D; // ScaleY
+                                float e = (float)___instruct.matrix.E; // TransX
+                                float f = (float)___instruct.matrix.F; // TransY
+
+                                if (!float.IsNaN(a) && !float.IsNaN(b) && !float.IsNaN(c) &&
+                                    !float.IsNaN(d) && !float.IsNaN(e) && !float.IsNaN(f))
+                                {
+                                    // SkiaSharp SKMatrix は行優先: [ScaleX, SkewX, TransX, SkewY, ScaleY, TransY, 0, 0, 1]
+                                    SKMatrix skMatrix = new SKMatrix(
+                                        a, c, e,
+                                        b, d, f,
+                                        0f, 0f, 1f);
+
+                                    if (___instruct.InstructionType == CanvasInstructionType.SetTransform)
                                     {
-                                        skCanvas.ClipPath(this.___CanvasSkiaGraphicPath);
+                                        skCanvas.SetMatrix(skMatrix);
                                     }
-                                    catch (Exception clipex)
+                                    else
                                     {
-                                        if (commonLog.LoggingEnabled && commonLog.LogLevel >= 30)
-                                        {
-                                            commonLog.LogEntry("SkiaSharp Canvas Clip Operation Error", clipex);
-                                        }
+                                        skCanvas.Concat(skMatrix);
                                     }
                                 }
-                                continue;
-                        }
+                            }
+                            continue;
+
+                        case CanvasInstructionType.Clip:
+                            if (this.___CanvasSkiaGraphicPath != null)
+                            {
+                                try
+                                {
+                                    skCanvas.ClipPath(this.___CanvasSkiaGraphicPath);
+                                }
+                                catch (Exception clipex)
+                                {
+                                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 30)
+                                    {
+                                        commonLog.LogEntry("SkiaSharp Canvas Clip Operation Error", clipex);
+                                    }
+                                }
+                            }
+                            continue;
+                        case CanvasInstructionType.Matrix:
+                        { }
+                            continue;
                     }
                 }
             }
@@ -3249,7 +3293,6 @@ namespace MultiHtmlCraft.Core
                 }
             }
 
-        ReturnCanvasPhase:
             return skCanvas;
         }
 #endif
@@ -3410,7 +3453,7 @@ namespace MultiHtmlCraft.Core
         /// <summary>
         /// Draw Line Method
         /// </summary>
-		public void stroke()
+        public void stroke()
         {
             if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
             {
@@ -3421,80 +3464,64 @@ namespace MultiHtmlCraft.Core
             {
                 return;
             }
+
             try
             {
 #if WINDOWS
-                if (this.___CanvasContextModeType == CanvasContextModeType.Canvas2D || this.___CanvasContextModeType == CanvasContextModeType.SVG)
+        if (this.___CanvasContextModeType == CanvasContextModeType.Canvas2D || this.___CanvasContextModeType == CanvasContextModeType.SVG)
+        {
+            System.Drawing.Graphics ___gractiveContext = null;
+
+            ___gractiveContext = this.___getactiveC2DGraphicsFromBaseImage();
+
+            if (___gractiveContext == null)
+            {
+                return;
+            }
+
+            System.Drawing.Pen pen = null;
+            try
+            {
+                if (this.___CanvasGdiBrush == null)
                 {
-                    System.Drawing.Graphics ___gractiveContext = null;
-
-
-                    ___gractiveContext = this.___getactiveC2DGraphicsFromBaseImage();
-
-                    if (___gractiveContext == null)
-                    {
-
-                        return;
-                    }
-                    System.Drawing.Pen pen = null;
-                    try
-                    {
-                        if (this.___CanvasGdiBrush == null)
-                        {
-                            ___createStrokeBrushInstance();
-                        }
-
-                        pen = new System.Drawing.Pen(this.___CanvasGdiBrush, (int)this.___contextLineWidth);
-
-                        // pen = new System.Drawing.Pen(Color.Green, (int)this.___contextLineWidth);
-                        if (this.___lineDashList != null)
-                        {
-                            pen.DashStyle = DashStyle.Custom;
-                            pen.DashPattern = this.___lineDashList;
-
-                        }
-                        ___gractiveContext.DrawPath(pen, this.___CanvasGdiGraphicPath);
-
-                        /*
-                        this.___CanvasGdiGraphicPath.Dispose();
-                        this.___CanvasGdiGraphicPath = null;
-                        this.___CanvasGdiGraphicPath = new GraphicsPath();
-                         */
-
-
-
-
-                    }
-                    catch (Exception ex)
-                    {
-                        if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
-                        {
-                            commonLog.LogEntry("CHtmlCanvasContext stroke errror : ", ex);
-                        }
-                    }
-                    if (pen != null)
-                    {
-                        pen.Dispose();
-                        pen = null;
-                    }
-
-
-                    this.___ContextTimerDelay = 0;
-
-                    ___setCanvasActivityIntoDocument();
-                    return;
-
+                    ___createStrokeBrushInstance();
                 }
-                else
+
+                pen = new System.Drawing.Pen(this.___CanvasGdiBrush, (int)this.___contextLineWidth);
+
+                if (this.___lineDashList != null)
                 {
-
-                    this.___ContextTimerDelay = 0;
-
-                    return;
-
+                    pen.DashStyle = DashStyle.Custom;
+                    pen.DashPattern = this.___lineDashList;
                 }
+
+                ___gractiveContext.DrawPath(pen, this.___CanvasGdiGraphicPath);
+            }
+            catch (Exception ex)
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                {
+                    commonLog.LogEntry("CHtmlCanvasContext stroke errror : ", ex);
+                }
+            }
+
+            if (pen != null)
+            {
+                pen.Dispose();
+                pen = null;
+            }
+
+            this.___ContextTimerDelay = 0;
+            ___setCanvasActivityIntoDocument();
+            return;
+        }
+        else
+        {
+            this.___ContextTimerDelay = 0;
+            return;
+        }
 #else
-                switch(___CanvasGraphicAPIType)
+                switch (___CanvasGraphicAPIType)
                 {
                     case CHtmlGraphicAPIType.SkiaSharp:
                     case CHtmlGraphicAPIType.Avalonia:
@@ -3502,30 +3529,26 @@ namespace MultiHtmlCraft.Core
                         {
                             try
                             {
-                                // Get active SKCanvas context
                                 using (SKCanvas ___skiaCanvas = this.___getActiveSkiaCanvasFromBaseImage())
                                 {
                                     if (___skiaCanvas == null)
                                     {
                                         return;
                                     }
-                                    
+
                                     SKPaint strokePaint = null;
                                     try
                                     {
-                                        // Create or get stroke brush instance
                                         if (this.___CanvasSkiaStrokePaint == null || this.___contextStrokeStyleAsObject is CHtmlCanvasContextExtenstionObject)
                                         {
                                             ___createStrokeBrushInstance();
                                         }
-                                        
-                                        // Create stroke paint
+
                                         strokePaint = new SKPaint();
                                         strokePaint.Style = SKPaintStyle.Stroke;
                                         strokePaint.StrokeWidth = (float)this.___contextLineWidth;
                                         strokePaint.IsAntialias = true;
-                                        
-                                        // Set color from stroke style
+
                                         if (this.___CanvasSkiaStrokePaint != null)
                                         {
                                             strokePaint.Color = this.___CanvasSkiaStrokePaint.Color;
@@ -3533,17 +3556,14 @@ namespace MultiHtmlCraft.Core
                                         }
                                         else
                                         {
-                                            // Default stroke color
                                             strokePaint.Color = SKColors.Black;
                                         }
-                                        
-                                        // Set line dash pattern if specified
+
                                         if (this.___lineDashList != null && this.___lineDashList.Length > 0)
                                         {
                                             strokePaint.PathEffect = SKPathEffect.CreateDash(this.___lineDashList, 0);
                                         }
-                                        
-                                        // Set line cap style
+
                                         if (this.___contextLineCap != null)
                                         {
                                             string lineCap = commonHTML.GetStringValue(this.___contextLineCap);
@@ -3561,8 +3581,7 @@ namespace MultiHtmlCraft.Core
                                                     break;
                                             }
                                         }
-                                        
-                                        // Set line join style
+
                                         if (this.___contextLineJoin != null)
                                         {
                                             string lineJoin = commonHTML.GetStringValue(this.___contextLineJoin);
@@ -3580,26 +3599,34 @@ namespace MultiHtmlCraft.Core
                                                     break;
                                             }
                                         }
-                                        
-                                        // Set miter limit
+
                                         if (this.___contextMiterLimit > 0)
                                         {
                                             strokePaint.StrokeMiter = (float)this.___contextMiterLimit;
                                         }
-                                        
-                                        // Draw the path
+
                                         if (this.___CanvasSkiaGraphicPath != null)
                                         {
-                                            if (this.___contextGlobalAlpha < 1)
+                                            int baseSaveCount = ___skiaCanvas.Save();
+                                            try
                                             {
-                                                byte originalAlpha = strokePaint.Color.Alpha;
-                                                strokePaint.Color = strokePaint.Color.WithAlpha((byte)(this.___contextGlobalAlpha * originalAlpha));
-                                                ___skiaCanvas.DrawPath(this.___CanvasSkiaGraphicPath, strokePaint);
-                                                strokePaint.Color = strokePaint.Color.WithAlpha(originalAlpha);
+                                                this.___setSkiaCanvasInstructionProperties(___skiaCanvas);
+
+                                                if (this.___contextGlobalAlpha < 1)
+                                                {
+                                                    byte originalAlpha = strokePaint.Color.Alpha;
+                                                    strokePaint.Color = strokePaint.Color.WithAlpha((byte)(this.___contextGlobalAlpha * originalAlpha));
+                                                    ___skiaCanvas.DrawPath(this.___CanvasSkiaGraphicPath, strokePaint);
+                                                    strokePaint.Color = strokePaint.Color.WithAlpha(originalAlpha);
+                                                }
+                                                else
+                                                {
+                                                    ___skiaCanvas.DrawPath(this.___CanvasSkiaGraphicPath, strokePaint);
+                                                }
                                             }
-                                            else
+                                            finally
                                             {
-                                                ___skiaCanvas.DrawPath(this.___CanvasSkiaGraphicPath, strokePaint);
+                                                ___skiaCanvas.RestoreToCount(baseSaveCount);
                                             }
                                         }
                                     }
@@ -3619,7 +3646,7 @@ namespace MultiHtmlCraft.Core
                                         }
                                     }
                                 }
-                                
+
                                 this.___ContextTimerDelay = 0;
                                 ___setCanvasActivityIntoDocument();
                                 return;
@@ -3634,6 +3661,7 @@ namespace MultiHtmlCraft.Core
                         }
                         break;
                 }
+
                 this.___ContextTimerDelay = 0;
                 return;
 #endif
@@ -3741,7 +3769,7 @@ namespace MultiHtmlCraft.Core
 
         public void translate(double x, double y)
         {
-            if(commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+            if(commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
             {
                 commonLog.LogEntry($"entering {this}.translate({x}, {y})");
             }
@@ -3761,6 +3789,10 @@ namespace MultiHtmlCraft.Core
 
         public void scale(double x, double y)
         {
+            if(commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+            {
+                commonLog.LogEntry($"{this} scale({x}, {y}) is called");
+            }
             this.___CanvasInstructionsList.Add(new CHtmlCanvasContextInstruction { InstructionType = CanvasInstructionType.Scale, point = new PointFSpec((float)x, (float)y) });
         }
 
@@ -3796,38 +3828,7 @@ namespace MultiHtmlCraft.Core
             this.___CanvasInstructionsList.Add(new CHtmlCanvasContextInstruction { InstructionType = CanvasInstructionType.Save });
         }
 
-        public void restore()
-        {
-            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
-            {
-                commonLog.LogEntry("restore() method called. Current instruction count: " + (this.___CanvasStateStack != null ? this.___CanvasStateStack.Count : 0));
-            }
-            if (___CanvasStateStack == null || ___CanvasStateStack.Count == 0)
-                return;
-
-            this.___CanvasInstructionsList.Add(new CHtmlCanvasContextInstruction { InstructionType = CanvasInstructionType.Restore });
-
-            var state = ___CanvasStateStack.Pop();
-
-            this.___contextStrokeStyleAsObject = state.___contextStrokeStyleAsObject;
-            this.___contextShadowColorAsObject = state.___contextShadowColorAsObject;
-            this.___contextShadowBlur = state.___contextShadowBlur;
-            this.___contextShadowOffsetX = state.___contextShadowOffsetX;
-            this.___contextShadowOffsetY = state.___contextShadowOffsetY;
-            this.___contextLineCap = state.___contextLineCap;
-            this.___contextLineJoin = state.___contextLineJoin;
-            this.___contextLineWidth = state.___contextLineWidth;
-            this.___contextMiterLimit = state.___contextMiterLimit;
-            this.___contextFontAsObject = state.___contextFontAsObject;
-            this.___contextFontAsString = state.___contextFontAsString;
-            this.___contextFillStyleAsObject = state.___contextFillStyleAsObject;
-            this.___contextTextAlignAsObject = state.___contextTextAlignAsObject;
-            this.___contextTextBaseline = state.___contextTextBaseline;
-            this.___contextglobalCompositeOperationAsObject = state.___contextglobalCompositeOperationAsObject;
-            this.___contextGlobalAlpha = state.___contextGlobalAlpha;
-            this.___CanvasTranslatePoint = state.___contextTranslatePoint;
-            this.___CanvasRotateAngle = state.___contextRotateAngle;
-        }
+        
 
         public void drawImage(object image, double dx, double dy) => ___drawImage_inner(image, 0, 0, 0, 0, dx, dy, 0, 0, 1);
         public void drawImage(object image, double dx, double dy, double dw, double dh) => ___drawImage_inner(image, 0, 0, 0, 0, dx, dy, dw, dh, 2);
@@ -4364,6 +4365,38 @@ namespace MultiHtmlCraft.Core
             } 
             catch { }
 #endif
+        }
+        public void restore()
+        {
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+            {
+                commonLog.LogEntry("restore() method called. Current instruction count: " + (this.___CanvasStateStack != null ? this.___CanvasStateStack.Count : 0));
+            }
+            if (___CanvasStateStack == null || ___CanvasStateStack.Count == 0)
+                return;
+
+            this.___CanvasInstructionsList.Add(new CHtmlCanvasContextInstruction { InstructionType = CanvasInstructionType.Restore });
+
+            var state = ___CanvasStateStack.Pop();
+
+            this.___contextStrokeStyleAsObject = state.___contextStrokeStyleAsObject;
+            this.___contextShadowColorAsObject = state.___contextShadowColorAsObject;
+            this.___contextShadowBlur = state.___contextShadowBlur;
+            this.___contextShadowOffsetX = state.___contextShadowOffsetX;
+            this.___contextShadowOffsetY = state.___contextShadowOffsetY;
+            this.___contextLineCap = state.___contextLineCap;
+            this.___contextLineJoin = state.___contextLineJoin;
+            this.___contextLineWidth = state.___contextLineWidth;
+            this.___contextMiterLimit = state.___contextMiterLimit;
+            this.___contextFontAsObject = state.___contextFontAsObject;
+            this.___contextFontAsString = state.___contextFontAsString;
+            this.___contextFillStyleAsObject = state.___contextFillStyleAsObject;
+            this.___contextTextAlignAsObject = state.___contextTextAlignAsObject;
+            this.___contextTextBaseline = state.___contextTextBaseline;
+            this.___contextglobalCompositeOperationAsObject = state.___contextglobalCompositeOperationAsObject;
+            this.___contextGlobalAlpha = state.___contextGlobalAlpha;
+            this.___CanvasTranslatePoint = state.___contextTranslatePoint;
+            this.___CanvasRotateAngle = state.___contextRotateAngle;
         }
 
         public void transform(double a, double b, double c, double d, double e, double f)

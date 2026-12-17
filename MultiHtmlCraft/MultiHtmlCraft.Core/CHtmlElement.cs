@@ -33,382 +33,381 @@ namespace MultiHtmlCraft.Core
         
         public static readonly Dictionary<string, int> CHtmlElementProperties = InitalizeCHtmlElementPropertiyNames();
 
+      
+        internal static readonly Dictionary<string, int> CHtmlElementMethods = InitCHtmlElementMethodsList();
         private static Dictionary<string, int> InitalizeCHtmlElementPropertiyNames()
         {
+            var list = new Dictionary<string, int>(350, StringComparer.Ordinal);
+
+            void Add(string name, int id)
+            {
+                if (!list.TryAdd(name, id))
+                {
+#if DEBUG
+                    System.Diagnostics.Debug.WriteLine(
+                        $"[InitalizeCHtmlElementPropertiyNames] Duplicate key ignored: '{name}' (kept={list[name]}, ignored={id})");
+#endif
+                }
+            }
+
             try
             {
-                Dictionary<string, int> list = new Dictionary<string, int>
-        {
-            { "nodeName", 0 },
-            { "name", 1 },
-            { "clientWidth", 2 },
-            { "clientHeight", 3 },
-            { "clientTop", 4 },
-            { "clientLeft", 5 },
-            { "offsetWidth", 6 },
-            { "offsetLeft", 7 },
-            { "offsetTop", 8 },
-            { "offsetHeight", 9 },
-            { "availWidth", 10 },
-            { "availHeight", 11 },
-            { "availLeft", 12 },
-            { "availTop", 13 },
-            { "paddingLeft", 14 },
-            { "paddingRight", 15 },
-            { "paddingTop", 16 },
-            { "paddingBottom", 17 },
-            { "leftMargin", 18 },
-            { "marginLeft", 19 },
-            { "marginRight", 20 },
-            { "rightMargin", 21 },
-            { "marginTop", 22 },
-            { "marginBottom", 23 },
-            { "bottomMargin", 24 },
-            { "minHeight", 25 },
-            { "minWidth", 26 },
-            { "maxWidth", 27 },
-            { "maxHeight", 28 },
-            { "clientRectangle", 29 },
-            { "itemScope", 30 },
-            { "validationMessage", 31 },
-            { "prototype", 32 },
-            { "offsetBounds", 33 },
-            { "TableCells", 34 },
-            { "TableRows", 35 },
-            { "layerX", 36 },
-            { "layerY", 37 },
-            { "offsetParent", 38 },
-            { "parent", 39 },
-            { "parentElement", 40 },
-            { "parentNode", 41 },
-            { "form", 42 },
-            { "firstChild", 43 },
-            { "lastChild", 44 },
-            { "attributes", 45 },
-            { "style", 46 },
-            { "runtimeStyle", 47 },
-            { "stylesheet", 48 },
-            { "styleSheet", 49 },
-            { "tagNameNoNS", 50 },
-            { "tagName", 51 },
-            { "src", 52 },
-            { "target", 53 },
-            { "href", 54 },
-            { "html", 55 },
-            { "rel", 56 },
-            { "innerText", 57 },
-            { "offsetScreenBounds", 58 },
-            { "scrollTop", 59 },
-            { "scrollLeft", 60 },
-            { "scrollWidth", 61 },
-            { "scrollHeight", 62 },
-            { "scrollDelay", 63 },
-            { "scrollAmount", 64 },
-            { "uniqueID", 65 },
-            { "uniqueNumber", 66 },
-            { "dataset", 67 },
-            { "dataSet", 68 },
-            { "DataSet", 69 },
-            { "document", 70 },
-            { "elements", 71 },
-            { "outerHTML", 72 },
-            { "outerXml", 73 },
-            { "innerHTML", 74 },
-            { "ownerDocument", 75 },
-            { "autocomplete", 76 },
-            { "accessKey", 77 },
-            { "childNodes", 78 },
-            { "onload", 79 },
-            { "onunload", 80 },
-            { "onblur", 81 },
-            { "onmove", 82 },
-            { "onpaste", 83 },
-            { "oncopy", 84 },
-            { "oncut", 85 },
-            { "onchange", 86 },
-            { "oncellchange", 87 },
-            { "onbeforecut", 88 },
-            { "onselectstart", 89 },
-            { "oncontextmenu", 90 },
-            { "onmouseover", 91 },
-            { "onmousemove", 92 },
-            { "onmousedown", 93 },
-            { "onmouseup", 94 },
-            { "onmouseout", 95 },
-            { "onmousewheel", 96 },
-            { "onmouseenter", 97 },
-            { "onmouseleave", 98 },
-            { "onkeydown", 99 },
-            { "onkeyup", 100 },
-            { "onkeypress", 101 },
-            { "onscroll", 102 },
-            { "onsubmit", 103 },
-            { "ondragstart", 104 },
-            { "ondragend", 105 },
-            { "ondrag", 106 },
-            { "ondrop", 107 },
-            { "onhover", 108 },
-            { "onerror", 109 },
-            { "onerrorupdate", 110 },
-            { "onresize", 111 },
-            { "ontouchstart", 112 },
-            { "ontouchend", 113 },
-            { "onresizestart", 114 },
-            { "onresizeend", 115 },
-            { "onactivate", 116 },
-            { "onbeforeactivate", 117 },
-            { "onfocus", 118 },
-            { "onfocusin", 119 },
-            { "onfocusout", 120 },
-            { "onclick", 121 },
-            { "ondblclick", 122 },
-            { "onabort", 123 },
-            { "onreadystatechange", 124 },
-            { "readyState", 125 },
-            { "readyStateValue", 126 },
-            { "currentStyle", 127 },
-            { "canHaveChildren", 128 },
-            { "nextElementSibling", 129 },
-            { "nextSibling", 130 },
-            { "previousElementSibling", 131 },
-            { "previousSibling", 132 },
-            { "contentWindow", 133 },
-            { "disabled", 134 },
-            { "isdisabled", 135 },
-            { "height", 136 },
-            { "width", 137 },
-            { "dataSrc", 138 },
-            { "datasrc", 139 },
-            { "DataSrc", 140 },
-            { "syncMaster", 141 },
-            { "isTextEdit", 142 },
-            { "istextedit", 143 },
-            { "isTextedit", 144 },
-            { "isMultiline", 145 },
-            { "vLink", 146 },
-            { "vlink", 147 },
-            { "aLink", 148 },
-            { "alink", 149 },
-            { "Link", 150 },
-            { "link", 151 },
-            { "vspace", 152 },
-            { "hspace", 153 },
-            { "canHaveHTML", 154 },
-            { "atomicselection", 155 },
-            { "timerContainer", 156 },
-            { "Method", 157 },
-            { "method", 158 },
-            { "multiple", 159 },
-            { "length", 160 },
-            { "object", 161 },
-            { "hasMedia", 162 },
-            { "cols", 163 },
-            { "rows", 164 },
-            { "cells", 165 },
-            { "rev", 166 },
-            { "Rev", 167 },
-            { "rules", 168 },
-            { "background", 169 },
-            { "Background", 170 },
-            { "byteContent", 171 },
-            { "sheet", 172 },
-            { "scheme", 173 },
-            { "httpEquiv", 174 },
-            { "size", 175 },
-            { "sizcache", 176 },
-            { "srcdoc", 177 },
-            { "longdesc", 178 },
-            { "localName", 179 },
-            { "baseUri", 180 },
-            { "textContent", 181 },
-            { "sizset", 182 },
-            { "httpequiv", 183 },
-            { "version", 184 },
-            { "bgColor", 185 },
-            { "encoding", 186 },
-            { "enctype", 187 },
-            { "backgroundcolor", 188 },
-            { "backgroundColor", 189 },
-            { "foregroundcolor", 190 },
-            { "foregroundColor", 191 },
-            { "encType", 192 },
-            { "acceptCharset", 193 },
-            { "pluginsPage", 194 },
-            { "pluginspage", 195 },
-            { "prefix", 196 },
-            { "namespaceURI", 197 },
-            { "valueType", 198 },
-            { "valuetype", 199 },
-            { "mimetype", 200 },
-            { "mimeType", 201 },
-            { "scope", 202 },
-            { "ch", 203 },
-            { "chOff", 204 },
-            { "choff", 205 },
-            { "axis", 206 },
-            { "auto", 207 },
-            { "async", 208 },
-            { "autoplay", 209 },
-            { "defer", 210 },
-            { "autofocus", 211 },
-            { "abbr", 212 },
-            { "scopeName", 213 },
-            { "loop", 214 },
-            { "accept", 215 },
-            { "isMap", 216 },
-            { "Accept", 217 },
-            { "Start", 218 },
-            { "contentDocument", 219 },
-            { "dynsrc", 220 },
-            { "coords", 221 },
-            { "acceptcharset", 222 },
-            { "BGColor", 223 },
-            { "BgColor", 224 },
-            { "summary", 225 },
-            { "tagUrn", 226 },
-            { "hideFocus", 227 },
-            { "role", 228 },
-            { "recordNumber", 229 },
-            { "isContentEditable", 230 },
-            { "isDisabled", 231 },
-            { "bgProperties", 232 },
-            { "action", 233 },
-            { "blockDirection", 234 },
-            { "alt", 235 },
-            { "Alt", 236 },
-            { "wrap", 237 },
-            { "tabIndex", 238 },
-            { "maxLength", 239 },
-            { "maxlength", 240 },
-            { "sourceIndex", 241 },
-            { "border", 242 },
-            { "Border", 243 },
-            { "borderColor", 244 },
-            { "bordercolor", 245 },
-            { "borderColorDark", 246 },
-            { "bordercolordark", 247 },
-            { "borderColorLight", 248 },
-            { "bordercolorlight", 249 },
-            { "data", 250 },
-            { "code", 251 },
-            { "classid", 252 },
-            { "classID", 253 },
-            { "charset", 254 },
-            { "caption", 255 },
-            { "cellPadding", 256 },
-            { "cellpadding", 257 },
-            { "cellSpacing", 258 },
-            { "cellspacing", 259 },
-            { "label", 260 },
-            { "selected", 261 },
-            { "defaultselected", 262 },
-            { "defaultSelected", 263 },
-            { "codeType", 264 },
-            { "codetype", 265 },
-            { "end", 266 },
-            { "unselectable", 267 },
-            { "UnSelectable", 268 },
-            { "altHTML", 269 },
-            { "htmlFor", 270 },
-            { "htmlfor", 271 },
-            { "altHtml", 272 },
-            { "althtml", 273 },
-            { "archive", 274 },
-            { "basehref", 275 },
-            { "BaseHref", 276 },
-            { "units", 277 },
-            { "frameBorder", 278 },
-            { "text", 279 },
-            { "options", 280 },
-            { "onOffBehavior", 281 },
-            { "trueSpeed", 282 },
-            { "media", 283 },
-            { "scroll", 284 },
-            { "scrolling", 285 },
-            { "translate", 286 },
-            { "title", 287 },
-            { "dataFld", 288 },
-            { "hidden", 289 },
-            { "datafld", 290 },
-            { "dir", 291 },
-            { "readOnly", 292 },
-            { "readonly", 293 },
-            { "language", 294 },
-            { "lang", 295 },
-            { "allowtransparency", 296 },
-            { "contentEditable", 297 },
-            { "Align", 298 },
-            { "align", 299 },
-            { "type", 300 },
-            { "selectedIndex", 301 },
-            { "value", 302 },
-            { "nodeValue", 303 },
-            { "nodeType", 304 },
-            { "image", 305 },
-            { "outerText", 306 },
-            { "parentBlockElement", 307 },
-            { "defaultView", 308 },
-            {"firstElementChild", 309 },
-            {"shadowRoot", 310 },
-            {"className", 311 },
-            {"class", 312 },
-            {"complete",313 },
-            {"input", 314 },
-            {"output", 315 },
-            {"progress", 316 },
-            {"change", 317  },
-            {"click", 318  },
-            {"files" , 319},
-            {"nodeVakue", 319},
-            {"naturalWidth", 320},
-            {"naturalHeight", 321},
-            { "currentSrc", 322},
-            { "crossOrigin", 323},
-            { "crossorigin", 324},
-            { "srcset", 325},
-            { "sizes", 326},
-            { "useMap", 327},
-            { "usemap", 328},
-            { "isMap", 329},
-            { "ismap", 330},
-            { "isContentEditable", 331},
-            { "contentEditable", 332},
-            { "spellcheck", 333},
-            { "spellCheck", 334},
-            { "draggable", 335},
-            { "dropzone", 336},
-            { "hidden", 337},
-            { "itemid", 338},
-            { "itemprop", 339},
-            { "itemref", 340},
-            { "itemscope", 341},
-            { "itemtype", 342},
-            { "translate", 343}
-
-
-
-
-
-
-
-            };
-
-
-
-                return list;
-            }catch(Exception ex)
-                {
-                if(commonLog.LoggingEnabled && commonLog.LogLevel >7)
+                Add("nodeName", 0);
+                Add("name", 1);
+                Add("clientWidth", 2);
+                Add("clientHeight", 3);
+                Add("clientTop", 4);
+                Add("clientLeft", 5);
+                Add("offsetWidth", 6);
+                Add("offsetLeft", 7);
+                Add("offsetTop", 8);
+                Add("offsetHeight", 9);
+                Add("availWidth", 10);
+                Add("availHeight", 11);
+                Add("availLeft", 12);
+                Add("availTop", 13);
+                Add("paddingLeft", 14);
+                Add("paddingRight", 15);
+                Add("paddingTop", 16);
+                Add("paddingBottom", 17);
+                Add("leftMargin", 18);
+                Add("marginLeft", 19);
+                Add("marginRight", 20);
+                Add("rightMargin", 21);
+                Add("marginTop", 22);
+                Add("marginBottom", 23);
+                Add("bottomMargin", 24);
+                Add("minHeight", 25);
+                Add("minWidth", 26);
+                Add("maxWidth", 27);
+                Add("maxHeight", 28);
+                Add("clientRectangle", 29);
+                Add("itemScope", 30);
+                Add("validationMessage", 31);
+                Add("prototype", 32);
+                Add("offsetBounds", 33);
+                Add("TableCells", 34);
+                Add("TableRows", 35);
+                Add("layerX", 36);
+                Add("layerY", 37);
+                Add("offsetParent", 38);
+                Add("parent", 39);
+                Add("parentElement", 40);
+                Add("parentNode", 41);
+                Add("form", 42);
+                Add("firstChild", 43);
+                Add("lastChild", 44);
+                Add("attributes", 45);
+                Add("style", 46);
+                Add("runtimeStyle", 47);
+                Add("stylesheet", 48);
+                Add("styleSheet", 49);
+                Add("tagNameNoNS", 50);
+                Add("tagName", 51);
+                Add("src", 52);
+                Add("target", 53);
+                Add("href", 54);
+                Add("html", 55);
+                Add("rel", 56);
+                Add("innerText", 57);
+                Add("offsetScreenBounds", 58);
+                Add("scrollTop", 59);
+                Add("scrollLeft", 60);
+                Add("scrollWidth", 61);
+                Add("scrollHeight", 62);
+                Add("scrollDelay", 63);
+                Add("scrollAmount", 64);
+                Add("uniqueID", 65);
+                Add("uniqueNumber", 66);
+                Add("dataset", 67);
+                Add("dataSet", 68);
+                Add("DataSet", 69);
+                Add("document", 70);
+                Add("elements", 71);
+                Add("outerHTML", 72);
+                Add("outerXml", 73);
+                Add("innerHTML", 74);
+                Add("ownerDocument", 75);
+                Add("autocomplete", 76);
+                Add("accessKey", 77);
+                Add("childNodes", 78);
+                Add("onload", 79);
+                Add("onunload", 80);
+                Add("onblur", 81);
+                Add("onmove", 82);
+                Add("onpaste", 83);
+                Add("oncopy", 84);
+                Add("oncut", 85);
+                Add("onchange", 86);
+                Add("oncellchange", 87);
+                Add("onbeforecut", 88);
+                Add("onselectstart", 89);
+                Add("oncontextmenu", 90);
+                Add("onmouseover", 91);
+                Add("onmousemove", 92);
+                Add("onmousedown", 93);
+                Add("onmouseup", 94);
+                Add("onmouseout", 95);
+                Add("onmousewheel", 96);
+                Add("onmouseenter", 97);
+                Add("onmouseleave", 98);
+                Add("onkeydown", 99);
+                Add("onkeyup", 100);
+                Add("onkeypress", 101);
+                Add("onscroll", 102);
+                Add("onsubmit", 103);
+                Add("ondragstart", 104);
+                Add("ondragend", 105);
+                Add("ondrag", 106);
+                Add("ondrop", 107);
+                Add("onhover", 108);
+                Add("onerror", 109);
+                Add("onerrorupdate", 110);
+                Add("onresize", 111);
+                Add("ontouchstart", 112);
+                Add("ontouchend", 113);
+                Add("onresizestart", 114);
+                Add("onresizeend", 115);
+                Add("onactivate", 116);
+                Add("onbeforeactivate", 117);
+                Add("onfocus", 118);
+                Add("onfocusin", 119);
+                Add("onfocusout", 120);
+                Add("onclick", 121);
+                Add("ondblclick", 122);
+                Add("onabort", 123);
+                Add("onreadystatechange", 124);
+                Add("readyState", 125);
+                Add("readyStateValue", 126);
+                Add("currentStyle", 127);
+                Add("canHaveChildren", 128);
+                Add("nextElementSibling", 129);
+                Add("nextSibling", 130);
+                Add("previousElementSibling", 131);
+                Add("previousSibling", 132);
+                Add("contentWindow", 133);
+                Add("disabled", 134);
+                Add("isdisabled", 135);
+                Add("height", 136);
+                Add("width", 137);
+                Add("dataSrc", 138);
+                Add("datasrc", 139);
+                Add("DataSrc", 140);
+                Add("syncMaster", 141);
+                Add("isTextEdit", 142);
+                Add("istextedit", 143);
+                Add("isTextedit", 144);
+                Add("isMultiline", 145);
+                Add("vLink", 146);
+                Add("vlink", 147);
+                Add("aLink", 148);
+                Add("alink", 149);
+                Add("Link", 150);
+                Add("link", 151);
+                Add("vspace", 152);
+                Add("hspace", 153);
+                Add("canHaveHTML", 154);
+                Add("atomicselection", 155);
+                Add("timerContainer", 156);
+                Add("Method", 157);
+                Add("method", 158);
+                Add("multiple", 159);
+                Add("length", 160);
+                Add("object", 161);
+                Add("hasMedia", 162);
+                Add("cols", 163);
+                Add("rows", 164);
+                Add("cells", 165);
+                Add("rev", 166);
+                Add("Rev", 167);
+                Add("rules", 168);
+                Add("background", 169);
+                Add("Background", 170);
+                Add("byteContent", 171);
+                Add("sheet", 172);
+                Add("scheme", 173);
+                Add("httpEquiv", 174);
+                Add("size", 175);
+                Add("sizcache", 176);
+                Add("srcdoc", 177);
+                Add("longdesc", 178);
+                Add("localName", 179);
+                Add("baseUri", 180);
+                Add("textContent", 181);
+                Add("sizset", 182);
+                Add("httpequiv", 183);
+                Add("version", 184);
+                Add("bgColor", 185);
+                Add("encoding", 186);
+                Add("enctype", 187);
+                Add("backgroundcolor", 188);
+                Add("backgroundColor", 189);
+                Add("foregroundcolor", 190);
+                Add("foregroundColor", 191);
+                Add("encType", 192);
+                Add("acceptCharset", 193);
+                Add("pluginsPage", 194);
+                Add("pluginspage", 195);
+                Add("prefix", 196);
+                Add("namespaceURI", 197);
+                Add("valueType", 198);
+                Add("valuetype", 199);
+                Add("mimetype", 200);
+                Add("mimeType", 201);
+                Add("scope", 202);
+                Add("ch", 203);
+                Add("chOff", 204);
+                Add("choff", 205);
+                Add("axis", 206);
+                Add("auto", 207);
+                Add("async", 208);
+                Add("autoplay", 209);
+                Add("defer", 210);
+                Add("autofocus", 211);
+                Add("abbr", 212);
+                Add("scopeName", 213);
+                Add("loop", 214);
+                Add("accept", 215);
+                Add("Accept", 217);
+                Add("Start", 218);
+                Add("contentDocument", 219);
+                Add("dynsrc", 220);
+                Add("coords", 221);
+                Add("acceptcharset", 222);
+                Add("BGColor", 223);
+                Add("BgColor", 224);
+                Add("summary", 225);
+                Add("tagUrn", 226);
+                Add("hideFocus", 227);
+                Add("role", 228);
+                Add("recordNumber", 229);
+                Add("isContentEditable", 230);
+                Add("isDisabled", 231);
+                Add("bgProperties", 232);
+                Add("action", 233);
+                Add("blockDirection", 234);
+                Add("alt", 235);
+                Add("Alt", 236);
+                Add("wrap", 237);
+                Add("tabIndex", 238);
+                Add("maxLength", 239);
+                Add("maxlength", 240);
+                Add("sourceIndex", 241);
+                Add("border", 242);
+                Add("Border", 243);
+                Add("borderColor", 244);
+                Add("bordercolor", 245);
+                Add("borderColorDark", 246);
+                Add("bordercolordark", 247);
+                Add("borderColorLight", 248);
+                Add("bordercolorlight", 249);
+                Add("data", 250);
+                Add("code", 251);
+                Add("classid", 252);
+                Add("classID", 253);
+                Add("charset", 254);
+                Add("caption", 255);
+                Add("cellPadding", 256);
+                Add("cellpadding", 257);
+                Add("cellSpacing", 258);
+                Add("cellspacing", 259);
+                Add("label", 260);
+                Add("selected", 261);
+                Add("defaultselected", 262);
+                Add("defaultSelected", 263);
+                Add("codeType", 264);
+                Add("codetype", 265);
+                Add("end", 266);
+                Add("unselectable", 267);
+                Add("UnSelectable", 268);
+                Add("altHTML", 269);
+                Add("htmlFor", 270);
+                Add("htmlfor", 271);
+                Add("altHtml", 272);
+                Add("althtml", 273);
+                Add("archive", 274);
+                Add("basehref", 275);
+                Add("BaseHref", 276);
+                Add("units", 277);
+                Add("frameBorder", 278);
+                Add("text", 279);
+                Add("options", 280);
+                Add("onOffBehavior", 281);
+                Add("trueSpeed", 282);
+                Add("media", 283);
+                Add("scroll", 284);
+                Add("scrolling", 285);
+                Add("translate", 286);
+                Add("title", 287);
+                Add("dataFld", 288);
+                Add("hidden", 289);
+                Add("datafld", 290);
+                Add("dir", 291);
+                Add("readOnly", 292);
+                Add("readonly", 293);
+                Add("language", 294);
+                Add("lang", 295);
+                Add("allowtransparency", 296);
+                Add("contentEditable", 297);
+                Add("Align", 298);
+                Add("align", 299);
+                Add("type", 300);
+                Add("selectedIndex", 301);
+                Add("value", 302);
+                Add("nodeValue", 303);
+                Add("nodeType", 304);
+                Add("image", 305);
+                Add("outerText", 306);
+                Add("parentBlockElement", 307);
+                Add("defaultView", 308);
+                Add("firstElementChild", 309);
+                Add("shadowRoot", 310);
+                Add("className", 311);
+                Add("class", 312);
+                Add("complete", 313);
+                Add("input", 314);
+                Add("output", 315);
+                Add("progress", 316);
+                Add("change", 317);
+                Add("click", 318);
+                Add("files", 319);
+                Add("naturalWidth", 320);
+                Add("naturalHeight", 321);
+                Add("currentSrc", 322);
+                Add("crossOrigin", 323);
+                Add("crossorigin", 324);
+                Add("srcset", 325);
+                Add("sizes", 326);
+                Add("useMap", 327);
+                Add("usemap", 328);
+                Add("isMap", 329);
+                Add("ismap", 330);
+                Add("isContentEditable", 331);
+                Add("contentEditable", 332);
+                Add("spellcheck", 333);
+                Add("spellCheck", 334);
+                Add("draggable", 335);
+                Add("dropzone", 336);
+                Add("hidden", 337);
+                Add("itemid", 338);
+                Add("itemprop", 339);
+                Add("itemref", 340);
+                Add("itemscope", 341);
+                Add("itemtype", 342);
+                Add("translate", 343);
+            }
+            catch (Exception ex)
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel > 7)
                 {
                     commonLog.LogEntry("Element type perties list faild :" + ex);
                 }
             }
-            return new Dictionary<string, int>();
-        }
-        internal static readonly Dictionary<string, int> CHtmlElementMethods = InitCHtmlElementMethodsList();
 
-    
-internal static Dictionary<string, int> InitCHtmlElementMethodsList()
+            return list;
+        }
+
+        internal static Dictionary<string, int> InitCHtmlElementMethodsList()
 {
     Dictionary<string, int> list = new Dictionary<string, int>();
     try
@@ -14005,15 +14004,19 @@ internal static Dictionary<string, int> InitCHtmlElementMethodsList()
             {
                 if (this.___srcBase != null && this.___srcBase.href.Length > 0)
                 {
+#if WINDOWS
                     if (this.___Document != null)
                     {
+
                         Image ___img = null;
                         this.___Document.___imageRawConcurrentDictionaryForGdi.TryGetValue(this.___srcBase.href, out ___img);
+
                         if (___img != null)
                         {
                             resultSize = new SizeF(___img.Width, ___img.Height);
                             goto ReturnPhage;
                         }
+
                     }
                 }
                 if (this.___imageDownloadtemporarily != null)
@@ -14021,6 +14024,31 @@ internal static Dictionary<string, int> InitCHtmlElementMethodsList()
                     resultSize = new SizeF(this.___imageDownloadtemporarily.Width, this.___imageDownloadtemporarily.Height);
                     goto ReturnPhage;
                 }
+#else    
+ if (this.___Document != null)
+ {
+                switch (commonHTML.GraphicApiType)
+                {
+                    case CHtmlGraphicAPIType.Avalonia:
+                    case CHtmlGraphicAPIType.SkiaSharp:
+                    {
+                        SkiaSharp.SKBitmap ___imgSkia = null;
+                        
+                        this.___Document.___imageRawConcurrentDictionaryForSKBitmap.TryGetValue(this.___srcBase.href, out ___imgSkia);
+                        if (___imgSkia != null)
+                        {
+                            resultSize = new SizeF(___imgSkia.Width, ___imgSkia.Height);
+                            goto ReturnPhage;
+                        }
+                    }
+                    break;
+                    default:
+                        break;
+                }
+                }
+                }
+                
+#endif
 
                 // image is not found, but it may be critical for script processing
                 // ___getInner it now

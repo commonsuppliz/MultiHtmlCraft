@@ -30,7 +30,8 @@ namespace MultiHtmlCraft.Core
         SetTransform,
         Clip,
         ResetTransform,
-        QuadraticCurveTo
+        QuadraticCurveTo,
+        Matrix
     }
     public sealed class CHtmlCanvasContextInstruction 
     {

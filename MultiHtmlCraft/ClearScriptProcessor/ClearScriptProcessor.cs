@@ -124,7 +124,7 @@ namespace ClearScriptProcessor
                 bool exists = false;
                 try
                 {
-                    // Evaluate を使って global の存在を確認し、dynamic バインディングを避ける
+                     
                     var eval = engine.Evaluate("(typeof ___universalApply !== 'undefined')");
                     if (eval is bool b && b) exists = true;
                 }
@@ -156,25 +156,86 @@ namespace ClearScriptProcessor
                 }
                 // 開発中は exists チェックを外すか、関数の型情報を詳細に出力するように上書きします
                 engine.Execute(@"
-                    (function(g) {
-                        g.___universalApply = function(f, args) {
-                            if (!f) throw new Error('Target is null or undefined');
-                            if (typeof f === 'function') {
-                                return f.apply(null, args || []);
-                            }
-                            // ホストオブジェクトの Invoke メソッド（デリゲート等）
-                            if (typeof f.Invoke === 'function') {
-                                return f.Invoke(args);
-                            }
-                            // プロキシオブジェクト等、apply を持っていれば試行
-                            if (f.apply && (typeof f.apply === 'function')) {
-                                try { return f.apply(null, args || []); } catch(e) {}
-                            }
-                            
-                            throw new Error('Target is not a function. type=' + (typeof f) + ' hasInvoke=' + (!!f.Invoke));
-                        };
-                    })(globalThis);
+    (function(g) {
+        g.___universalApply = function(f, args) {
+            if (!f) {
+                throw new Error('Target is null or undefined');
+            }
+
+            var actualArgs = args || [];
+
+            if (typeof f === 'function') {
+                try {
+                    return f.apply(null, actualArgs);
+                } catch (e) {
+                    // Func<object?, object?> に対する xhr.send()
+                    if (actualArgs.length === 0) {
+                        return f(null);
+                    }
+
+                    throw e;
+                }
+            }
+
+            if (typeof f.Invoke === 'function') {
+                if (actualArgs.length === 0) {
+                    return f.Invoke(null);
+                }
+
+                return f.Invoke(actualArgs[0]);
+            }
+
+            if (f.apply && typeof f.apply === 'function') {
+                try {
+                    return f.apply(null, actualArgs);
+                } catch (e) {
+                    if (actualArgs.length === 0) {
+                        return f(null);
+                    }
+
+                    throw e;
+                }
+            }
+
+            throw new Error(
+                'Target is not a function. type=' +
+                typeof f);
+        };
+    })(globalThis);
                 ");
+                engine.Execute(@"
+    globalThis.___universalApply = function(f, args) {
+        if (!f) {
+            throw new Error('Target is null or undefined');
+        }
+
+        var actualArgs = args || [];
+
+        if (typeof f === 'function') {
+            try {
+                return f.apply(null, actualArgs);
+            } catch (e) {
+                // xhr.send() 用: 0引数を null 1個に変換
+                if (actualArgs.length === 0) {
+                    return f(null);
+                }
+
+                throw e;
+            }
+        }
+
+        if (f && typeof f.Invoke === 'function') {
+            if (actualArgs.length === 0) {
+                return f.Invoke(null);
+            }
+
+            return f.Invoke(actualArgs[0]);
+        }
+
+        throw new Error(
+            'Target is not a function: ' + typeof f);
+    };
+");
             }
             catch (Exception ex)
             {
@@ -201,7 +262,7 @@ namespace ClearScriptProcessor
                 {
                     commonLog.LogEntry("CallFunctionInternal: functionobject.GetType().FullName is Microsoft.ClearScript.V8.SplitProxy.V8ObjectImpl is called");
                 }
-                // ここで return する（下の universalApply に落とさない）
+                
                 var mi = functionobject.GetType().GetMethod(
                     "Invoke",
                     BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic,
@@ -260,34 +321,39 @@ namespace ClearScriptProcessor
                 if (functionobject is Microsoft.ClearScript.ScriptObject scriptObject)
                 {
                     ___callfunctionStage = 1;
+
                     try
                     {
-#if DEBUG
-                        if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
-                        {
-                            commonLog.LogEntry("CallFunctionInternal: Detected ScriptObject, invoking directly.");
-                            /*
-                            foreach (var t in AppDomain.CurrentDomain.GetAssemblies().SelectMany(a => { try { return a.GetTypes(); } catch { return Type.EmptyTypes; } }))
-                            {
-                                var props = t.GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.FlattenHierarchy)
-                                             .Where(p => p.Name == "Current").ToList();
-                                if (props.Count > 1)
-                                {
-                                    System.Diagnostics.Debug.WriteLine($"★★★ Problem Class is found {t.FullName} ★★★");
-                                    foreach (var p in props) System.Diagnostics.Debug.WriteLine($"   - 宣言元: {p.DeclaringType?.FullName} ({p.PropertyType.Name})");
-                                }
-                            }
-                            */
-                        }
-#endif
+                        object[] actualArgs = args ?? Array.Empty<object>();
 
-                        return scriptObject.InvokeAsFunction(args ?? Array.Empty<object>());
-
+                        return scriptObject.InvokeAsFunction(actualArgs);
                     }
-                    catch (Exception ex){
+                    catch (TargetParameterCountException)
+                    {
+                        // CLR delegate を V8 が ScriptObject としてラップした場合、
+                        // Func<object[], ...> は引数配列1個を要求する
+                        try
+                        {
+                            object[] actualArgs = args ?? Array.Empty<object>();
+
+                            return scriptObject.InvokeAsFunction(
+                                new object[] { actualArgs });
+                        }
+                        catch (Exception ex)
+                        {
+                            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                            {
+                                commonLog.LogEntry(
+                                    $"CallFunctionInternal packed ScriptObject invoke failed: {ex.Message}");
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
                         if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
                         {
-                            commonLog.LogEntry(ex.Message);
+                            commonLog.LogEntry(
+                                $"CallFunctionInternal ScriptObject invoke failed: {ex.Message}");
                         }
                     }
 
@@ -371,23 +437,30 @@ namespace ClearScriptProcessor
 
                     var realArgs = (args && args.length === 1 && Array.isArray(args[0])) ? args[0] : args;
 
-                    // パターン 1: 通常の関数、または typeof が object だが呼び出し可能なもの
+                   
                     try {
                         return Function.prototype.apply.call(fn, null, realArgs);
                     } catch (e1) {
-                        // パターン 2: EventListener インターフェース ({ handleEvent: function(e) {} })
-                        if (fn && typeof fn.handleEvent === 'function') {
-                            return fn.handleEvent.apply(fn, realArgs);
-                        }
                         
-                        // パターン 3: handleEvent もプロキシされている可能性がある場合
+    if (realArgs.length === 0) {
+        try {
+            return fn(null);
+        } catch (e0) {
+         
+        }
+    }
+
+    if (fn && typeof fn.handleEvent === 'function') {
+        return fn.handleEvent.apply(fn, realArgs);
+    }
+                     
                         if (fn && fn.handleEvent) {
                             try {
                                 return Function.prototype.apply.call(fn.handleEvent, fn, realArgs);
                             } catch (e2) {}
                         }
 
-                        // パターン 4: 直接実行 (V8ObjectImpl のプロキシ関数)
+                       
                         if (typeof fn === 'object') {
                             try {
                                 return fn(...realArgs);
@@ -487,15 +560,13 @@ namespace ClearScriptProcessor
 
                         try
                         {
-                            // #region agent log
 
-                            // #endregion
-                            // 第二引数に args 配列を渡す（JS 側で配列として受け取る）
-                            var uaResult = engine.Invoke("___universalApply", functionobject, args ?? Array.Empty<object>());
-                            // #region agent log
-                   
-                            // #endregion
-                            return uaResult;
+                            object[] invokeArgs = args ?? Array.Empty<object>();
+
+                            return engine.Invoke(
+                                "___universalApply",
+                                functionobject,
+                                (object)invokeArgs);
                         }
                         catch (Microsoft.ClearScript.ScriptEngineException sex)
                         {
@@ -504,12 +575,12 @@ namespace ClearScriptProcessor
                                 commonLog.LogEntry($"CallFunctionInternal ScriptEngineException: {sex.ErrorDetails ?? sex.Message}");
                             }
     
-                            // fallthrough -> 下のフォールバックを試す
+                            
                         }
                         catch (Exception ex)
                         {
           
-                            // fallthrough -> 下のフォールバックを試す
+                            
                         }
                     }
                     else
@@ -533,7 +604,8 @@ namespace ClearScriptProcessor
                             EnsureUniversalApplyFunction(engine);
                             try
                             {
-                                return engine.Invoke("___universalApply", functionobject, args ?? Array.Empty<object>());
+                                object[] invokeArgs = args ?? Array.Empty<object>();
+                                return engine.Invoke("___universalApply", functionobject, (object)invokeArgs);
                             }
                             catch (Exception ex)
                             {
@@ -553,14 +625,38 @@ namespace ClearScriptProcessor
                         }
                     }
                 }
+                //======================================================================
+                // Delegate / CLR reflection fallback: if the target is a CLR delegate or has an Invoke method, try to invoke it directly
+                //======================================================================
 
-                // ここから従来の reflection / dynamic フォールバック処理
+
+                if (functionobject is Delegate clrDelegate)
+                {
+                    object?[] callArgs = args ?? Array.Empty<object?>();
+
+                    var parameters = clrDelegate.Method.GetParameters();
+
+                    if (parameters.Length == 1 &&
+                        parameters[0].ParameterType.IsArray &&
+                        parameters[0].ParameterType.GetElementType() == typeof(object))
+                    {
+                        return clrDelegate.DynamicInvoke(new object?[] { callArgs });
+                    }
+
+                    if (parameters.Length == callArgs.Length)
+                    {
+                        return clrDelegate.DynamicInvoke(callArgs);
+                    }
+                }
+
+
+                // =============================================================================
                 try
                 {
                     var invokeArgs = args ?? Array.Empty<object>();
 
                     var t = functionobject.GetType();
-                    // 変更: public メソッドのみ対象にする（内部ネイティブの非公開 Invoke を呼ばないように）
+                    
                     var invokeMethods = t.GetMethods(BindingFlags.Instance | BindingFlags.Public)
                                          .Where(m => string.Equals(m.Name, "Invoke", StringComparison.Ordinal))
                                          .ToArray();
@@ -585,13 +681,7 @@ namespace ClearScriptProcessor
                                 return mi.Invoke(functionobject, null);
                             }
                         }
-                        catch (TargetParameterCountException)
-                        {
-                            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
-                            {
-                                commonLog.LogEntry ($"CallFunctionInternal reflection overload parameter mismatch for {mi}.");
-                            }
-                        }
+
                         catch (TargetInvocationException tie)
                         {
                             if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
@@ -609,7 +699,7 @@ namespace ClearScriptProcessor
                         }
                     }
 
-                    // シンプルに公開メソッドを探す
+                  
                     var miSimple = GetBestMethod(functionobject.GetType(), "Invoke", BindingFlags.Instance | BindingFlags.Public, -1, false);
                     if (miSimple != null)
                     {

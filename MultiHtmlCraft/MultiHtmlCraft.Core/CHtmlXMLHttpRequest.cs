@@ -16,7 +16,7 @@ using System.Windows.Forms;
 namespace MultiHtmlCraft.Core
 {
 
-    public class CHtmlXMLHttpRequest : CHtmlNode, ICommonObjectInterface , IDisposable
+    public class CHtmlXMLHttpRequest : CHtmlNode, ICommonObjectInterface , IDisposable, IDynamicMetaObjectProvider
     {
         // Proxy object used as JS 'this' so CLR properties are discoverable by the JS engine
         private sealed class XhrThisProxy : CHtmlElement
@@ -46,7 +46,6 @@ namespace MultiHtmlCraft.Core
         { "getAllResponseHeaders", 1 },
         { "getResponseHeader", 1 },
         { "addEventListener", 1 },
-        { "___", 1 },
         { "dispatchEvent", 1 }
     };
         }
@@ -67,14 +66,18 @@ namespace MultiHtmlCraft.Core
         { "ontimeout", 1 },
         { "onerror", 1 },
         { "onload", 1 },
+        { "onloadstart", 1 },
         { "onloadend", 1 },
         { "onreadystatechange", 1 },
-        { "async", 1 }
+        { "async", 1 },
+        { "timeout", 1 },
+        { "withCredentials", 1 },
+        { "responseURL", 1 }
     };
         }
 
         bool ___isAsync = false;
-
+        double ___timeout = 3000; // default 3 seconds
         string ___method = string.Empty;
 
         internal string ___functionName = null;
@@ -83,13 +86,14 @@ namespace MultiHtmlCraft.Core
         internal string ___Response_Content_Type = string.Empty; // byteContent-type header full value
         internal string ___ResponseTextCachedEncodingName = string.Empty; // detected encoding name
 
+        internal Dictionary<string, string> ___requestHeaders = new Dictionary<string, string>();
         internal Dictionary<string, object> ___responseHeaders = new Dictionary<string, object>();
 
         internal string ___baseThreadURL = null;
         internal IMultiversalScriptScope ___scope = null;
         internal string ___sessionGUID = null;
         public long OwnerHostHandle = 0;
-        internal object ___loadfunctionobject = null;
+        internal object ___load_functionobject = null;
         internal object ___loadstart_functionobject = null;
         internal object ___loadend_functionobject = null;
         internal object ___progressfunctionobject = null;
@@ -155,7 +159,7 @@ namespace MultiHtmlCraft.Core
 
             this.___scope = null;
             this.___baseThreadURL = null;
-            ___loadfunctionobject = null;
+            ___load_functionobject = null;
             this.___readystatechagefunctionObject = null;
 
         }
@@ -268,9 +272,9 @@ namespace MultiHtmlCraft.Core
 
 
      
-        public void setRequestHeader(object headerName, object value)
+        public void setRequestHeader(string headerName, object value)
         {
-         
+            this.___requestHeaders[headerName] = commonHTML.GetStringValue(value);
         }
 
         public string getAllResponseHeaders()
@@ -306,7 +310,7 @@ namespace MultiHtmlCraft.Core
                 switch(___otype)
                 {
                     case "load":
-                        this.___loadfunctionobject = null;
+                        this.___load_functionobject = null;
                         break;
                     case "loadstart":
                         this.___loadstart_functionobject = null;
@@ -428,18 +432,19 @@ namespace MultiHtmlCraft.Core
                 return;
             }
 
-            _async = args.Length > 2 ? commonTypeConverter.convertObjectToBoolean(args[2], false) : true;
-            if(commonLog.LoggingEnabled && commonLog.LogLevel >= 3)
-            {
-                commonLog.LogEntry($"CHtmlXMLHttpResust {this}.open is called with method: {_method} url: {_url} async: {_async}");
-            }
-            ___open_inner(new object[] { _method, _url, _async });
+            if (args == null || args.Length < 2)
+                return;
+
+            string method = commonHTML.GetStringValue(args[0]);
+            string url = commonHTML.GetStringValue(args[1]);
+            bool async = args.Length > 2
+                ? commonTypeConverter.convertObjectToBoolean(args[2], false)
+                : true;
+
+            ___open_inner(new object[] { method, url, async });
         }
 
-        public void open(object _method, object _url, object _async)
-        {
-            ___open_inner(new object[] { _method, _url, _async });
-        }
+
         private async Task ___open_inner(params object[] args)
         {
             try {
@@ -474,18 +479,21 @@ namespace MultiHtmlCraft.Core
                 }
             }
         }
+ 
+
         public void send() { ___send_inner(null); }
-        public void send(object data) { ___send_inner(data); }
-        private async void ___send_inner(object __oSend)
+        
+        public void send(params object[] sendData) { ___send_inner(sendData); }
+        private async void ___send_inner(params object[] sendDataArgs)
         {
-            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
             {
-                commonLog.LogEntry("entering XMLHttpRequest send()");
+                commonLog.LogEntry($"{this} entering send({string.Join(", ", sendDataArgs ?? new object[0])})");
             }
             if(___httpClient==null) {
                 var handler = new HttpClientHandler
                 {
-                    // 全てを有効にしておくと、サーバーがサポートする最適なものを自動でネゴシエーションします
+                    
                     AutomaticDecompression = DecompressionMethods.All
                 };
                 ___httpClient = new HttpClient(handler);
@@ -505,11 +513,11 @@ namespace MultiHtmlCraft.Core
                 if (___progressfunctionobject != null) { ___execFunctionObject("progress"); }
                 if (___isAsync)
                 {
-                    ___responseStream = await GetContentAsync(xhrUrl);
+                    ___responseStream = await GetContentAsync(xhrUrl,sendDataArgs);
                 }
                 else
                 {
-                    ___responseStream = GetContentSync(xhrUrl);
+                    ___responseStream = GetContentSync(xhrUrl,sendDataArgs);
                 }
                 if (___responseStream == null)
                 {
@@ -538,7 +546,7 @@ namespace MultiHtmlCraft.Core
             }
             else
             {
-                if (this.___loadfunctionobject != null) { ___execFunctionObject("load"); }
+                if (this.___load_functionobject != null) { ___execFunctionObject("load"); }
                 if (___loadend_functionobject != null) { ___execFunctionObject("loadend"); }
             }
         }
@@ -550,9 +558,9 @@ namespace MultiHtmlCraft.Core
             {
                 case "load":
                 case  "onload":
-                    if (this.___loadfunctionobject != null)
+                    if (this.___load_functionobject != null)
                     {
-                        fncObject = this.___loadfunctionobject;
+                        fncObject = this.___load_functionobject;
                         fncFound = true;
                     }
                     break;
@@ -644,6 +652,143 @@ namespace MultiHtmlCraft.Core
                 return ___status;
             }
         }
+        public object onreadystatechange
+        {
+            get
+            {
+                return this.___readystatechagefunctionObject;
+            }
+            set
+            {
+                this.___set_onreadystatechange(value);
+            }
+        }
+        public object onload
+        {
+            get
+            {
+                return this.___load_functionobject;
+            }
+            set
+            {
+                if(commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                {
+                    commonLog.LogEntry("setting {0}.onload = {1} ", this, value);
+                }
+                ___set_load_functionchange(value);
+            }
+        }
+        public object onloadend
+        {
+            get
+            {
+                return this.___loadend_functionobject;
+            }
+            set
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                {
+                    commonLog.LogEntry("setting {0}.onloadend = {1} ", this, value);
+                }
+                this.___loadend_functionobject = value;
+            }
+        }
+        public object onprogress
+        {
+            get
+            {
+                return this.___progressfunctionobject;
+            }
+            set
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                {
+                    commonLog.LogEntry("setting {0}.onprogress = {1} ", this, value);
+                }
+                this.___progressfunctionobject = value;
+            }
+        }
+        public object onabort
+        {
+            get
+            {
+                return this.___abortfunctionobject;
+            }
+            set
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                {
+                    commonLog.LogEntry("setting {0}.onabort = {1} ", this, value);
+                }
+                this.___abortfunctionobject = value;
+            }
+        }
+        public object ontimeout
+        {
+            get
+            {
+                return this.___timeoutfunctionobject;
+            }
+            set
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                {
+                    commonLog.LogEntry("setting {0}.ontimeout = {1} ", this, value);
+                }
+                this.___timeoutfunctionobject = value;
+            }
+        }
+        public object onloadstart
+        {
+            get
+            {
+                return this.___loadstart_functionobject;
+            }
+            set
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                {
+                    commonLog.LogEntry("setting {0}.onloadstart = {1} ", this, value);
+                }
+                this.___loadstart_functionobject = value;
+            }
+        }
+        public string responseType
+        {
+            get
+            {
+                return this.___responseType;
+            }
+            set
+            {
+                this.___responseType = value;
+            }
+        }
+        public string response
+        {
+            get
+            {
+                return this.___getResponseText();
+            }
+        }
+        public object responseXML
+        {
+            get
+            {
+                if(commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                {
+                    commonLog.LogEntry("TODO CHtmlXMLHttpRequest.responseXML is not implemented");
+                }
+                return null;
+            }
+        }
+        public string responseURL
+        {
+            get
+            {
+                return this.___url;
+            }
+        }
         public string statusText
         {
             get
@@ -676,44 +821,21 @@ namespace MultiHtmlCraft.Core
         /**
          * @return Returns the responseXML as a DOM Document.
          */
-        public object responseXML
+
+        public void setResponseType(string ___type)
         {
-            get
-            {
-                throw new NotImplementedException("responseXML");
-            }
+            this.___responseType = ___type;
+        }
+        public double timeout
+        {
+            get { return ___timeout; }
+            set { ___timeout = value; }
         }
         internal string ___responseType = string.Empty;
-        /// <summary>
-        /// Get response Type
-        /// </summary>
-        /// <returns></returns>
-        public string responseType
-        {
-            get{
-                return ___responseType;
-            }
-            set
-            {
-                this.___responseType = value;
-         
-            }
-        }
 
 
-        /// <summary>
-        /// May be returns response as desired type.
-        /// </summary>
-        /// <returns></returns>
-        public object response
-        {
-            get
-            {
 
 
-                return null;
-            }
-        }
 
 
         /**
@@ -724,25 +846,13 @@ namespace MultiHtmlCraft.Core
         * @param onreadystatechange The onreadystatechange to set.
          */
         //[org.mozilla.javascript.annotations.JSSetter]
-        public object onprogress
-        {
-            get { return this.___progressfunctionobject; }
-            set { this.___progressfunctionobject = value; }
-        }
-        public object onabort
-        {
-            get { return this.___abortfunctionobject; }
-            set { this.___abortfunctionobject = value; }
-        }
-        public object ontimeout
-        {
-            get { return this.___timeoutfunctionobject; }
-            set { this.___timeoutfunctionobject = value; }
-        }
+
+
+
         public bool async
         {
-            get { return false; }
-            set {; }
+            get { return ___isAsync; }
+            set {___isAsync = value; }
         }
 
         public object onerror
@@ -760,24 +870,13 @@ namespace MultiHtmlCraft.Core
             get { return this.___withCredencials; }
             set { this.___withCredencials = value; }
         }
-        public object onload
-        {
-            set
-            {
-                ___set_load_functionchange(value);
-            }
-            get
-            {
-                return this.___loadfunctionobject;
-            }
 
-        }
         internal void ___set_load_functionchange(object _value)
         {
             try
             {
                 this.___functionName = "load";
-                this.___loadfunctionobject = _value;
+                this.___load_functionobject = _value;
 
             }
             catch (Exception ex)
@@ -789,30 +888,7 @@ namespace MultiHtmlCraft.Core
             }
 
         }
-        public object onloadend
-        {
-            set
-            {
-                try
-                {
-                    this.___functionName = "loadend";
-                    this.___loadend_functionobject = value;
 
-                }
-                catch (Exception ex)
-                {
-                    if (commonLog.LoggingEnabled &&commonLog.LogLevel >= 10)
-                    {
-                       commonLog.LogEntry("ERROR onreadystatechange : " + ex.Message);
-                    }
-                }
-            }
-            get
-            {
-                return this.___loadend_functionobject;
-            }
-
-        }
         internal string ___getResponseText()
         {
             // Always refresh from stream if available
@@ -916,7 +992,7 @@ namespace MultiHtmlCraft.Core
             try
             {
                 this.___functionName = "load";
-                this.___loadfunctionobject = _val;
+                this.___load_functionobject = _val;
                 
 
                 
@@ -932,22 +1008,10 @@ namespace MultiHtmlCraft.Core
         }
 
 
-        public Object onreadystatechange
-        {
-            get
-            {
-                return this.___readystatechagefunctionObject;
-            }
-            set
-            {
-                this.___set_onreadystatechange(value);
-            }
-
-        }
         internal void ___execute_onload_Inner(object sender, EventArgs args)
         {
 
-            object ___function_object = this.___loadfunctionobject;
+            object ___function_object = this.___load_functionobject;
             if (___function_object == null)
             {
                 ___function_object = this.___loadend_functionobject;
@@ -983,8 +1047,22 @@ namespace MultiHtmlCraft.Core
             }
             return null;
         }
+        public DynamicMetaObject GetMetaObject(Expression parameter)
+        {
+            return new CHtmlClearScriptDynamicMetaObject<CHtmlXMLHttpRequest>(parameter, this);
+        }
+        public object GetDynamicMember(string name)
+        {
+            object objValue = null;
+            objValue = this.___getPropertyByName(name);
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
+            {
+                commonLog.LogEntry("{0}.GetDynamicMember({1} returns : {2}", this, name, objValue);
+            }
+            return objValue;
+        }
 
-#region IPropertBox メンバ
+        #region IPropertBox メンバ
 
 
 
@@ -996,10 +1074,111 @@ namespace MultiHtmlCraft.Core
             }
             switch (___name)
             {
+                case "open":
+                    {
+                        Func<object, object, object, object> open =
+                            (method, url, async) =>
+                            {
+                                this.open(method, url, async);
+                                return null!;
+                            };
+
+                        return open;
+                    }
+
+                case "send":
+                    {
+                        Func<object?[], object?> send = data =>
+                        {
+                            if (data == null)
+                            {
+                                this.send();
+                            }
+                            else
+                            {
+                                this.send(data);
+                            }
+
+                            return null;
+                        };
+
+                        return send;
+                        /*
+                        Func<object?, object?> send = data =>
+                        {
+                            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
+                            {
+                                commonLog.LogEntry("send delegate called. data={0}", data ?? "(null)");
+                            }
+
+                            if (data == null)
+                            {
+                                this.___send_inner(Array.Empty<object>());
+                            }
+                            else if (data is object[] arr)
+                            {
+                                this.___send_inner(arr);
+                            }
+                            else
+                            {
+                                this.___send_inner(new object[] { data });
+                            }
+
+                            return null;
+                        };
+
+                        return send;
+                        */
+                    }
+
+                case "setRequestHeader":
+                    {
+                        Action<object, object> setRequestHeader =
+                            (headerName, value) =>
+                            {
+                                string name =
+                                    headerName?.ToString() ?? string.Empty;
+
+                                this.setRequestHeader(name, value);
+                            };
+
+                        return setRequestHeader;
+                    }
+
+                case "abort":
+                    {
+                        Action abort = this.abort;
+                        return abort;
+                    }
+
+                case "getAllResponseHeaders":
+                    {
+                        Func<string> getAllResponseHeaders =
+                            this.getAllResponseHeaders;
+
+                        return getAllResponseHeaders;
+                    }
+
+                case "getResponseHeader":
+                    {
+                        Func<object, string> getResponseHeader =
+                            nameObject => this.getResponseHeader(nameObject);
+
+                        return getResponseHeader;
+                    }
+
+                case "addEventListener":
+                    {
+                        Action<object, object, object> addEventListener =
+                            (eventName, handler, options) =>
+                                this.addEventListener(eventName, handler, options);
+
+                        return addEventListener;
+                    }
                 case "onprogress":
                     return ___progressfunctionobject;
                 case "onload":
-                    return this.___loadfunctionobject;
+                    return this.___load_functionobject;
                 case "onreadystatechange":
                     return this.___readystatechagefunctionObject;
                 case "onerror":
@@ -1059,10 +1238,13 @@ namespace MultiHtmlCraft.Core
             {
                 case "onload":
                 case "onLoad":
-                    this.___loadend_functionobject = ___val; // NOTE: original code used loadend
+                    this.___load_functionobject = ___val; 
                     break;
                 case "onloadend":
                     this.___loadend_functionobject = ___val;
+                    break;
+                case "onloadstart":
+                    this.___loadstart_functionobject = ___val;
                     break;
                 case "onprogress":
                      ___progressfunctionobject = ___val;
@@ -1237,25 +1419,7 @@ namespace MultiHtmlCraft.Core
             return true;
         }
         #region IDyamicMetaObjectProvider support to get and set properties
-        public DynamicMetaObject GetMetaObject(Expression parameter)
-        {
-            return new CHtmlClearScriptDynamicMetaObject<CHtmlXMLHttpRequest>(parameter, this);
-        }
-        public object GetDynamicMember(string name)
-        {
-            object objValue = null;
-            if(CHtmlXMLHttpRequestProperties.ContainsKey(name))
-            {
-                return this.___getPropertyByName(name);
-            }
 
-            this.___properties.TryGetValue(name, out objValue);
-            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
-            {
-                commonLog.LogEntry("{0}.GetDynamicMember({1} returns : {2}", this, name, objValue);
-            }
-            return objValue;
-        }
         public void SetDynamicMember(string name, object value)
         {
             if(CHtmlXMLHttpRequestProperties.ContainsKey(name))
@@ -1284,52 +1448,175 @@ namespace MultiHtmlCraft.Core
         #endregion
 
         // internal helpers for network fetch
-        private Stream GetContentSync(string url)
+        private Stream GetContentSync(string url, object[]? sendDataArgs)
         {
             if (___httpClient == null)
             {
-                var handler = new HttpClientHandler
+                ___httpClient = new HttpClient(new HttpClientHandler
                 {
-                    // 全てを有効にしておくと、サーバーがサポートする最適なものを自動でネゴシエーションします
                     AutomaticDecompression = DecompressionMethods.All
-                };
-                ___httpClient = new HttpClient(handler);
+                });
             }
-            HttpResponseMessage response = null;
-            try { response = ___httpClient.GetAsync(url).GetAwaiter().GetResult(); }
-            catch { return null; }
-            if (response == null) return null;
+
+            using var request = new HttpRequestMessage(
+                new HttpMethod(string.IsNullOrWhiteSpace(___method)
+                    ? "GET"
+                    : ___method),
+                url);
+
+            object? body =
+                sendDataArgs != null && sendDataArgs.Length > 0
+                    ? sendDataArgs[0]
+                    : null;
+
+            if (body != null &&
+                !string.Equals(___method, "GET", StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(___method, "HEAD", StringComparison.OrdinalIgnoreCase))
+            {
+                request.Content = new StringContent(
+                    commonHTML.GetStringValue(body),
+                    Encoding.UTF8,
+                    "text/plain");
+            }
+
+            foreach (var header in ___requestHeaders)
+            {
+                if (!request.Headers.TryAddWithoutValidation(
+                        header.Key,
+                        header.Value))
+                {
+                    request.Content?.Headers.TryAddWithoutValidation(
+                        header.Key,
+                        header.Value);
+                }
+            }
+
+            HttpResponseMessage response;
+
+            try
+            {
+                response = ___httpClient
+                    .SendAsync(request)
+                    .GetAwaiter()
+                    .GetResult();
+            }
+            catch (Exception ex)
+            {
+                if (commonLog.LoggingEnabled)
+                {
+                    commonLog.LogEntry(
+                        "XMLHttpRequest synchronous request failed: {0}",
+                        ex);
+                }
+
+                return null;
+            }
+
+            if (response == null)
+                return null;
+
             ___status = (double)response.StatusCode;
             ___responseHeaders.Clear();
-            foreach (var h in response.Headers) ___responseHeaders[h.Key] = string.Join(", ", h.Value);
-            foreach (var h in response.Content.Headers) ___responseHeaders[h.Key] = string.Join(", ", h.Value);
-            ___Response_Content_Type = response.Content.Headers.ContentType?.ToString() ?? string.Empty;
-            // headers received -> readyState 2
-            ___readyState = 2; if(___readystatechagefunctionObject!=null) ___execFunctionObject("readystatechange");
-            try { return response.Content.ReadAsStreamAsync().GetAwaiter().GetResult(); } catch { return null; }
+
+            foreach (var header in response.Headers)
+            {
+                ___responseHeaders[header.Key] =
+                    string.Join(", ", header.Value);
+            }
+
+            foreach (var header in response.Content.Headers)
+            {
+                ___responseHeaders[header.Key] =
+                    string.Join(", ", header.Value);
+            }
+
+            ___Response_Content_Type =
+                response.Content.Headers.ContentType?.ToString() ?? string.Empty;
+
+            ___readyState = 2;
+
+            if (___readystatechagefunctionObject != null)
+            {
+                ___execFunctionObject("readystatechange");
+            }
+
+            try
+            {
+                return response.Content
+                    .ReadAsStreamAsync()
+                    .GetAwaiter()
+                    .GetResult();
+            }
+            catch (Exception ex)
+            {
+                if (commonLog.LoggingEnabled)
+                {
+                    commonLog.LogEntry(
+                        "XMLHttpRequest response stream read failed: {0}",
+                        ex);
+                }
+
+                return null;
+            }
         }
-        private async Task<Stream> GetContentAsync(string url)
+        private async Task<Stream> GetContentAsync(string url, object[]? sendDataArgs)
         {
             if (___httpClient == null)
             {
-                var handler = new HttpClientHandler
+                ___httpClient = new HttpClient(new HttpClientHandler
                 {
-                    // 全てを有効にしておくと、サーバーがサポートする最適なものを自動でネゴシエーションします
                     AutomaticDecompression = DecompressionMethods.All
-                };
-                ___httpClient = new HttpClient(handler); }
-       
-            HttpResponseMessage response = null;
-            try { response = await ___httpClient.GetAsync(url); }
-            catch { return null; }
-            if (response == null) return null;
+                });
+            }
+
+            using var request = new HttpRequestMessage(
+                new HttpMethod(string.IsNullOrWhiteSpace(___method) ? "GET" : ___method),
+                url);
+
+            object? body = sendDataArgs != null && sendDataArgs.Length > 0
+                ? sendDataArgs[0]
+                : null;
+
+            if (body != null &&
+                !string.Equals(___method, "GET", StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(___method, "HEAD", StringComparison.OrdinalIgnoreCase))
+            {
+                request.Content = new StringContent(
+                    commonHTML.GetStringValue(body),
+                    Encoding.UTF8,
+                    "text/plain");
+            }
+
+            foreach (var header in ___requestHeaders)
+            {
+                if (!request.Headers.TryAddWithoutValidation(header.Key, header.Value))
+                {
+                    request.Content?.Headers.TryAddWithoutValidation(
+                        header.Key,
+                        header.Value);
+                }
+            }
+
+            HttpResponseMessage response = await ___httpClient.SendAsync(request);
+
             ___status = (double)response.StatusCode;
             ___responseHeaders.Clear();
-            foreach (var h in response.Headers) ___responseHeaders[h.Key] = string.Join(", ", h.Value);
-            foreach (var h in response.Content.Headers) ___responseHeaders[h.Key] = string.Join(", ", h.Value);
-            ___Response_Content_Type = response.Content.Headers.ContentType?.ToString() ?? string.Empty;
-            ___readyState = 2; if(___readystatechagefunctionObject!=null) ___execFunctionObject("readystatechange");
-            try { return await response.Content.ReadAsStreamAsync(); } catch { return null; }
+
+            foreach (var header in response.Headers)
+                ___responseHeaders[header.Key] = string.Join(", ", header.Value);
+
+            foreach (var header in response.Content.Headers)
+                ___responseHeaders[header.Key] = string.Join(", ", header.Value);
+
+            ___Response_Content_Type =
+                response.Content.Headers.ContentType?.ToString() ?? string.Empty;
+
+            ___readyState = 2;
+
+            if (___readystatechagefunctionObject != null)
+                ___execFunctionObject("readystatechange");
+
+            return await response.Content.ReadAsStreamAsync();
         }
     }
 

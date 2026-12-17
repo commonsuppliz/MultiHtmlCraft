@@ -81,6 +81,10 @@ namespace MultiHtmlCraft.Core
                 ["BackgroundRepeat"] = 145,
                 ["backgroundClip"] = 146,
                 ["length"] = 147,
+                ["overflow"] = 148,
+                ["overflowX"] = 149,
+                ["overflowY"] = 150,
+
 
 
             };

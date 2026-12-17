@@ -460,6 +460,31 @@ public int ELEMENT_NODE
         {
             throw new NotImplementedException();
         }
+
+        void ICHtmlEventTarget.addEventListener(string type, object listener, object? options)
+        {
+            throw new NotImplementedException();
+        }
+
+        void ICHtmlEventTarget.removeEventListener(string type, object listener, object? options)
+        {
+            throw new NotImplementedException();
+        }
+
+        bool ICHtmlEventTarget.dispatchEvent(ICHtmlEvent @event)
+        {
+            throw new NotImplementedException();
+        }
+
+        void ICHtmlEventTarget.AddEventListener(string type, Action<ICHtmlEvent> listener, bool useCapture)
+        {
+            throw new NotImplementedException();
+        }
+
+        void ICHtmlEventTarget.RemoveEventListener(string type, Action<ICHtmlEvent> listener, bool useCapture)
+        {
+            throw new NotImplementedException();
+        }
         #endregion
     }
 }

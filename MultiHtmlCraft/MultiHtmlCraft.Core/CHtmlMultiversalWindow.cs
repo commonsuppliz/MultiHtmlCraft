@@ -5344,7 +5344,7 @@ s               else
             {
                 commonLog.LogEntry("Window getComputedStyle is called {0}..", args);
             }
-            ICHtmlCSSStyleDeclaration? cHtmlCSSStyleDeclarationResult = null;
+            CHtmlCSSStyleDeclaration? cHtmlCSSStyleDeclarationResult = null;
             if (this.___document != null)
             {
                 if (args != null)
@@ -5352,13 +5352,13 @@ s               else
                     switch (args.Length)
                     {
                         case 1:
-                            cHtmlCSSStyleDeclarationResult = CHtmlDocument.___getComputedStyle_viaWindow(args[0], null) as ICHtmlCSSStyleDeclaration;
+                            cHtmlCSSStyleDeclarationResult = CHtmlDocument.___getComputedStyle_viaWindow(args[0], null) as CHtmlCSSStyleDeclaration;
                             break;
                         case 0:
                             break;
                         case 2:
                         default:
-                            cHtmlCSSStyleDeclarationResult = CHtmlDocument.___getComputedStyle_viaWindow(args[0], args[1]) as ICHtmlCSSStyleDeclaration;
+                            cHtmlCSSStyleDeclarationResult = CHtmlDocument.___getComputedStyle_viaWindow(args[0], args[1]) as CHtmlCSSStyleDeclaration;
                             break;
 
                     }
@@ -5366,10 +5366,11 @@ s               else
             }
             CHtmlCSSStyleDeclaration newcHtmlCSSStyleDeclaration = new CHtmlCSSStyleDeclaration();
             newcHtmlCSSStyleDeclaration.____parentStyleSheet = cHtmlCSSStyleDeclarationResult;
-            cHtmlCSSStyleDeclarationResult = newcHtmlCSSStyleDeclaration as ICHtmlCSSStyleDeclaration;
+            cHtmlCSSStyleDeclarationResult = newcHtmlCSSStyleDeclaration as CHtmlCSSStyleDeclaration;
             if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
             {
-                commonLog.LogEntry($"{this}.getComputedStyle() returns {cHtmlCSSStyleDeclarationResult}");
+                //commonLog.LogEntry($"{this}.getComputedStyle({string.Join(", ", args)}) returns {cHtmlCSSStyleDeclarationResult}");
+                commonLog.LogEntry($"{this}.getComputedStyle({string.Join(", ", args)}) ressult: {cHtmlCSSStyleDeclarationResult.GetType().Name}");
             }
             return cHtmlCSSStyleDeclarationResult;
         }
