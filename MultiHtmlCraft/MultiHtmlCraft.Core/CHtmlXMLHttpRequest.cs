@@ -782,9 +782,10 @@ namespace MultiHtmlCraft.Core
                     commonLog.LogEntry($"{this} CHtmlXMLHttpRequest.responseXML is called {___responseText} url: {this.___url}");
                 }
                 var xmlDoc = commonHTML.createXMLDocumentFromString(___responseText, "utf-8", this.___url);
+                
                 if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
                 {
-                    commonLog.LogEntry($"{this} CHtmlXMLHttpRequest.responseXML is returns {xmlDoc.ToString()} url: {this.___url}");
+                    commonLog.LogEntry($"CHtmlXMLHttpRequest.responseXML is returns {xmlDoc.Result.toLogString()} ");
                 }
                 return xmlDoc;
             }

@@ -7614,14 +7614,16 @@ namespace MultiHtmlCraft.Core
                         break;
 
                     case CHtmlDomModeType.HTMLSegment:
-                    case CHtmlDomModeType.XMLDOM:
-                        {
-
-                            break;
-                        }
+                        this.___IsHtmlBodyTagPassed = true;
+                        break;
                     case CHtmlDomModeType.SVGDOM:
                         this.___IsHtmlBodyTagPassed = true;
                         break;
+                    case CHtmlDomModeType.XMLDOM:
+                        {
+                            this.___IsHtmlBodyTagPassed = true;
+                            break;
+                        }
                 }
 
 
@@ -9375,10 +9377,7 @@ namespace MultiHtmlCraft.Core
                                                                 CHtmlElement ___htmlTopElement = this.___documentElement as CHtmlElement;
                                                                 if (___htmlTopElement == null)
                                                                 {
-                                                                    if (commonLog.LoggingEnabled)
-                                                                    {
-                                                                        commonLog.LogEntry("BUGX");
-                                                                    }
+                                   
 
                                                                     if (___htmlTopElement.___documentWeakRef == null)
                                                                     {
@@ -31218,16 +31217,12 @@ namespace MultiHtmlCraft.Core
         {
             return "[object Document]";
         }
-        public new string toLogString()
+        internal new string toLogString()
         {
-            int ___allcount = 0;
+            
 
-            string readyStateTemp = this.___readyStateType.ToString();
-            if (readyStateTemp == null)
-            {
-                readyStateTemp = "Disposed";
-            }
-            return string.Format($"CHtmlDocument {___documentDomType} (display: \'{this.___UrlShortName}\' state: {readyStateTemp} nodes: {___allcount} mode: {this.___documentDomType})");
+
+            return $"CHtmlDocument {___documentDomType} charset:{this.___charset} status:{this.___strStatusCode} urlShort: '{this.___UrlShortName}' contentLength: {this.___ContentLength}  ";
         }
         private object? ___scriptHostObject = null;
 
@@ -36308,6 +36303,7 @@ namespace MultiHtmlCraft.Core
             }
 
         }
+
 
 
         #region CSS Deep Lookup Thread

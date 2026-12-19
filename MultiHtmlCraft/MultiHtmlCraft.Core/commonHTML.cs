@@ -18095,6 +18095,8 @@ namespace MultiHtmlCraft.Core
             }
             svgDoc.___HtmlBuilder.Append(___svg);
             svgDoc.___charset = __charset;
+            svgDoc.___ContentLength = svgDoc.___HtmlBuilder.Length;
+            svgDoc.___strStatusCode = "200";
             svgDoc.___IsHtmlCharSetDetectionCompleted = true;
             svgDoc.___IsHtmlResponseCompleted = true;
             svgDoc.___documentDomType = CHtmlDomModeType.SVGDOM;
@@ -18117,7 +18119,9 @@ namespace MultiHtmlCraft.Core
                 xmlDoc.___URL = ___URL;
             }
             xmlDoc.___HtmlBuilder.Append(___xmlString);
+            xmlDoc.___strStatusCode = "200";
             xmlDoc.___charset = __charset;
+            xmlDoc.___ContentLength = xmlDoc.___HtmlBuilder.Length;
             xmlDoc.___IsHtmlCharSetDetectionCompleted = true;
             xmlDoc.___IsHtmlResponseCompleted = true;
             xmlDoc.___documentDomType = CHtmlDomModeType.XMLDOM; ;

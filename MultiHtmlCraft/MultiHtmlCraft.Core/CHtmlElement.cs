@@ -1339,10 +1339,7 @@ namespace MultiHtmlCraft.Core
 		}
 
 
-		public string ___AAA
-		{
-			get{return this.toLogString();}
-		}
+
 		public CHtmlElementAlignType NodeAlignType
 		{
 			get{return this.___nodeAlignType;}
