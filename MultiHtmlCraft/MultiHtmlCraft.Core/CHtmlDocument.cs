@@ -1379,6 +1379,7 @@ namespace MultiHtmlCraft.Core
                 case CHtmlDomModeType.HTMLDOM:
                 case CHtmlDomModeType.HTMLDOM_NoGUI:
                 case CHtmlDomModeType.SVGDOM:
+   
                     this.___pargbConvertedBitmapList = new System.Collections.Generic.SortedList<string, Bitmap>(StringComparer.Ordinal);
                     this.___event.___ownerDocumentWeakReference = new WeakReference(this, false);
 
@@ -1471,6 +1472,8 @@ namespace MultiHtmlCraft.Core
                     this.___CSSSearchDeepPendingElementList = new System.Collections.Generic.SortedList<int, WeakReference>();
                     break;
                 case CHtmlDomModeType.XMLDOM:
+                    this.___documentDomType = CHtmlDomModeType.XMLDOM;
+                    break;
 
                 case CHtmlDomModeType.HTMLSegment:
                 case CHtmlDomModeType.HTML:
@@ -6275,10 +6278,22 @@ namespace MultiHtmlCraft.Core
             {
                 if (this.___documentElement != null)
                 {
+                    
+                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7) ;
+                    {
+                        commonLog.LogEntry($"{this.toLogString()} documentElement return : {this.___documentElement.toLogString()}");
+
+                    }
                     return this.___documentElement;
+
                 }
                 else
                 {
+                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7) ;
+                    {
+                        commonLog.LogEntry($"{this.toLogString()} current documentElement is null look for documentElement");
+
+                    }
                     int len = this.___childNodes.Count;
                     for (int i = 0; i < len; i++)
                     {
@@ -31212,7 +31227,7 @@ namespace MultiHtmlCraft.Core
             {
                 readyStateTemp = "Disposed";
             }
-            return string.Format("CHtmlDocument (display: \'{0}\' state: {1} nodes: {2} mode: {3})", this.___UrlShortName, readyStateTemp, ___allcount, this.___documentDomType);
+            return string.Format($"CHtmlDocument {___documentDomType} (display: \'{this.___UrlShortName}\' state: {readyStateTemp} nodes: {___allcount} mode: {this.___documentDomType})");
         }
         private object? ___scriptHostObject = null;
 

@@ -26,6 +26,10 @@ using System.Text.RegularExpressions;
 
 using System.Globalization;
 using System.Data.SqlTypes;
+using Avalonia.Controls;
+using System.Threading.Tasks;
+
+
 
 
 
@@ -2535,7 +2539,7 @@ namespace MultiHtmlCraft.Core
 
         public static readonly System.Collections.Generic.Dictionary<CHtmlElementType, object> elementTagTypesTableRowSortedList = commonHTML.CreateSortedListFromTagTypeArray(TagTypesTableRow);
 
-        public const string SVG_Canvas_String = "___svg";
+        public const string SVG_Canvas_String = "___xmlString";
 
 
         public static readonly string[] TagsForAutoFit = new string[] { "TD", "TH", "DIV" };
@@ -18074,11 +18078,12 @@ namespace MultiHtmlCraft.Core
         }
         private static char[] CharsRectangeSplit = new char[] { ' ', ',' };
 
-        public static CHtmlDocument createSVGDocumentFromString(string ___svg, string __charset, string ___URL)
+        public static async Task<CHtmlDocument> createSVGDocumentFromString(string ___svg, string __charset, string ___URL)
         {
             CHtmlDocument svgDoc = null;
 
             svgDoc = new CHtmlDocument(CHtmlDomModeType.SVGDOM);
+          
 
             if (string.IsNullOrEmpty(___URL) == true)
             {
@@ -18092,7 +18097,33 @@ namespace MultiHtmlCraft.Core
             svgDoc.___charset = __charset;
             svgDoc.___IsHtmlCharSetDetectionCompleted = true;
             svgDoc.___IsHtmlResponseCompleted = true;
+            svgDoc.___documentDomType = CHtmlDomModeType.SVGDOM;
+            await svgDoc.___parseDocument();
+   
             return svgDoc;
+        }
+        public static async Task<CHtmlDocument> createXMLDocumentFromString(string ___xmlString, string __charset, string ___URL)
+        {
+            CHtmlDocument xmlDoc = null;
+
+            xmlDoc = new CHtmlDocument(CHtmlDomModeType.XMLDOM);
+       
+            if (string.IsNullOrEmpty(___URL) == true)
+            {
+                xmlDoc.___URL = "about:xml";
+            }
+            else
+            {
+                xmlDoc.___URL = ___URL;
+            }
+            xmlDoc.___HtmlBuilder.Append(___xmlString);
+            xmlDoc.___charset = __charset;
+            xmlDoc.___IsHtmlCharSetDetectionCompleted = true;
+            xmlDoc.___IsHtmlResponseCompleted = true;
+            xmlDoc.___documentDomType = CHtmlDomModeType.XMLDOM; ;
+            await xmlDoc.___parseDocument();
+          
+            return xmlDoc;
         }
         /// <summary>
         /// Returns full URL for element from 'src' or 'data' attributes
