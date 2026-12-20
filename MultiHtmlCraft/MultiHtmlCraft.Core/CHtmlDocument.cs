@@ -50,6 +50,8 @@ using Microsoft.ClearScript;
 using Avalonia.Controls;
 using Avalonia;
 using Avalonia.Controls.Documents;
+using System.Reflection.Metadata;
+using NLog.Targets;
 
 namespace MultiHtmlCraft.Core
 {
@@ -761,6 +763,9 @@ namespace MultiHtmlCraft.Core
 
         internal System.Collections.Hashtable ___CalledFunctionHashtable = new Hashtable();
 
+        private readonly Dictionary<string, Dictionary<string, Hashtable>>
+            ___CalledFunctionsByEvent =
+                new Dictionary<string, Dictionary<string, Hashtable>>(StringComparer.Ordinal);
 
         internal static bool ___EnableIdenticalStylePreviousSiblingCloning = true;
 
@@ -1379,6 +1384,7 @@ namespace MultiHtmlCraft.Core
                 case CHtmlDomModeType.HTMLDOM:
                 case CHtmlDomModeType.HTMLDOM_NoGUI:
                 case CHtmlDomModeType.SVGDOM:
+   
                     this.___pargbConvertedBitmapList = new System.Collections.Generic.SortedList<string, Bitmap>(StringComparer.Ordinal);
                     this.___event.___ownerDocumentWeakReference = new WeakReference(this, false);
 
@@ -1471,6 +1477,8 @@ namespace MultiHtmlCraft.Core
                     this.___CSSSearchDeepPendingElementList = new System.Collections.Generic.SortedList<int, WeakReference>();
                     break;
                 case CHtmlDomModeType.XMLDOM:
+                    this.___documentDomType = CHtmlDomModeType.XMLDOM;
+                    break;
 
                 case CHtmlDomModeType.HTMLSegment:
                 case CHtmlDomModeType.HTML:
@@ -6044,7 +6052,6 @@ namespace MultiHtmlCraft.Core
         //document.body is the element that contains the byteContent for the document. In documents with <body> contents, returns the <body> element, and in frameset documents, this returns the outermost <frameset> element.		// Though body is settable, setting a new body on a document will effectively remove all the current children of the existing <body> element.
         public ICHtmlElementInterface body
         {
-
             get
             {
                 try
@@ -6054,45 +6061,136 @@ namespace MultiHtmlCraft.Core
                         return this.___body;
                     }
 
-
                     if (this.___bodyDummyElement != null)
                     {
                         return this.___bodyDummyElement;
                     }
-                    else
-                    {
-                        if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
-                        {
-                            commonLog.LogEntry("Unnn. Script Access to document.body. but body not created yet. create it now");
-                        }
-                        this.___bodyDummyElement = CHtmlDocument.createCHtmlElementWithDomType("BODY", this.___documentDomType, null);
-                        if (___window != null)
-                        {
-                            this.___window.___assignElementPrototype(___bodyDummyElement);
-                        }
-                        this.___bodyDummyElement.tagName = "BODY";
-                        this.___bodyDummyElement.___elementTagType = CHtmlElementType.BODY;
-                        this.___bodyDummyElement.X_DOM_ProcessorAdd("BODY Has Initialzied as dummy");
-                        this.___bodyDummyElement.___IsDynamicElement = true;
-                        if (this.___documentElement != null)
-                        {
-                            this.___bodyDummyElement.___parentWeakRef = new WeakReference(this.___documentElement, false);
-                        }
-                        this.___bodyDummyElement.___documentWeakRef = new WeakReference(this, false);
-                        return this.___bodyDummyElement;
-                    }
-                }
 
+                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
+                    {
+                        commonLog.LogEntry("Unnn. Script Access to document.body. but body not created yet. create it now");
+                    }
+
+                    var dummy = CHtmlDocument.createCHtmlElementWithDomType("BODY", this.___documentDomType, null);
+                    if (___window != null)
+                    {
+                        this.___window.___assignElementPrototype(dummy);
+                    }
+
+                    dummy.tagName = "BODY";
+                    dummy.___elementTagType = CHtmlElementType.BODY;
+                    dummy.X_DOM_ProcessorAdd("BODY Has Initialzied as dummy");
+                    dummy.___IsDynamicElement = true;
+                    dummy.___IsSyntheticElement= true;
+                    dummy.___documentWeakRef = new WeakReference(this, false);
+
+                    if (this.___documentElement != null)
+                    {
+                        dummy.___parentWeakRef = new WeakReference(this.___documentElement, false);
+                        // 親側の子コレクションにも登録（重複追加を防ぐガードを入れる）
+                        this.___documentElement.___appendChildInner(dummy);
+                    }
+
+                    this.___bodyDummyElement = dummy;
+                    return this.___bodyDummyElement;
+                }
                 catch (Exception ex)
                 {
                     if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
                     {
-                        commonLog.LogEntry("{0} ___hasInner error {1}", this, commonData.GetExceptionAsString(ex));
+                        commonLog.LogEntry("{0} body getter error {1}", this, commonData.GetExceptionAsString(ex));
                     }
+                    throw; // 握りつぶさず、呼び出し元／スクリプトエンジン側へ伝播させる
                 }
-                return null;
+            }
+        }
+
+        
+        internal  void ___adoptRealBody(CHtmlElement realBody)
+        {
+            if (realBody == null) return;
+
+            if (this.___bodyDummyElement != null && !ReferenceEquals(this.___bodyDummyElement, realBody))
+            {
+
+                ___moveBodyDummyChildrenTo(this.___bodyDummyElement, realBody);
+                this.___documentElement?.removeChild(this.___bodyDummyElement);
+                this.___bodyDummyElement = null;
             }
 
+            this.___body = realBody;
+        }
+        internal bool ___moveBodyDummyChildrenTo(CHtmlElement dummyBody, CHtmlElement realBody)
+        {
+            if (dummyBody == null || realBody == null)
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
+                {
+                    commonLog.LogEntry("___moveBodyDummyChildrenTo skipped: null argument (dummy={0}, real={1})", dummyBody != null, realBody != null);
+                }
+                return false;
+            }
+
+            if (ReferenceEquals(dummyBody, realBody))
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
+                {
+                    commonLog.LogEntry("___moveBodyDummyChildrenTo skipped: same instance");
+                }
+                return true;
+            }
+
+            var children = dummyBody.___childNodes;
+            if (children == null || children.Count == 0)
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
+                {
+                    commonLog.LogEntry("___moveBodyDummyChildrenTo: no dummy children to move (success=True)");
+                }
+                return true;
+            }
+
+            int movedCount = 0;
+            int failedCount = 0;
+
+            for (int i = 0; i < children.Count; i++)
+            {
+                var child = children[i] as CHtmlElement;
+                if (child == null)
+                {
+                    failedCount++;
+                    continue;
+                }
+
+                try
+                {
+                    dummyBody.removeChild(child);
+                    child.___parentWeakRef = new WeakReference(realBody, false);
+                    child.___documentWeakRef = new WeakReference(this, false);
+                    realBody.___appendChildInner(child);
+                    movedCount++;
+                }
+                catch (Exception ex)
+                {
+                    failedCount++;
+                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                    {
+                        commonLog.LogEntry("___moveBodyDummyChildrenTo item[{0}] error: {1}", i, commonData.GetExceptionAsString(ex));
+                    }
+                }
+            }
+
+            int remaining = dummyBody.___childNodes.Count;
+            bool success = (failedCount == 0 && remaining == 0);
+
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
+            {
+                commonLog.LogEntry(
+                    "___moveBodyDummyChildrenTo result: success={0}, total={1}, moved={2}, failed={3}, remaining={4}",
+                    success, children.Count, movedCount, failedCount, remaining);
+            }
+
+            return success;
         }
 
 
@@ -6275,10 +6373,22 @@ namespace MultiHtmlCraft.Core
             {
                 if (this.___documentElement != null)
                 {
+                    
+                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7) ;
+                    {
+                        commonLog.LogEntry($"{this.toLogString()} documentElement return : {this.___documentElement.toLogString()}");
+
+                    }
                     return this.___documentElement;
+
                 }
                 else
                 {
+                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7) ;
+                    {
+                        commonLog.LogEntry($"{this.toLogString()} current documentElement is null look for documentElement");
+
+                    }
                     int len = this.___childNodes.Count;
                     for (int i = 0; i < len; i++)
                     {
@@ -11066,6 +11176,7 @@ namespace MultiHtmlCraft.Core
                                             {
                                                 // System.WeakReference funcref in this.___WindowDOMCotentLoadedFunctionQueue.TryGetValue()
                                                 this.___CalledFunctionHashtable[funcref.Target] = funcref.Target;
+                                                
                                                 this.___PerformDocumentOrWindowEventFunction(funcref.Target, "DOMContentLoaded", null, this.___event, false, "window DOMContentLoaded");
                                                 __MethodCalled++;
                                             }
@@ -11085,11 +11196,16 @@ namespace MultiHtmlCraft.Core
                                 }
                                 if (this.___WindowDOMContentLoadedFunctionWeakReference != null && this.___WindowDOMContentLoadedFunctionWeakReference.IsAlive)
                                 {
-                                    this.___CalledFunctionHashtable[this.___WindowDOMContentLoadedFunctionWeakReference.Target] = this.___WindowDOMContentLoadedFunctionWeakReference.Target;
+                                    if (!this.___WasFunctionCalled("window","DOMContentLoaded", this.___WindowDOMContentLoadedFunctionWeakReference.Target))
+                                    {
+                                        this.___MarkFunctionCalled("window", "DOMContentLoaded", this.___WindowDOMContentLoadedFunctionWeakReference.Target);
+
+                                        this.___PerformDocumentOrWindowEventFunction(this.___WindowDOMContentLoadedFunctionWeakReference.Target, "DomContentLoaded", null, this.___event, false, "window DOMContentLoaded");
+                                        __MethodCalled++;
+                                        ___IsOneOfDOMContetLoadFuctionExecuted = true;
+                                    }
                                 }
-                                this.___PerformDocumentOrWindowEventFunction(this.___WindowDOMContentLoadedFunctionWeakReference.Target, "DomContentLoaded", null, this.___event, false, "window DOMContentLoaded");
-                                __MethodCalled++;
-                                ___IsOneOfDOMContetLoadFuctionExecuted = true;
+
                                 goto DOMContentLoaded1stStageDone;
                             }
 
@@ -11103,12 +11219,14 @@ namespace MultiHtmlCraft.Core
                                     for (int qi = 0; qi < qCount; qi++)
                                     {
                                         System.WeakReference funcref = this.___DocumentDOMCotentLoadedFunctionQueue.GetByIndex(0) as System.WeakReference;
-                                        if (funcref != null)
+                                        if (funcref != null && this.___MarkFunctionCalled("document", "DOMContentLoaded", funcref.Target))
                                         {
-                                            // System.WeakReference funcref in this.___WindowDOMCotentLoadedFunctionQueue.TryGetValue()
-                                            this.___CalledFunctionHashtable[funcref.Target] = funcref.Target;
-                                            this.___PerformDocumentOrWindowEventFunction(funcref.Target, "DOMContentLoaded", null, this.___event, false, "document DOMContentLoaded");
-                                            __MethodCalled++;
+                                            if (!___WasFunctionCalled("windows", "DOMContentLoaded", funcref.Target) && !___WasFunctionCalled("document", "DOMContentLoaded", funcref.Target))
+                                            {
+                                                this.___CalledFunctionHashtable[funcref.Target] = funcref.Target;
+                                                this.___PerformDocumentOrWindowEventFunction(funcref.Target, "DOMContentLoaded", null, this.___event, false, "document DOMContentLoaded");
+                                                __MethodCalled++;
+                                            }
                                         }
                                         this.___DocumentDOMCotentLoadedFunctionQueue.RemoveAt(0);
                                         qCount = this.___DocumentDOMCotentLoadedFunctionQueue.Count;
@@ -11124,16 +11242,14 @@ namespace MultiHtmlCraft.Core
                                 }
                                 this.___DocumentDOMCotentLoadedFunctionQueue.Clear();
                             }
-                            if (this.___DocumentDOMContentLoadedFunctionWeakReference != null && this.___IsCalledFunctionContainsOnCalledList(this.___DocumentDOMContentLoadedFunctionWeakReference.Target) == false)
+                            if (this.___DocumentDOMContentLoadedFunctionWeakReference != null && this.___DocumentDOMContentLoadedFunctionWeakReference.IsAlive)
                             {
-                                if (this.___DocumentDOMContentLoadedFunctionWeakReference != null && this.___DocumentDOMContentLoadedFunctionWeakReference.IsAlive == true)
-                                {
-                                    this.___CalledFunctionHashtable[this.___DocumentDOMContentLoadedFunctionWeakReference.Target] = this.___DocumentDOMContentLoadedFunctionWeakReference.Target;
-                                }
+                                this.___MarkFunctionCalled("document", "DOMContentLoaded", this.___DocumentDOMContentLoadedFunctionWeakReference.Target);
+                                this.___MarkFunctionCalled("window", "DOMContentLoaded", this.___DocumentDOMContentLoadedFunctionWeakReference.Target);
+                                this.___CalledFunctionHashtable[this.___DocumentDOMContentLoadedFunctionWeakReference.Target] = this.___DocumentDOMContentLoadedFunctionWeakReference.Target;
                                 this.___PerformDocumentOrWindowEventFunction(this.___DocumentDOMContentLoadedFunctionWeakReference.Target, "DomContentLoaded", null, this.___event, false, "document DomContentLoaded");
                                 ___IsOneOfDOMContetLoadFuctionExecuted = true;
                                 __MethodCalled++;
-
                                 goto DOMContentLoaded1stStageDone;
                             }
                             else
@@ -11150,42 +11266,37 @@ namespace MultiHtmlCraft.Core
                         // Chrome and Firefox only execute One if any. (document ___hasInner higher priority)
                         // We will obey chrome and firefox way.
 
-                        if (this.___DocumentReadyStateChangeFunctionWeakReference != null)
+                        if (this.___DocumentReadyStateChangeFunctionWeakReference != null && !this.___IsCalledFunctionContainsOnCalledList(this.___DocumentReadyStateChangeFunctionWeakReference.Target))
                         {
-                            if (this.___IsCalledFunctionContainsOnCalledList(this.___DocumentReadyStateChangeFunctionWeakReference.Target) == false)
-                            {
-                                this.___CalledFunctionHashtable[this.___DocumentReadyStateChangeFunctionWeakReference.Target] = this.___DocumentReadyStateChangeFunctionWeakReference.Target;
-                                this.___PerformDocumentOrWindowEventFunction(this.___DocumentReadyStateChangeFunctionWeakReference.Target, "readystagechange", null, this.___event, false, "document.readystatechange");
-                                ___IsOneOfReadyStateChangeFuctionExecuted = true;
-                                __MethodCalled++;
-
-                                goto ReadyStateChangeCompletePhase;
-                            }
+                            this.___CalledFunctionHashtable[this.___DocumentReadyStateChangeFunctionWeakReference.Target] = this.___DocumentReadyStateChangeFunctionWeakReference.Target;
+                            this.___PerformDocumentOrWindowEventFunction(this.___DocumentReadyStateChangeFunctionWeakReference.Target, "readystagechange", null, this.___event, false, "document.readystatechange");
+                            ___IsOneOfReadyStateChangeFuctionExecuted = true;
+                            __MethodCalled++;
+                            goto ReadyStateChangeCompletePhase;
                         }
-                        if (this.___WindowReadyStateChangeFunctionWeakReference != null)
+
+                        if (this.___WindowReadyStateChangeFunctionWeakReference != null && !this.___IsCalledFunctionContainsOnCalledList(this.___WindowReadyStateChangeFunctionWeakReference.Target))
                         {
-                            if (this.___IsCalledFunctionContainsOnCalledList(this.___WindowReadyStateChangeFunctionWeakReference.Target) == false)
-                            {
-                                this.___CalledFunctionHashtable[this.___WindowReadyStateChangeFunctionWeakReference.Target] = this.___WindowReadyStateChangeFunctionWeakReference.Target;
-                                this.___PerformDocumentOrWindowEventFunction(this.___WindowReadyStateChangeFunctionWeakReference.Target, "readystagechange", null, this.___event, false, "window.readystatechange");
-                                ___IsOneOfReadyStateChangeFuctionExecuted = true;
-                                __MethodCalled++;
-
-                                goto ReadyStateChangeCompletePhase;
-                            }
-
+                            this.___CalledFunctionHashtable[this.___WindowReadyStateChangeFunctionWeakReference.Target] = this.___WindowReadyStateChangeFunctionWeakReference.Target;
+                            this.___PerformDocumentOrWindowEventFunction(this.___WindowReadyStateChangeFunctionWeakReference.Target, "readystagechange", null, this.___event, false, "window.readystatechange");
+                            ___IsOneOfReadyStateChangeFuctionExecuted = true;
+                            __MethodCalled++;
+                            goto ReadyStateChangeCompletePhase;
                         }
                     ReadyStateChangeCompletePhase:
                         object documentOnloadEventFunctionObject = searchOnloadFunctionFromScriptHost();
                         if (documentOnloadEventFunctionObject != null)
                         {
-                            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 3)
+                            if(!___WasFunctionCalled("window", "DOMContentLoaded", documentOnloadEventFunctionObject) && !___WasFunctionCalled("document", "DOMContentLoaded", documentOnloadEventFunctionObject))
                             {
-                                commonLog.LogEntry("CHtmlDocument: Executing window.onload function");
+                                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 3)
+                                {
+                                    commonLog.LogEntry("CHtmlDocument: Executing window.onload function");
+                                }
+
+                                this.___PerformDocumentOrWindowEventFunction(documentOnloadEventFunctionObject, "Load", null, this.___event, false, "window load");
+                                __MethodCalled++;
                             }
-                            System.Diagnostics.Debug.WriteLine("CHtmlDocument: Executing window.onload function");
-                            this.___PerformDocumentOrWindowEventFunction(documentOnloadEventFunctionObject, "Load", null, this.___event, false, "window load");
-                            __MethodCalled++;
                             goto LoadFucntionDone;
                         }
                         if (this.___WindowLoadFunctionWeakReference != null)
@@ -23672,6 +23783,10 @@ namespace MultiHtmlCraft.Core
                     }
                     if (this.___body == null)
                     {
+                        if (this.___body == null)
+                        {
+                            ___adoptRealBody(__element);
+                        }
                         if (___findParticularStringFromHTMLBuilder("<body") < 0)
                         {
                             if (commonLog.LoggingEnabled && commonLog.LogLevel >= 3)
@@ -31212,7 +31327,7 @@ namespace MultiHtmlCraft.Core
             {
                 readyStateTemp = "Disposed";
             }
-            return string.Format("CHtmlDocument (display: \'{0}\' state: {1} nodes: {2} mode: {3})", this.___UrlShortName, readyStateTemp, ___allcount, this.___documentDomType);
+            return string.Format($"CHtmlDocument {___documentDomType} (display: \'{this.___UrlShortName}\' state: {readyStateTemp} nodes: {___allcount} mode: {this.___documentDomType})");
         }
         private object? ___scriptHostObject = null;
 
@@ -33287,14 +33402,8 @@ namespace MultiHtmlCraft.Core
         /// <returns></returns>
         internal bool ___IsCalledFunctionContainsOnCalledList(object ___objectToCheck)
         {
-            if (___objectToCheck != null)
-            {
-                if (this.___CalledFunctionHashtable.Count > 0 && this.___CalledFunctionHashtable.ContainsKey(___objectToCheck) == true)
-                {
-                    return true;
-                }
-            }
-            return false;
+            return ___objectToCheck != null
+                && this.___CalledFunctionHashtable.ContainsKey(___objectToCheck);
         }
         public bool isEqualNode(object ___obj)
         {
@@ -35350,8 +35459,56 @@ namespace MultiHtmlCraft.Core
             this.___clearDocumentTimerInner(___cancelID, "timeout");
         }
 
+        private bool ___MarkFunctionCalled(string target, string eventName, object function)
+        {
+            if (function == null)
+            {
+                return false;
+            }
 
-        public object clearInterval(object args)
+            if (!this.___CalledFunctionsByEvent.TryGetValue(eventName, out var targets))
+            {
+                targets = new Dictionary<string, Hashtable>(StringComparer.Ordinal);
+                this.___CalledFunctionsByEvent[eventName] = targets;
+            }
+
+            if (!targets.TryGetValue(target, out var functions))
+            {
+                functions = new Hashtable();
+                targets[target] = functions;
+            }
+
+            if (functions.ContainsKey(function))
+            {
+                return false;
+            }
+
+            functions[function] = function;
+            return true;
+        }
+
+        private bool ___WasFunctionCalled(string target, string eventName, object function)
+            {
+                if (function == null)
+                {
+                    return false;
+                }
+
+                Dictionary<string, Hashtable> targets;
+                if (!this.___CalledFunctionsByEvent.TryGetValue(eventName, out targets))
+                {
+                    return false;
+                }
+
+                Hashtable functions;
+                if (!targets.TryGetValue(target, out functions))
+                {
+                    return false;
+                }
+
+                return functions.ContainsKey(function);
+            }
+public object clearInterval(object args)
         {
             double intervalID = -1;
             if (args == null)

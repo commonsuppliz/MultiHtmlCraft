@@ -527,6 +527,9 @@ namespace MultiHtmlCraft.Core
         list["isPrototypeOf"] = 0;
         list["cloneNode"] = 0;
         list["constructor"] = 0;
+        list["createSVRect"] = 0;
+
+
                 return list;
     }
     catch (Exception ex)
@@ -779,10 +782,12 @@ namespace MultiHtmlCraft.Core
 		/// Element is created dynamically by script
 		/// </summary>
 		public bool ___IsDynamicElement = false;
-		/// <summary>
-		/// Dynamic Element Process Done  Calcuate etc
-		/// </summary>
-		public bool ___IsDynamicProcessDone = false;
+
+        internal bool ___IsSyntheticElement = false;
+        /// <summary>
+        /// Dynamic Element Process Done  Calcuate etc
+        /// </summary>
+        public bool ___IsDynamicProcessDone = false;
 
         /// <summary>
         /// True if postProcessMethod called for this node.
@@ -16999,6 +17004,11 @@ namespace MultiHtmlCraft.Core
             }
             return true;
 
+        }
+        public object createSVGRect()
+        {
+            var rect = new CHtmlRectangle();
+            return rect;
         }
         public static CHtmlRequestData ___createSubmitDocumentFormData(CHtmlElement _element)
         {

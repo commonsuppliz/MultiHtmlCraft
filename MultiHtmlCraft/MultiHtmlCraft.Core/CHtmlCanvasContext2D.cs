@@ -721,23 +721,26 @@ namespace MultiHtmlCraft.Core
 
         public void fill()
         {
-            if(commonLog.LoggingEnabled && commonLog.LogLevel >=8)
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
             {
                 commonLog.LogEntry($"{this}.fill() method called. Current instruction count: " + (this.___CanvasInstructionsList != null ? this.___CanvasInstructionsList.Count : 0));
             }
+
             ___setCanvasActivityIntoDocument();
+
 #if DEBUG
-            try
-            {
+    try
+    {
 #endif
             if (this.___CanvasInstructionsList != null)
             {
                 this.___CanvasInstructionsList.Add(new CHtmlCanvasContextInstruction { InstructionType = CanvasInstructionType.Fill });
             }
 #if DEBUG
-            }
-            catch { }
+    }
+    catch { }
 #endif
+
 #if WINDOWS
             var gr = this.___getactiveC2DGraphicsFromBaseImage();
             if (gr != null)
@@ -746,30 +749,49 @@ namespace MultiHtmlCraft.Core
                 gr.FillPath(this.___CanvasGdiBrush, this.___CanvasGdiGraphicPath);
             }
 #endif
+
 #if !WINDOWS
-            using (var skCanvas = this.___getActiveSkiaCanvasFromBaseImage())
+    using (var skCanvas = this.___getActiveSkiaCanvasFromBaseImage())
+    {
+        if (skCanvas != null && this.___CanvasSkiaGraphicPath != null)
+        {
+            if (this.___CanvasSkiaFillPaint == null || this.___contextFillStyleAsObject is CHtmlCanvasContextExtenstionObject || this.___contextFillStyleAsObject is string)
+                ___createBrushFromFillStyleObject(Color.Black);
+
+            var paint = this.___CanvasSkiaFillPaint;
+            if (paint == null)
             {
-                if (skCanvas != null && this.___CanvasSkiaGraphicPath != null)
-                {
-                    if (this.___CanvasSkiaFillPaint == null || this.___contextFillStyleAsObject is CHtmlCanvasContextExtenstionObject || this.___contextFillStyleAsObject is string)
-                        ___createBrushFromFillStyleObject(Color.Black);
-
-                    var paint = this.___CanvasSkiaFillPaint;
-                    byte originalAlpha = paint.Color.Alpha;
-                    if (this.___contextGlobalAlpha < 1)
-                    {
-                        paint.Color = paint.Color.WithAlpha((byte)(this.___contextGlobalAlpha * originalAlpha));
-                    }
-
-                    paint.Style = SKPaintStyle.Fill;
-                    skCanvas.DrawPath(this.___CanvasSkiaGraphicPath, paint);
-
-                    if (this.___contextGlobalAlpha < 1)
-                    {
-                        paint.Color = paint.Color.WithAlpha(originalAlpha);
-                    }
-                }
+                return;
             }
+
+            int baseSaveCount = skCanvas.Save();
+            byte originalAlpha = paint.Color.Alpha;
+            bool alphaModified = false;
+
+            try
+            {
+                this.___setSkiaCanvasInstructionProperties(skCanvas);
+
+                if (this.___contextGlobalAlpha < 1)
+                {
+                    paint.Color = paint.Color.WithAlpha((byte)(this.___contextGlobalAlpha * originalAlpha));
+                    alphaModified = true;
+                }
+
+                paint.Style = SKPaintStyle.Fill;
+                skCanvas.DrawPath(this.___CanvasSkiaGraphicPath, paint);
+            }
+            finally
+            {
+                if (alphaModified)
+                {
+                    paint.Color = paint.Color.WithAlpha(originalAlpha);
+                }
+
+                skCanvas.RestoreToCount(baseSaveCount);
+            }
+        }
+    }
 #endif
         }
 

@@ -584,6 +584,27 @@ namespace MultiHtmlCraft.Core
                     }
                 }
 
+                if (this.Value is CHtmlXMLHttpRequest xhrInvoke &&
+                    string.Equals(binder.Name, "send", StringComparison.OrdinalIgnoreCase))
+                {
+                    var body = args != null && args.Length > 0
+                        ? UnwrapValue(args[0].Value) ?? args[0].Value
+                        : null;
+
+                    if (body == null)
+                    {
+                        xhrInvoke.send();
+                    }
+                    else
+                    {
+                        xhrInvoke.send(body);
+                    }
+
+                    return new DynamicMetaObject(
+                        Expression.Constant(null, typeof(object)),
+                        BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                }
+
                 // Handle CHtmlElement method invocations directly (ClearScript may call BindInvokeMember instead of BindGetMember for method calls)
                 if (this.Value is CHtmlElement elem)
                 {
@@ -1331,15 +1352,19 @@ namespace MultiHtmlCraft.Core
                                     break;
                                 case "send":
                                     {
-                                        Func<object, object> sendDel = (bodyArg) =>
+                                        CHtmlXMLHttpRequest.SendCallback sendDel = sendArgs =>
                                         {
-                                            try
+                                            var actualArgs = sendArgs ?? Array.Empty<object?>();
+                                            var body = actualArgs.Length > 0 ? UnwrapValue(actualArgs[0]) ?? actualArgs[0] : null;
+                                            if (body == null)
                                             {
-                                                var body = UnwrapValue(bodyArg)?.ToString() ?? string.Empty;
+                                                self.send();
+                                            }
+                                            else
+                                            {
                                                 self.send(body);
                                             }
-                                            catch { }
-                                            return null!;
+                                            return null;
                                         };
                                         return new DynamicMetaObject(Expression.Constant(sendDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                                     }

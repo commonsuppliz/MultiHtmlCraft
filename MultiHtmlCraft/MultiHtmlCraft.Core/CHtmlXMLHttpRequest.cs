@@ -18,6 +18,8 @@ namespace MultiHtmlCraft.Core
 
     public class CHtmlXMLHttpRequest : CHtmlNode, ICommonObjectInterface , IDisposable, IDynamicMetaObjectProvider
     {
+        internal delegate object? SendCallback(params object?[] sendArgs);
+
         // Proxy object used as JS 'this' so CLR properties are discoverable by the JS engine
         private sealed class XhrThisProxy : CHtmlElement
         {
@@ -777,9 +779,10 @@ namespace MultiHtmlCraft.Core
             {
                 if(commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
                 {
-                    commonLog.LogEntry("TODO CHtmlXMLHttpRequest.responseXML is not implemented");
+                    commonLog.LogEntry("CHtmlXMLHttpRequest.responseXML is called");
                 }
-                return null;
+                var xmlDoc = commonHTML.createXMLDocumentFromString(___responseText, "utf-8", this.___url);
+                return xmlDoc;
             }
         }
         public string responseURL
@@ -888,6 +891,7 @@ namespace MultiHtmlCraft.Core
             }
 
         }
+
 
         internal string ___getResponseText()
         {
@@ -1088,47 +1092,21 @@ namespace MultiHtmlCraft.Core
 
                 case "send":
                     {
-                        Func<object?[], object?> send = data =>
+                        SendCallback send = sendArgs =>
                         {
-                            if (data == null)
+                            object?[] actualArgs = sendArgs ?? Array.Empty<object?>();
+                            if (actualArgs.Length == 0 || actualArgs[0] == null)
                             {
                                 this.send();
                             }
                             else
                             {
-                                this.send(data);
+                                this.send(actualArgs[0]);
                             }
 
                             return null;
                         };
-
                         return send;
-                        /*
-                        Func<object?, object?> send = data =>
-                        {
-                            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
-                            {
-                                commonLog.LogEntry("send delegate called. data={0}", data ?? "(null)");
-                            }
-
-                            if (data == null)
-                            {
-                                this.___send_inner(Array.Empty<object>());
-                            }
-                            else if (data is object[] arr)
-                            {
-                                this.___send_inner(arr);
-                            }
-                            else
-                            {
-                                this.___send_inner(new object[] { data });
-                            }
-
-                            return null;
-                        };
-
-                        return send;
-                        */
                     }
 
                 case "setRequestHeader":
