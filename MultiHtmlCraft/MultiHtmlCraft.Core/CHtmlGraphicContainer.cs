@@ -398,22 +398,47 @@ public void DrawLine(PenSpec pen, float x1, float y1, float x2, float y2)
         {
             switch (commonHTML.GraphicApiType)
             {
+#if WINDOWS
+                case CHtmlGraphicAPIType.WinformsGDI:
+                    {
+
+
+
+                       this.DrawString(text, font, brush, x, y);
+
+
+            }
+
+
+            break;
+#else
                 case CHtmlGraphicAPIType.SkiaSharp:
+                case CHtmlGraphicAPIType.Avalonia:
                     if (SkiaCanvas != null)
                     {
                         using var paint = new SKPaint
                         {
                             Color = new SKColor(brush.Color.R, brush.Color.G, brush.Color.B, brush.Color.A),
                             TextSize = font.Size,
-                            Typeface = SKTypeface.FromFamilyName(font.FamilyName, ToSKFontStyle(font.Style))
+                            //Typeface = SKTypeface.FromFamilyName(font.FamilyName, ToSKFontStyle(font.Style))
                         };
                         SkiaCanvas.DrawText(text, x, y + paint.TextSize, paint);
                     }
+
+
+#endif
+
                     break;
+
             }
+           
         }
+     
+        
+        
+        
 
-
+        
 
         public void SetClip(RectangleFSpec rect)
         {
@@ -447,6 +472,6 @@ public void DrawLine(PenSpec pen, float x1, float y1, float x2, float y2)
             };
         }
 
-        #endregion
+#endregion
     }
 }

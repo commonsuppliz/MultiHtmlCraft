@@ -51,7 +51,7 @@ namespace MultiversalRendererWinFormsTest
         {
             base.OnLoad(e);
             this.multiHtmlCraftControl.setMultiversalScriptScriptEngineType(IMultiversalScriptScriptEngineType.ClearScriptV8  | IMultiversalScriptScriptEngineType.Python);
-            string strMultiHtmlCraftLibraries = $"MultiHtmlCraft .Net: {System.Environment.Version} GraphicAPI: {commonHTML.GraphicApiType} ScriptEngines: {this.multiHtmlCraftControl.getMultiversalScriptScriptEngineType().ToString()} Managed Thread ID {System.Threading.Thread.CurrentThread.ManagedThreadId}";
+            string strMultiHtmlCraftLibraries = $"MultiHtmlCraft .Net: {System.Environment.Version} GraphicAPI: {commonHTML.GraphicApiType} ScriptEngines: {this.multiHtmlCraftControl.getMultiversalScriptScriptEngineType().ToString()} Managed Thread ID: {System.Threading.Thread.CurrentThread.ManagedThreadId} OS: {System.Environment.OSVersion} ";
             if(commonLog.LoggingEnabled)
             {
                 commonLog.LogEntry ($"Application Started : {strMultiHtmlCraftLibraries}");
@@ -131,7 +131,7 @@ namespace MultiversalRendererWinFormsTest
             // this.txtUrl.Text = "http://localhost/canvas/RequestAnimationFrameTest1.html"; // RequestAnimationFrame Test, OK
             //this.txtUrl.Text = "http://localhost/canvas/CanvasFillRectTest2.html"; // Canvas Rectangle Test, OK
             //this.txtUrl.Text = "http://localhost/canvas/RequestAnimationFrameTestWithImages1.html"; // RequestAnimationFrame with Images Test, 
-             this.txtUrl.Text = "http://localhost/canvas/CanvasImageMove3.html"; // Canvas Image Move Test, OK, no timer.
+            // this.txtUrl.Text = "http://localhost/canvas/CanvasImageMove3.html"; // Canvas Image Move Test, OK, no timer.
             //  this.txtUrl.Text = "http://localhost/canvas/CanvasImageMove4.html"; // Canvas Image Move Test with setInterval 100
             // this.txtUrl.Text = "http://localhost/canvas/RequestAnimationFrameTest1.html"; // RequestAnimationFrame Test, OK
             // this.txtUrl.Text = "http://localhost/canvas/CanavasImageMove5.html";
@@ -163,7 +163,7 @@ namespace MultiversalRendererWinFormsTest
             // this.txtUrl.Text = "http://localhost/canvas/RequestAmimationFrameHSLHATest1.html"; //OK
             //this.txtUrl.Text = "http://localhost/canvas/RequestAmimationFrameHSLHATest2.html"; // OK
             // this.txtUrl.Text = "http://localhost/canvas/RequestAnimationFrameRGBATest1.html"; // OK
-          //  this.txtUrl.Text = "http://localhost/canvas/CanvasFillStyleRadicalGradationTest1.html"; // OK
+            //  this.txtUrl.Text = "http://localhost/canvas/CanvasFillStyleRadicalGradationTest1.html"; // OK
             //this.txtUrl.Text = "http://www.watersheep.org/~markh/html_canvas/game.html"; // Error in Canvas Rendering
             // this.txtUrl.Text = "http://localhost/canvas/jagarikin/balhat.html"; // OK
             // this.txtUrl.Text = "http://localhost/canvas/jagarikin/basket_star.html"; // OK
@@ -195,7 +195,7 @@ namespace MultiversalRendererWinFormsTest
             //this.txtUrl.Text = "http://localhost/canvas/CanvasEventTest1.html";/// Canvas Event Test 
             //this.txtUrl.Text = "http://localhost/jstestCreateObjectTest.html"; ;
             //this.txtUrl.Text = "http://localhost/canvas/DocumentCreateElementCanvasTest1.html"; //canvas drawing Test OK
-           // this.txtUrl.Text = "http://localhost/canvas/tmrDevelop/cosmos.html"; // InterCosmec Test NOT WORKING
+            // this.txtUrl.Text = "http://localhost/canvas/tmrDevelop/cosmos.html"; // InterCosmec Test NOT WORKING
             //this.txtUrl.Text = "http://localhost/html/HelloWorld.html";//
             // this.txtUrl.Text = "https://lab.hakim.se/origami/";// Origami Test 
             // this.txtUrl.Text = "http://localhost/html/PassmarkTableTest.html";// Passmark Table Test
@@ -206,7 +206,8 @@ namespace MultiversalRendererWinFormsTest
             // this.txtUrl.Text = "http://localhost/jstest/DocumentAddEventListenerTest1.html"; // Document Add Event Listener Test OK
 
             // this.txtUrl.Text = "http://localhost/jstest/VueJSTest1.html";
-           // this.txtUrl.Text = "http://localhost/html/SimpleHTMLDoc2.html";
+             this.txtUrl.Text = "http://localhost/html/SimpleHTMLDoc2.html";
+            
 
         }
 

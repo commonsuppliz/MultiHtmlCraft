@@ -1,4 +1,5 @@
 ﻿using MultiHtmlCraft.Interfaces;
+
 using NLog.Common;
 using System;
 using System.Collections.Generic;
@@ -315,11 +316,11 @@ namespace MultiHtmlCraft.Core
         case CHtmlGraphicAPIType.WinformsGDI:
             try
             {
-                var screen = System.Windows.Forms.Screen.PrimaryScreen;
-                if (screen != null)
+                var winGDIscreen = new CHtmlScreenSizeInfo();
+                if (winGDIscreen != null)
                 {
-                    width = screen.Bounds.Width;
-                    height = screen.Bounds.Height;
+                            width = winGDIscreen.Width;
+                            height = winGDIscreen.Height;
                     source = "System.Windows.Forms.Screen";
                 }
             }

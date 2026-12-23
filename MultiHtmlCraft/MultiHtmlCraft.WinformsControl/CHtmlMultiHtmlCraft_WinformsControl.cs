@@ -127,6 +127,7 @@ namespace MultiHtmlCraft.WinFormsControl
             if (___multiversalWindow.hasHttpClient == false)
             {
                 HttpClient ___httpClient = new HttpClient(httpclientHandler);
+                
 
                 commonHTML.setHttpClientDefalutRequestHeaders(___httpClient);
 
@@ -136,11 +137,13 @@ namespace MultiHtmlCraft.WinFormsControl
                 MultiHtmlCraft.Core.CHtmlMultiversalWindow.setHttpClient(___httpClient);
             }
             this.___multiversalWindow.___URL_Request_Current = URL;
+#if DEBUG
             MultiHtmlCraft.Core.commonLog.LoggingEnabled = true;
             MultiHtmlCraft.Core.commonLog.LogLevel = 10;
 
             commonLog.LoggingEnabled = true;
             commonLog.LogLevel = 10;
+#endif
 
             if (commonLog.LoggingEnabled)
             {
@@ -259,92 +262,7 @@ namespace MultiHtmlCraft.WinFormsControl
                 this.Invalidate(commonTypeConverter.ToRectangle(rectFSpec));
             }
         }
-        /*
-        public void DrawImage(object image, RectangleFSpec rectFSpec)
-        {
-            if (this.InvokeRequired)
-            {
-                if (image is Image img)
-                {
-                    using (Graphics g = this.CreateGraphics())
-                    {
-                        // BitBltを使用するためのコード
-                        IntPtr hdcDest = g.GetHdc();
-                        try
-                        {
-                            Rectangle rect = commonTypeConverter.ToRectangle(rectFSpec);
-                            using (Bitmap bitmap = new Bitmap(img))
-                            using (Graphics sourceGraphics = Graphics.FromImage(bitmap))
-                            {
-                                IntPtr hdcSrc = sourceGraphics.GetHdc();
-                                try
-                                {
-                                    // SRCCOPY (0x00CC0020) - コピーモード
-                                    BitBlt(hdcDest, rect.X, rect.Y, rect.Width, rect.Height,
-                                           hdcSrc, 0, 0, 0x00CC0020);
-                                }
-                                finally
-                                {
-                                    sourceGraphics.ReleaseHdc(hdcSrc);
-                                }
-                            }
-                        }
-                        finally
-                        {
-                            g.ReleaseHdc(hdcDest);
-                        }
-                    }
-                }
-            }
-            else
-            {
-                if (image is Image img)
-                {
-                    using (Graphics g = this.CreateGraphics())
-                    {
-                        // BitBltを使用するためのコード
-                        IntPtr hdcDest = g.GetHdc();
-                        try
-                        {
-                            Rectangle rect = commonTypeConverter.ToRectangle(rectFSpec);
-                            using (Bitmap bitmap = new Bitmap(img))
-                            using (Graphics sourceGraphics = Graphics.FromImage(bitmap))
-                            {
-                                IntPtr hdcSrc = sourceGraphics.GetHdc();
-                                try
-                                {
-                                    // SRCCOPY (0x00CC0020) - コピーモード
-                                    BitBlt(hdcDest, rect.X, rect.Y, rect.Width, rect.Height,
-                                           hdcSrc, 0, 0, 0x00CC0020);
-                                }
-                                finally
-                                {
-                                    sourceGraphics.ReleaseHdc(hdcSrc);
-                                }
-                            }
-                        }
-                        finally
-                        {
-                            g.ReleaseHdc(hdcDest);
-                        }
-                    }
-                }
-            }
-        }
 
-        // BitBlt関数をインポート
-        [System.Runtime.InteropServices.DllImport("gdi32.dll")]
-        private static extern bool BitBlt(
-            IntPtr hdcDest,     // コピー先デバイスコンテキストのハンドル
-            int nXDest,         // コピー先の左上X座標
-            int nYDest,         // コピー先の左上Y座標
-            int nWidth,         // コピーする幅
-            int nHeight,        // コピーする高さ
-            IntPtr hdcSrc,      // コピー元デバイスコンテキストのハンドル
-            int nXSrc,          // コピー元の左上X座標
-            int nYSrc,          // コピー元の左上Y座標
-            uint dwRop);        // ラスタオペレーションコード
-        */
 
         private void SetHighSpeedDrawingMode(Graphics graphics)
         {
@@ -542,8 +460,8 @@ namespace MultiHtmlCraft.WinFormsControl
                                                             memStream2 = new System.IO.MemoryStream();
                                                             memStream2.SetLength(fileStream.Length);
                                                             fileStream.Read(memStream2.GetBuffer(), 0, (int)fileStream.Length);
-                                                            memStream2.Flush();
                                                             if (memStream2.Length > 0 && commonHTML.IsImageContentType(___mcsImage.ContentType))
+                                                            memStream2.Flush();
                                                             {
                                                                 ___Image = Image.FromStream(memStream2, false, false);
                                                             }
@@ -1289,26 +1207,43 @@ namespace MultiHtmlCraft.WinFormsControl
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            ClearGraphicsCache(); // Paintイベント時はキャッシュをクリア
+#if DEBUG
+            if(commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+            {
+                commonLog.LogEntry($"{this} OnPaint is enter with {commonHTML.GraphicApiType}");
+            }
+#endif
+            ClearGraphicsCache(); 
             base.OnPaint(e);
             Graphics gr = e.Graphics;
 
             var grCon = this.CreateGraphicContainer(e.Graphics);
             if (grCon == null) return;
+
+            var originalGraphics = grCon.CHtmlGraphicContainerGraphics;
+            grCon.CHtmlGraphicContainerGraphics = e.Graphics;
             grCon.IsUIThreadPaint = true;
             grCon.Graphic = gr;
             grCon.PaintRectangle = commonTypeConverter.ToRectangleFSpec(this.GetPaintRectScrollbar());
-            if (___document != null && ___document.documentElement is CHtmlElement documentRootElement)
+            try
             {
-                if (_documentPaintCount >= int.MaxValue)
-                    _documentPaintCount = 0;
-                _documentPaintCount++;
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 15 && _documentPaintCount == 1)
+                if (___document != null && ___document.documentElement is CHtmlElement documentRootElement)
                 {
-                    commonUtils.LogElementDOMTree(documentRootElement, "", commonUtils.CJHtmlDOMElementLogModeType.ElementWidthAndHeight);
-                }
+                    if (_documentPaintCount >= int.MaxValue)
+                        _documentPaintCount = 0;
+                    _documentPaintCount++;
+                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 15 && _documentPaintCount == 1)
+                    {
+                        commonUtils.LogElementDOMTree(documentRootElement, "", commonUtils.CJHtmlDOMElementLogModeType.ElementWidthAndHeight);
+                    }
 
-                ___document.drawRootElementRecursively(documentRootElement, ref grCon);
+                    ___document.drawRootElementRecursively(documentRootElement, ref grCon);
+                }
+            }
+            finally
+            {
+                grCon.CHtmlGraphicContainerGraphics = originalGraphics;
+                grCon.Dispose();
             }
         }
 

@@ -1,0 +1,434 @@
+﻿'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\MultiHtmlCraft_WinFormsTest.exe' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\ntdll.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\kernel32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\KernelBase.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\shell32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\msvcp_win.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\ucrtbase.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\user32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\win32u.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\gdi32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\gdi32full.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\advapi32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\msvcrt.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\sechost.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\rpcrt4.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\imm32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\host\fxr\11.0.1\hostfxr.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\hostpolicy.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\coreclr.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\ole32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\combase.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\oleaut32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\bcryptprimitives.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+スレッド 23100 はコード 0 (0x0) で終了しました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\kernel.appcore.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Private.CoreLib.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: DefaultDomain): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Private.CoreLib.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\clrjit.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\icu.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\MultiHtmlCraft_WinFormsTest.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\MultiHtmlCraft_WinFormsTest.dll' が読み込まれました。シンボルが読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\uxtheme.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+スレッド 13540 はコード 0 (0x0) で終了しました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\HotReload\HotReload\net10.0\Microsoft.Extensions.DotNetDeltaApplier.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'c:\program files\microsoft visual studio\18\community\common7\ide\commonextensions\microsoft\hotreload\HotReload\net10.0\Microsoft.Extensions.DotNetDeltaApplier.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Linq.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Linq.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.Loader.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.Loader.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Console.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Console.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Private.Uri.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Private.Uri.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.IO.Pipes.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.IO.Pipes.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Collections.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Collections.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.InteropServices.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.InteropServices.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Collections.Concurrent.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Collections.Concurrent.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Threading.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Threading.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Threading.Overlapped.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Threading.Overlapped.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Security.AccessControl.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Security.AccessControl.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Security.Principal.Windows.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Security.Principal.Windows.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\ntmarta.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Security.Claims.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Security.Claims.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\bcrypt.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Memory.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Memory.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Windows.Forms.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Windows.Forms.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.ComponentModel.Primitives.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.ComponentModel.Primitives.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Windows.Forms.Primitives.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Windows.Forms.Primitives.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Private.Windows.Core.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Private.Windows.Core.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Private.Windows.GdiPlus.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Private.Windows.GdiPlus.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Drawing.Primitives.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Drawing.Primitives.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Collections.Specialized.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Collections.Specialized.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\MultiHtmlCraft.Interfaces.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\MultiHtmlCraft.Interfaces.dll' が読み込まれました。シンボルが読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\PrivateAssemblies\Runtime\Microsoft.VisualStudio.Debugger.Runtime.NetCoreApp.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\PrivateAssemblies\Runtime\Microsoft.VisualStudio.Debugger.Runtime.NetCoreApp.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\PrivateAssemblies\Runtime\Microsoft.VisualStudio.Debugger.Runtime.Impl.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\clbcatq.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\MultiHtmlCraft.Core.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\MultiHtmlCraft.Core.dll' が読み込まれました。シンボルが読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Linq.Expressions.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Linq.Expressions.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.Http.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.Http.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.Primitives.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.Primitives.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Drawing.Common.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Drawing.Common.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Diagnostics.Tracing.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Diagnostics.Tracing.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Diagnostics.DiagnosticSource.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Diagnostics.DiagnosticSource.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.Security.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.Security.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Security.Cryptography.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Security.Cryptography.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\SHCore.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\Microsoft.Win32.Primitives.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\Microsoft.Win32.Primitives.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_5.82.26100.8328_none_87eede957a2ccddd\comctl32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.ComponentModel.EventBasedAsync.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.ComponentModel.EventBasedAsync.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Threading.Thread.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Threading.Thread.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\Accessibility.dll' が読み込まれました。モジュールがシンボルなしでビルドされました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\Accessibility.dll' が読み込まれました。モジュールがシンボルなしでビルドされました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.ComponentModel.TypeConverter.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.ComponentModel.TypeConverter.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\MultiHtmlCraft.WinformsControl.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\MultiHtmlCraft.WinformsControl.dll' が読み込まれました。シンボルが読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.ComponentModel.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.ComponentModel.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\WinSxS\amd64_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.26100.10248_none_7ff1ae5d24495d98\GdiPlus.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\DWrite.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\msctf.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Numerics.Vectors.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Numerics.Vectors.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\ClearScript.Core.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\ClearScript.Core.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\SkiaSharp.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\SkiaSharp.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Collections.NonGeneric.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Collections.NonGeneric.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\NLog.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\NLog.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\netstandard.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\netstandard.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Diagnostics.StackTrace.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Diagnostics.StackTrace.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+navigator.userAgent : 'Chorome/1.0 (Windows NT 10.0; Win64; x64) MultiHtmlCraft 2.5.5.0  (KHTML, like Gecko) Chorome/1.0.0.0 Safari/537.36'
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\NTextCat.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\NTextCat.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+Platform CHtmlGraphicContainerGraphics API is set : "WinformsGDI"
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Text.Encoding.CodePages.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Text.Encoding.CodePages.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+[object Element].ctr is called
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\UIAutomationCore.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Resources.Extensions.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Resources.Extensions.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Drawing.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\System.Drawing.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.ObjectModel.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.ObjectModel.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\shlwapi.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\WindowsCodecs.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+Application Started : MultiHtmlCraft .Net: 10.0.16 GraphicAPI: WinformsGDI ScriptEngines: ClearScriptV8, Python Managed Thread ID 2
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.Mail.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.Mail.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.IO.FileSystem.Watcher.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.IO.FileSystem.Watcher.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+Application Started : MultiHtmlCraft .Net: 10.0.16 GraphicAPI: WinformsGDI ScriptEngines: ClearScriptV8, Python Managed Thread ID 2
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\TextInputFramework.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\CoreMessaging.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\CoreUIComponents.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\WinTypes.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\cryptbase.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+[WinformsControl] CHtmlMultiHtmlCraft_WinControl got focus (OnGotFocus)
+[WinformsControl] CHtmlMultiHtmlCraft_WinControl got focus (OnEnter)
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\Avalonia.Base.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\Avalonia.Base.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+CHtmlGraphicContainer
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\Microsoft.Win32.SystemEvents.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\10.0.16\Microsoft.Win32.SystemEvents.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+CHtmlGraphicContainer
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\TextShaping.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+[FormMain] txtUrl Leave: multiHtmlCraftControlへフォーカス移動またはデフォーカス
+[WinformsControl] CHtmlMultiHtmlCraft_WinControl got focus (OnEnter)
+[WinformsControl] CHtmlMultiHtmlCraft_WinControl got focus (OnGotFocus)
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Threading.ThreadPool.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Threading.ThreadPool.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Text.Encoding.Extensions.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Text.Encoding.Extensions.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+Requesting http://localhost/ Managed Thread ID :2
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\NilJsProcessor.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\NilJsProcessor.dll' が読み込まれました。シンボルが読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\NiL.JS.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\NiL.JS.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\ClearScriptProcessor.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\ClearScriptProcessor.dll' が読み込まれました。シンボルが読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Text.Json.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Text.Json.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\windows.storage.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Text.Encodings.Web.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Text.Encodings.Web.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Reflection.Emit.Lightweight.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Reflection.Emit.Lightweight.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Reflection.Primitives.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Reflection.Primitives.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Reflection.Emit.ILGeneration.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Reflection.Emit.ILGeneration.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+enter getMultiversalContentData http://localhost/    ManagedThreadID: 2
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\Microsoft.Win32.Registry.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\Microsoft.Win32.Registry.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+[WinformsControl] OnKeyUp override: KeyCode=Enter
+[WinformsControl] OnKeyUp override: KeyCode=Enter
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\winhttp.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\IPHLPAPI.DLL' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\nsi.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\dhcpcsvc6.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\dhcpcsvc.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\ws2_32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.Sockets.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.Sockets.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\mswsock.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\wshunix.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.NameResolution.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Net.NameResolution.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\dnsapi.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\dsparse.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\Bonjour\mdnsNSP.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\wshbth.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\devobj.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\cfgmgr32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\cfgmgr32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\cfgmgr32.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\cfgmgr32.dll' がアンロードされました
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\cfgmgr32.dll' がアンロードされました
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\nlansp_c.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\rasadhlp.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+onecore\net\netprofiles\service\src\nsp\dll\namespaceserviceprovider.cpp(607)\nlansp_c.dll!00007FF8000BF18C: (caller: 00007FF823C78537) LogHr(1) tid(198c) 8007277C そのようなサービスはありません。サービスは指定された名前空間で見つかりません。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\winrnr.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\NapiNSP.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\FWPUCLNT.DLL' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.Intrinsics.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.Intrinsics.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+CHmlMultiversalWebCache updated (200) within getMultiversalContentData http://localhost/ text/html; charset=UTF-8  ManagedThreadID: 2 ContentLength: 2226
+document.createDocument received document data from getMultiversalContentData(MultiHtmlCraft.Core.CHtmlMultiversalContentData) for URL: http://localhost/
+contentData: HtmlContentLength=2226, RawDataLength=2226, ContentLength=2226, Charset=utf-8, ContentType=text/html; charset=UTF-8
+Before creating CHtmlDocument. URL: http://localhost/
+After creating CHtmlDocument. URL: http://localhost/
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\ClearScript.V8.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\ClearScript.V8.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+setMultiversalWindow called. window: CHtmlMultiversalWindow(1), isInitCompleted: False
+setMultiversalWindow: engine not initialized yet - proxy will be created later.
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\Newtonsoft.Json.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\Newtonsoft.Json.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.Numerics.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.Numerics.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.InteropServices.RuntimeInformation.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.InteropServices.RuntimeInformation.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\runtimes\win-x64\native\ClearScriptV8.win-x64.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\winmm.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\ClearScript.V8.ICUData.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Users\USER\source\repos\MultiHtmlCraft\MultiHtmlCraft_Winforms_Test\bin\Debug\net10.0-windows\ClearScript.V8.ICUData.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.CompilerServices.Unsafe.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.Runtime.CompilerServices.Unsafe.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+$ = undefiened call success
+console.log('[ClearScript Debug] Current Environment: {
+  "hasModule": false,
+  "hasDefine": false,
+  "moduleType": "undefined",
+  "defineType": "undefined",
+  "exportsType": "undefined",
+  "requireType": "undefined",
+  "windowExists": true
+}')
+console.log('[ClearScript Debug] module/define/require have been disabled for jQuery loading.')
+window === self: True
+self === globalThis: True
+console.log('[ClearScript] post-exec typeof $ = undefined')
+console.log('[ClearScript] $ is undefined/null')
+initScriptEngine: multiversalWindow already set ? calling setMultiversalWindow to create proxy.
+setMultiversalWindow called. window: CHtmlMultiversalWindow(1), isInitCompleted: True
+console.log('Global addEventListener and removeEventListener bound successfully')
+setMultiversalWindow: window proxy created.
+console.log('Checks setDcoument typeof document :object')
+console.log('setDcoument window.document === __host_document :true')
+console.log('setDcoument window.document === document :true')
+console.log('Checks setDcoument typeof document :object')
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\Microsoft.CSharp.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\Microsoft.CSharp.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+[BindGetMember ENTRY] binder.Name=createElement, ValueType=MultiHtmlCraft.Core.CHtmlDocument
+[BindGetMember] targetType=MultiHtmlCraft.Core.CHtmlDocument, memberName=createElement
+[CHtmlDocument.BindGetMember] binder.Name=createElement
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'Anonymously Hosted DynamicMethods Assembly' が読み込まれました。
+console.log('Checks setDcoument typeof document.createElement :function')
+setDocument Success!
+console.log('=== DOM Classes Prototype Validation ===')
+console.log('[OK] Event is valid constructor with prototype')
+console.log('[OK] Node is valid constructor with prototype')
+console.log('[OK] Element is valid constructor with prototype')
+console.log('[OK] HTMLElement is valid constructor with prototype')
+console.log('[Missing] HTMLDocument is UNDEFINED on globalThis')
+console.log('[Missing] HTMLBodyElement is UNDEFINED on globalThis')
+console.log('[OK] DocumentFragment is valid constructor with prototype')
+console.log('--- Debug Check ---')
+console.log('window: object')
+console.log('document: object')
+console.log('document.createElement: function')
+console.log('--- Debug Check End ---')
+navigator.userAgent : 'Chorome/1.0 (Windows NT 10.0; Win64; x64) MultiHtmlCraft 2.5.5.0  (KHTML, like Gecko) Chorome/1.0.0.0 Safari/537.36'
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.IO.Pipelines.dll' が読み込まれました。
+'MultiHtmlCraft_WinFormsTest.exe' (CoreCLR: clrhost): 'C:\Program Files\dotnet\shared\Microsoft.NETCore.App\10.0.16\System.IO.Pipelines.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+windowNavigator.safeUserAgent: 'Chorome/1.0 (Windows NT 10.0; Win64; x64) MultiHtmlCraft 2.5.5.0  (KHTML, like Gecko) Chorome/1.0.0.0 Safari/537.36'
+Executing Javascript script:
+========================= Start Script ===================================
+
+                            globalThis.navigator = {
+                                userAgent: '"\u0027Chorome/1.0 (Windows NT 10.0; Win64; x64) MultiHtmlCraft 2.5.5.0  (KHTML, like Gecko) Chorome/1.0.0.0 Safari/537.36\u0027"',
+                                platform: 'Win32',
+                                language: '',
+                                vendor: 'Google Inc.',
+                                maxTouchPoints: 0,
+                                onLine: true
+                            };
+   
+
+
+                       
+                            
+                        
+========================= End Script   ===================================
+MultiversalScriptsHost setting default script processor :ClearScriptProcessor.ClearScriptProcessorScope
+entering MultiversalScriptsHost register classes ClearScriptProcessor.ClearScriptProcessorScope
+console.log('Method 2 (defineProperty) succeeded')
+console.log('--- Final check ---')
+console.log('typeof HTMLVideoElement: function')
+console.log('HTMLVideoElement === our wrapper: True')
+console.log('prototype defined: True')
+console.log(''requestVideoFrameCallback' in prototype: True')
+console.log('typeof prototype.requestVideoFrameCallback: function')
+ MultiversalScriptsHost register classes sucess for ClearScriptProcessorScope 
+document.___parseDocument()  started...
+___parseDocument() entered : http://localhost/ domtype: HTMLDOM
+CHtmlGraphicContainer
+navigator.userAgent : 'Chorome/1.0 (Windows NT 10.0; Win64; x64) MultiHtmlCraft 2.5.5.0  (KHTML, like Gecko) Chorome/1.0.0.0 Safari/537.36'
+[object Element].ctr is called
+navigator.userAgent : 'Chorome/1.0 (Windows NT 10.0; Win64; x64) MultiHtmlCraft 2.5.5.0  (KHTML, like Gecko) Chorome/1.0.0.0 Safari/537.36'
+___calculateTextElementBounds() MeasureString(localhost - /, 1000 , 13, 1 result : {Width=68.007805, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 7/28/2025 11:59 PM        <dir> , 1000 , 33, 1 result : {Width=182.10934, Height=15.091144}
+___calculateTextElementBounds() MeasureString(aspnet_client, 1000 , 13, 1 result : {Width=78.67187, Height=15.091144}
+___calculateTextElementBounds() MeasureString(12/21/2026 12:43 AM        <dir> , 1000 , 33, 1 result : {Width=185.98305, Height=15.091144}
+___calculateTextElementBounds() MeasureString(canvas, 1000 , 6, 1 result : {Width=42.246086, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 4/23/2025  3:44 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(canvas-tetris-master, 1000 , 20, 1 result : {Width=120.84634, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 6/23/2025 11:23 AM        <dir> , 1000 , 33, 1 result : {Width=182.10934, Height=15.091144}
+___calculateTextElementBounds() MeasureString(csssample, 1000 , 9, 1 result : {Width=63.059887, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 4/24/2025  7:02 PM         1150 , 1000 , 33, 1 result : {Width=180.97002, Height=15.091144}
+___calculateTextElementBounds() MeasureString(favicon.ico, 1000 , 11, 1 result : {Width=63.151035, Height=15.091144}
+___calculateTextElementBounds() MeasureString(12/18/2026 11:09 AM        <dir> , 1000 , 33, 1 result : {Width=185.98305, Height=15.091144}
+___calculateTextElementBounds() MeasureString(html, 1000 , 4, 1 result : {Width=25.266924, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 2/21/2026  1:39 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(html5-pacman, 1000 , 12, 1 result : {Width=84.55728, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 4/21/2025  7:46 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(Html5-Zelda-master, 1000 , 18, 1 result : {Width=117.95571, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 2/19/2026  4:14 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(html5_game_collection, 1000 , 21, 1 result : {Width=136.56898, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 2/21/2026  1:32 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(html5pacman, 1000 , 11, 1 result : {Width=80.11717, Height=15.091144}
+___calculateTextElementBounds() MeasureString(12/11/2026  7:06 AM        <dir> , 1000 , 33, 1 result : {Width=182.10934, Height=15.091144}
+___calculateTextElementBounds() MeasureString(img, 1000 , 3, 1 result : {Width=21.562496, Height=15.091144}
+___calculateTextElementBounds() MeasureString(  1/2/2026 10:32 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(jakesgordon, 1000 , 11, 1 result : {Width=72.721344, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 4/23/2025  5:35 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(jquery-main, 1000 , 11, 1 result : {Width=69.81119, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 11/1/2026  1:34 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(json, 1000 , 4, 1 result : {Width=24.537758, Height=15.091144}
+___calculateTextElementBounds() MeasureString(12/20/2026  4:52 AM        <dir> , 1000 , 33, 1 result : {Width=182.10934, Height=15.091144}
+___calculateTextElementBounds() MeasureString(jstest, 1000 , 6, 1 result : {Width=31.197912, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 5/26/2026 12:20 AM        <dir> , 1000 , 33, 1 result : {Width=182.10934, Height=15.091144}
+___calculateTextElementBounds() MeasureString(mariohtml5-master, 1000 , 17, 1 result : {Width=111.28905, Height=15.091144}
+___calculateTextElementBounds() MeasureString(12/17/2026  5:10 PM         1606 , 1000 , 33, 1 result : {Width=184.84372, Height=15.091144}
+___calculateTextElementBounds() MeasureString(MultiHtmlCraft_Images.html, 1000 , 26, 1 result : {Width=164.73305, Height=15.091144}
+___calculateTextElementBounds() MeasureString(12/17/2026  5:09 PM        <dir> , 1000 , 33, 1 result : {Width=182.10934, Height=15.091144}
+___calculateTextElementBounds() MeasureString(MutiHtmlCraft_images, 1000 , 20, 1 result : {Width=132.05727, Height=15.091144}
+___calculateTextElementBounds() MeasureString(  3/1/2026  9:45 PM        <dir> , 1000 , 33, 1 result : {Width=174.36195, Height=15.091144}
+___calculateTextElementBounds() MeasureString(neon-hexagon-forming-particles, 1000 , 30, 1 result : {Width=188.48305, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 2/19/2026  4:05 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(pacman-master, 1000 , 13, 1 result : {Width=92.62369, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 10/5/2026  8:31 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(phoria.js-master, 1000 , 16, 1 result : {Width=95.74217, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 6/24/2026  9:27 AM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(sound, 1000 , 5, 1 result : {Width=36.32812, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 3/19/2026  3:43 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(StreetFighter-main, 1000 , 18, 1 result : {Width=110.56639, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 7/17/2026 12:46 PM        <dir> , 1000 , 33, 1 result : {Width=182.10934, Height=15.091144}
+___calculateTextElementBounds() MeasureString(video, 1000 , 5, 1 result : {Width=31.953121, Height=15.091144}
+___calculateTextElementBounds() MeasureString( 6/28/2025  2:11 PM        <dir> , 1000 , 33, 1 result : {Width=178.23564, Height=15.091144}
+___calculateTextElementBounds() MeasureString(woff, 1000 , 4, 1 result : {Width=24.453121, Height=15.091144}
+There is defer scripts needs to process : 0 : Expected : 0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+entering load or DcomContentLoaded fuction call process : /localhost/
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+(CHtmlDocument HTMLDOM (display: '/localhost/' state: complete nodes: 0 mode: HTMLDOM)).onreadystagechange processed 0 function(s) with 245.5552 ms...
+___parseDocument('/localhost/') complete 2226 chars in 2315.5578 ms 58 elements...
+document.___parseDocument() /localhost/ completed 5035 ms...
+CHtmlGraphicContainer
+CHtmlDocument HTMLDOM (display: '/localhost/' state: complete nodes: 0 mode: HTMLDOM) documentElement return : <HTML>
+スレッド '.NET TP Worker' (5632) はコード 0 (0x0) で終了しました。
+スレッド '.NET TP Worker' (17716) はコード 0 (0x0) で終了しました。
+スレッド '.NET BGC' (4848) はコード 0 (0x0) で終了しました。
+スレッド '.NET Tiered Compilation Worker' (22128) はコード 0 (0x0) で終了しました。
+スレッド '.NET Tiered Compilation Worker' (14944) はコード 0 (0x0) で終了しました。
+スレッド 23952 はコード 0 (0x0) で終了しました。
+'MultiHtmlCraft_WinFormsTest.exe' (Win32): 'C:\Windows\System32\sxs.dll' が読み込まれました。含める/除外するの設定でシンボルの読み込みが無効になっています。
+mincore\com\oleaut32\dispatch\ups.cpp(2126)\OLEAUT32.dll!00007FF822AED72D: (caller: 00007FF822AEDDB2) ReturnHr(1) tid(428c) 8002801D ライブラリは登録されていません。
+スレッド 14744 はコード 0 (0x0) で終了しました。
+スレッド '.NET Counter Poller' (4068) はコード 0 (0x0) で終了しました。
+スレッド 20592 はコード 0 (0x0) で終了しました。
+スレッド 6540 はコード 0 (0x0) で終了しました。
+スレッド 17836 はコード 0 (0x0) で終了しました。
+スレッド '.NET EventPipe' (12552) はコード 0 (0x0) で終了しました。
+スレッド '.NET Finalizer' (16160) はコード 0 (0x0) で終了しました。
+スレッド 6276 はコード 0 (0x0) で終了しました。
+スレッド '.NET TP Gate' (19204) はコード 0 (0x0) で終了しました。
+スレッド '.NET ThreadPool IO' (2160) はコード 0 (0x0) で終了しました。
+スレッド '.NET TP Worker' (19472) はコード 0 (0x0) で終了しました。
+スレッド '.NET ThreadPool IO' (22108) はコード 0 (0x0) で終了しました。
+スレッド '.NET System Events' (9340) はコード 0 (0x0) で終了しました。
+スレッド 13868 はコード 0 (0x0) で終了しました。
+スレッド 18644 はコード 0 (0x0) で終了しました。
+スレッド '.NET TP Worker' (3448) はコード 0 (0x0) で終了しました。
+スレッド 15680 はコード 0 (0x0) で終了しました。
+スレッド '.NET Timer' (3276) はコード 0 (0x0) で終了しました。
+スレッド '.NET TP Wait' (5936) はコード 0 (0x0) で終了しました。
+スレッド 7500 はコード 0 (0x0) で終了しました。
+スレッド 6100 はコード 0 (0x0) で終了しました。
+スレッド 15896 はコード 0 (0x0) で終了しました。
+スレッド 6780 はコード 0 (0x0) で終了しました。
+スレッド 1912 はコード 0 (0x0) で終了しました。
+スレッド 22624 はコード 0 (0x0) で終了しました。
+スレッド 12684 はコード 0 (0x0) で終了しました。
+スレッド '.NET Tiered Compilation Worker' (10488) はコード 0 (0x0) で終了しました。
+スレッド 14452 はコード 0 (0x0) で終了しました。
+プログラム '[16648] MultiHtmlCraft_WinFormsTest.exe' はコード 0 (0x0) で終了しました。

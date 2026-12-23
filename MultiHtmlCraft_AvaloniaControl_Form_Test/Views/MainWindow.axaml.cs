@@ -177,7 +177,8 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 //txt.Text = "http://localhost/jstest/XMLHttpRequestTest3.html"; // XMLHttpRequest Test 3 Fuurefix suggested by Gemini,
                 // txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini5.html"; // Xevious Test From Gemini Test 4 Fuurefix suggested by Gemini, Not OK, Ground is Not Plr
                 // txt.Text = "http://localhost/canvas/Xevius_Only_GroundDrawingNaskaTest4.html"; // Xevious Only Drawing Background 2
-                txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini5.html"; // Camvas Translate and Scale Test 1
+                // txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini5.html"; // Camvas Translate and Scale Test 1
+                txt.Text = "http://localhost/canvas/Mario_CanvasGame_FromGemini7.html";// Canvas Mario Game 7
                 //txt.Text = "http://localhost/jstest/XMLHttpResponseXMLTest1.html";// 
                 //txt.Text = "http://localhost/jstest/ModernizerConsoleTest1.html";// Modernizer Console Test 1
                 //txt.Text = "http://localhost/jstest/ModernizerConsoleTest_NonSVGTest5.html"; // Modernizer NonSVGTest 1

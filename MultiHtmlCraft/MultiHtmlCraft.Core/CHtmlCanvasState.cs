@@ -6,7 +6,6 @@ namespace MultiHtmlCraft.Core
 {
     /// <summary>
     /// stores canvas information 
-    /// see: http://honttoni.blog74.fc2.com/blog-entry-198.html
     /// </summary>
     internal sealed class CHtmlCanvasState
     {
@@ -29,6 +28,8 @@ namespace MultiHtmlCraft.Core
         internal int ___contextGlobalAlpha255 = 255;
         internal PointFSpec ___contextTranslatePoint = PointFSpec.Empty;
         internal float ___contextRotateAngle = 0;
+
+        //internal CHtmlCanvasInstructionMatrix ___contextTrasnsfomMatrix = new CHtmlCanvasInstructionMatrix(1, 0, 0, 1, 0, 0);
         internal CHtmlCanvasState()
         {
 

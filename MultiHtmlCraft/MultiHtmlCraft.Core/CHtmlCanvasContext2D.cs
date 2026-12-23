@@ -3225,7 +3225,7 @@ namespace MultiHtmlCraft.Core
                                 }
                                 catch
                                 {
-                                    // 元の行列スタックが空の場合は無視
+                                    
                                 }
                             }
                             continue;
@@ -3822,7 +3822,7 @@ namespace MultiHtmlCraft.Core
         {
             if (commonLog.LoggingEnabled)
             {
-                System.Diagnostics.Debug.WriteLine("save() method called. Current instruction count: " + (this.___CanvasInstructionsList != null ? this.___CanvasInstructionsList.Count : 0));
+                commonLog.LogEntry("save() method called. Current instruction count: " + (this.___CanvasInstructionsList != null ? this.___CanvasInstructionsList.Count : 0));
             }
             if (this.___CanvasStateStack == null) this.___CanvasStateStack = new Stack<CHtmlCanvasState>();
 
@@ -4206,11 +4206,16 @@ namespace MultiHtmlCraft.Core
         }
 
         private void ___createBrushFromFillStyleObject(Color colorFallback)
+
         {
+            
+
 #if WINDOWS
-            if (this.___contextFillStyleAsObject is string colorStr)
+            if (this.___contextFillStyleAsObject is string)
             {
-                try { this.___CanvasGdiBrush = new SolidBrush(ColorTranslator.FromHtml(colorStr)); } catch { }
+                string colorStr = commonHTML.GetStringValue(this.___contextFillStyleAsObject);
+                var currentColor = commonHTML.GetColorFromHTMLColorExtend(colorStr);
+                try { this.___CanvasGdiBrush = new SolidBrush(Color.FromArgb(currentColor.ToArgb())); } catch { }
             }
             if (this.___CanvasGdiBrush == null)
             {
@@ -4325,10 +4330,12 @@ namespace MultiHtmlCraft.Core
 
         private void ___createStrokeBrushInstance()
         {
+
 #if WINDOWS
             if (this.___contextStrokeStyleAsObject is string colorStr)
             {
-                try { this.___CanvasGdiBrush = new SolidBrush(ColorTranslator.FromHtml(colorStr)); } catch { }
+                var strokeColor = commonHTML.GetColorSpecFromString(colorStr);
+                try { this.___CanvasGdiBrush = new SolidBrush(Color.FromArgb(strokeColor.A, strokeColor.R, strokeColor.G, strokeColor.B)); } catch { }
             }
 #endif
 #if !WINDOWS
@@ -4442,24 +4449,19 @@ namespace MultiHtmlCraft.Core
         }
         private SKBitmap getRgbaBytesToSkiaBitmap(byte[] rgbaBytes, int width, int height)
         {
-            // 1. 画像情報の定義 (RGBA 8888)
-            //var info = new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Premul);
-            //var info = new SKImageInfo(width, height, SKColorType.Bgra8888, SKAlphaType.Premul);
-            // システムの標準（Bgra8888など）に自動で合わせる
+
             var info = new SKImageInfo(width, height, SKImageInfo.PlatformColorType, SKAlphaType.Premul);
-            // 2. SKBitmap の作成
+
             var bitmap = new SKBitmap();
 
-            // 3. バイト配列をピン留め（GCによってメモリ位置が変わらないようにする）
             var gcHandle = GCHandle.Alloc(rgbaBytes, GCHandleType.Pinned);
 
             try
             {
-                // 4. ピクセルデータをセット
-                // 第2引数にはピン留めした配列の先頭アドレスを渡す
+           
                 bitmap.InstallPixels(info, gcHandle.AddrOfPinnedObject(), info.RowBytes, (address, context) =>
                 {
-                    // 5. Bitmapが破棄されるときにピン留めを解除するコールバック
+                
                     var handle = (GCHandle)context;
                     handle.Free();
                 }, gcHandle);

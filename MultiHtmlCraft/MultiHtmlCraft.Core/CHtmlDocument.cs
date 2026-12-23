@@ -9,6 +9,7 @@ using System.Drawing;
 using System.Windows;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+
 #else 
 using System.Drawing; // Assuming System.Drawing.Common is available.
 using Avalonia.Skia;
@@ -14367,10 +14368,12 @@ namespace MultiHtmlCraft.Core
                     }
                 }
                 SizeF sizeF = platFormFont.MeasureString(sbTextDisplay.ToString(), (float)Math.Abs(___availWidth - ___PriorDrawingElementRight), out charactersFitted, out linesFitted);
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
+#if DEBUG
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 20)
                 {
                     commonLog.LogEntry($"___calculateTextElementBounds() MeasureString({sbTextDisplay.ToString()}, {___availWidth} , {charactersFitted}, {linesFitted} result : {sizeF}");
                 }
+#endif
                 if (charactersFitted == sbTextDisplay.Length)
                 {
                     if (___AutoHeightIncrement)
@@ -18006,10 +18009,7 @@ namespace MultiHtmlCraft.Core
                 }
 
             }
-            // ===============================================================================
-            // ���̏����ł́A�}���O�̌��݂̃��X�g�̑S�̂̈ʒu��\������
-            // ���ɁA�e�̕��ɍ��킹�āA�݂͂����Ȃ��悤�Ɉʒu��\���K�v������B
-            // ================================================================================
+ 
             int __leftCount = parentElement.___cssFloatLeftElementList.Count;
             for (int i = 0; i < __leftCount; i++)
             {
