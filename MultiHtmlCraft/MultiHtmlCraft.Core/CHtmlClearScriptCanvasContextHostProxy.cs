@@ -89,12 +89,62 @@ namespace MultiHtmlCraft.Core
             {
                 try
                 {
-                    // ëºÇÃ setter Ç∆ìØólÇ…å^ïœä∑ÇµÇƒê›íË
+                    
                     _canvas.globalAlpha = commonHTML.GetDoubleFromObject(value, 1);
                 }
                 catch (Exception ex)
                 {
                     try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.globalAlpha setter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
+                }
+            }
+        }
+        [ScriptMember]
+        public object? shadowOffsetX
+        {
+            get
+            {
+                try { return _canvas.shadowOffsetX; }
+                catch (Exception ex)
+                {
+                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.shadowOffsetX getter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
+                    return null;
+                }
+            }
+            set
+            {
+                try
+                {
+
+                    _canvas.shadowOffsetX = commonHTML.GetDoubleFromObject(value, 1);
+                }
+                catch (Exception ex)
+                {
+                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.shadowOffsetX setter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
+                }
+            }
+        }
+        [ScriptMember]
+        public object? shadowOffsetY
+        {
+            get
+            {
+                try { return _canvas.shadowOffsetY; }
+                catch (Exception ex)
+                {
+                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.shadowOffsetY getter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
+                    return null;
+                }
+            }
+            set
+            {
+                try
+                {
+
+                    _canvas.shadowOffsetY = commonHTML.GetDoubleFromObject(value, 1);
+                }
+                catch (Exception ex)
+                {
+                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.shadowOffsetY setter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
                 }
             }
         }

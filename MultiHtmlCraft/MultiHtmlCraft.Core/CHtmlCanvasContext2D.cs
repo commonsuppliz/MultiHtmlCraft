@@ -2289,7 +2289,7 @@ namespace MultiHtmlCraft.Core
                             {
                                 if (___imgElement.___style != null)
                                 {
-                                    if (___imgElement.___style.___IMG_ImageWeakReference != null)
+                                    if (___imgElement.___style.___IMG_ImageWeakReference != null && ___imgElement.___style.___IMG_ImageWeakReference.IsAlive)
                                     {
                                         ___imageObject = ___imgElement.___style.___IMG_ImageWeakReference.Target as Image;
                                         if (___imageObject != null)
@@ -4205,17 +4205,32 @@ namespace MultiHtmlCraft.Core
             return null;
         }
 
+
+        private string? ______previouscontextFillStyleAsString;
+
         private void ___createBrushFromFillStyleObject(Color colorFallback)
 
         {
-            
+
 
 #if WINDOWS
             if (this.___contextFillStyleAsObject is string)
             {
                 string colorStr = commonHTML.GetStringValue(this.___contextFillStyleAsObject);
-                var currentColor = commonHTML.GetColorFromHTMLColorExtend(colorStr);
-                try { this.___CanvasGdiBrush = new SolidBrush(Color.FromArgb(currentColor.ToArgb())); } catch { }
+                if(!string.Equals(colorStr, ______previouscontextFillStyleAsString))
+                {
+                      var currentColor = commonHTML.GetColorFromHTMLColorExtend(colorStr);
+
+                    try { 
+                       if(this.___CanvasGdiBrush != null)
+                       {
+                           this.___CanvasGdiBrush.Dispose();
+                       }
+                       this.___CanvasGdiBrush = new SolidBrush(Color.FromArgb(currentColor.ToArgb())); 
+                      } catch { }
+                      ______previouscontextFillStyleAsString = colorStr;
+                }
+                return;
             }
             if (this.___CanvasGdiBrush == null)
             {

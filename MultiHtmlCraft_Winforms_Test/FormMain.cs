@@ -51,7 +51,7 @@ namespace MultiversalRendererWinFormsTest
         {
             base.OnLoad(e);
             this.multiHtmlCraftControl.setMultiversalScriptScriptEngineType(IMultiversalScriptScriptEngineType.ClearScriptV8  | IMultiversalScriptScriptEngineType.Python);
-            string strMultiHtmlCraftLibraries = $"MultiHtmlCraft .Net: {System.Environment.Version} GraphicAPI: {commonHTML.GraphicApiType} ScriptEngines: {this.multiHtmlCraftControl.getMultiversalScriptScriptEngineType().ToString()} Managed Thread ID: {System.Threading.Thread.CurrentThread.ManagedThreadId} OS: {System.Environment.OSVersion} ";
+            string strMultiHtmlCraftLibraries = $"MultiHtmlCraft .Net: {System.Environment.Version} GraphicAPI: {commonHTML.GraphicApiType} ScriptEngines: {this.multiHtmlCraftControl.getMultiversalScriptScriptEngineType().ToString()} Managed Thread ID: {System.Threading.Thread.CurrentThread.ManagedThreadId} OS: {System.Environment.OSVersion} 64bit: {System.Environment.Is64BitProcess}";
             if(commonLog.LoggingEnabled)
             {
                 commonLog.LogEntry ($"Application Started : {strMultiHtmlCraftLibraries}");
@@ -187,7 +187,7 @@ namespace MultiversalRendererWinFormsTest
             // this.txtUrl.Text = "http://localhost/phoria.js-master/test1_WithoutGUI.html";// Phoria JS test01 without GUI
             //this.txtUrl.Text = "http://localhost/jstest/SetAttributeTest1.html";//
             //this.txtUrl.Text = "http://localhost/jstest/attachEventdetachEvent.html";// attachEvent detachEvent Test
-            //this.txtUrl.Text = "http://localhost/phoria.js-master/test3_noGUI.html";// Phoria JS test01 without GUI
+            this.txtUrl.Text = "http://localhost/phoria.js-master/test3_noGUI.html";// Phoria JS test01 without GUI
             //this.txtUrl.Text = "https://funhtml5games.com/bubblebobble/index.html";
             //this.txtUrl.Text = "http://localhost/phoria.js-master/test8.html";
             //this.txtUrl.Text = "http://localhost/phoria.js-master/test0t.html";//
@@ -206,7 +206,7 @@ namespace MultiversalRendererWinFormsTest
             // this.txtUrl.Text = "http://localhost/jstest/DocumentAddEventListenerTest1.html"; // Document Add Event Listener Test OK
 
             // this.txtUrl.Text = "http://localhost/jstest/VueJSTest1.html";
-             this.txtUrl.Text = "http://localhost/html/SimpleHTMLDoc2.html";
+            // this.txtUrl.Text = "http://localhost/html/SimpleHTMLDoc2.html";
             
 
         }

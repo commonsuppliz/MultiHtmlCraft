@@ -84,6 +84,7 @@ namespace MultiHtmlCraft.Core
                 ["overflow"] = 148,
                 ["overflowX"] = 149,
                 ["overflowY"] = 150,
+                ["cursor"] = 151,
 
 
 
@@ -8733,6 +8734,7 @@ namespace MultiHtmlCraft.Core
                     case "order":
                         this.___flexOrder = styleValue;
                         return;
+              
                     case "align-byteContent":
                     case "aligncontent":
                         this.___alignContent = styleValue;

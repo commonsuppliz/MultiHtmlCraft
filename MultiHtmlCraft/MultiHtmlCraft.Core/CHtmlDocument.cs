@@ -10488,6 +10488,16 @@ namespace MultiHtmlCraft.Core
 
 
                                                                                                             }
+                                                                                                            if(___IsOnLoadWindowDocumentCompletedCalled == true)
+                                                                                                            {
+                                                                                                                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                                                                                                                {
+
+                                                                                                                    commonLog.LogEntry($"TODO: defer script {__absScriptUrl} has been downloaded and  IsOnLoadWindowDocumentCompletedCalled  is true, needs to execute now ");
+
+
+                                                                                                                }
+                                                                                                            }
                                                                                                             isDeferScriptDownloaded = true;
                                                                                                             
 

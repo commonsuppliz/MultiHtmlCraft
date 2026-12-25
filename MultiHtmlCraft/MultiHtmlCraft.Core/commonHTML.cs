@@ -12406,6 +12406,14 @@ namespace MultiHtmlCraft.Core
 
 
                     string[] rgbSP = _ColorValue.Split(',');
+                    if (rgbSP.Length < 3)
+                    {
+                        if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                        {
+                            commonLog.LogEntry("Incomplete RGB color value: {0} has only {1} components, expected at least 3", _ColorValue, rgbSP.Length);
+                        }
+                        return Color.Transparent;
+                    }
                     string stringSPFirst = rgbSP[0];
                     if (string.IsNullOrEmpty(stringSPFirst) == false && (IsCharWhiteSpaceLimited(stringSPFirst[0]) || IsCharWhiteSpaceLimited(stringSPFirst[stringSPFirst.Length - 1])))
                     {
@@ -12413,9 +12421,9 @@ namespace MultiHtmlCraft.Core
                     }
                     if (stringSPFirst[stringSPFirst.Length - 1] != '%')
                     {
-                        int iR;
-                        int iG;
-                        int iB;
+                        int iR = 0;
+                        int iG = 0;
+                        int iB = 0;
                         if (int.TryParse(rgbSP[0], out iR) == true)
                         {
                             if (iR > 255)
@@ -12497,19 +12505,19 @@ namespace MultiHtmlCraft.Core
                     else
                     {
 
-                        double dR;
+                        double dR = 0;
                         string strR = rgbSP[0].Replace("%", "");
                         double.TryParse(strR, out dR);
                         string strG = rgbSP[1].Replace("%", "");
-                        double dG;
+                        double dG = 0;
 
                         double.TryParse(strG, out dG);
-                        double dB;
+                        double dB = 0;
                         string strB = rgbSP[2].Replace("%", "");
                         double.TryParse(strB, out dB);
 
                         double dA = 255;
-                        if (rgbSP.Length > 2)
+                        if (rgbSP.Length > 3)
                         {
                             string strA = rgbSP[3].Replace("%", "");
                             double.TryParse(strA, out dA);

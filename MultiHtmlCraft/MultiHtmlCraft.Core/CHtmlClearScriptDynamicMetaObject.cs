@@ -3594,7 +3594,7 @@ namespace MultiHtmlCraft.Core
                                                 }
                                                 catch (Exception ex)
                                                 {
-                                                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("ZZZ createElement delegate exception: {0}", ex.Message); } catch { }
+                                                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("createElement delegate exception: {0}", ex.Message); } catch { }
                                                 }
                                                 return null;
                                             };
@@ -4232,7 +4232,7 @@ namespace MultiHtmlCraft.Core
                                 case "createRadialGradient":
                                     return new DynamicMetaObject(Expression.Constant((Func<object, object, object, object, object, object, object?>)proxyContext.createRadialGradient), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                             }
-                            // それ以外はInvokeで一元化
+                            
                             Func<object[], object> invoker = (object[] a) => proxyContext.Invoke(name, a);
                             return new DynamicMetaObject(Expression.Constant(invoker), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                         }

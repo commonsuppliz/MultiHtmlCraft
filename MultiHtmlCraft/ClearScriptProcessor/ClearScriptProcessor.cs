@@ -435,43 +435,60 @@ namespace ClearScriptProcessor
                 globalThis.__callTargetFunction = function(fn, args) {
                     if (!fn) return;
 
-                    var realArgs = (args && args.length === 1 && Array.isArray(args[0])) ? args[0] : args;
+                    var realArgs = args;
 
-                   
+                    // Safely check if args is array-like and extract first element if appropriate
+                    if (args && typeof args === 'object' && !Array.isArray(args) && typeof args.length === 'number') {
+                        // args is array-like but not a true array, treat as array
+                        if (args.length === 1 && Array.isArray(args[0])) {
+                            realArgs = args[0];
+                        } else if (args.length > 0) {
+                            // Convert array-like object to array
+                            realArgs = Array.prototype.slice.call(args);
+                        } else {
+                            realArgs = [];
+                        }
+                    } else if (!Array.isArray(realArgs)) {
+                        // If args is not array-like, wrap it in an array
+                        realArgs = [realArgs];
+                    }
+
+
                     try {
                         return Function.prototype.apply.call(fn, null, realArgs);
                     } catch (e1) {
-                        
-    if (realArgs.length === 0) {
-        try {
-            return fn(null);
-        } catch (e0) {
-         
-        }
-    }
 
-    if (fn && typeof fn.handleEvent === 'function') {
-        return fn.handleEvent.apply(fn, realArgs);
-    }
-                     
-                        if (fn && fn.handleEvent) {
-                            try {
-                                return Function.prototype.apply.call(fn.handleEvent, fn, realArgs);
-                            } catch (e2) {}
-                        }
+     var argsLength = Array.isArray(realArgs) ? realArgs.length : (realArgs && typeof realArgs.length === 'number') ? realArgs.length : 0;
+     if (argsLength === 0) {
+         try {
+             return fn(null);
+         } catch (e0) {
 
-                       
-                        if (typeof fn === 'object') {
-                            try {
-                                return fn(...realArgs);
-                            } catch (e3) {}
-                        }
+         }
+     }
 
-                        console.error('[Bridge] Failed to execute object:', fn, e1);
-                    }
-                };
-            }
-        ");
+     if (fn && typeof fn.handleEvent === 'function') {
+         return fn.handleEvent.apply(fn, realArgs);
+     }
+
+                         if (fn && fn.handleEvent) {
+                             try {
+                                 return Function.prototype.apply.call(fn.handleEvent, fn, realArgs);
+                             } catch (e2) {}
+                         }
+
+
+                         if (typeof fn === 'object') {
+                             try {
+                                 return fn(...(Array.isArray(realArgs) ? realArgs : [realArgs]));
+                             } catch (e3) {}
+                         }
+
+                         console.error('[Bridge] Failed to execute object:', fn, e1);
+                     }
+                 };
+             }
+         ");
                                 IsFunctionBridgeDefined = true;
                             }
                             var safeArgs = args ?? new object[0];

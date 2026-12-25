@@ -23,6 +23,7 @@ namespace MultiHtmlCraft.WinFormsControl
         private bool _isDisposed = false;
         private bool ___skipWebAuthorityCheck = false;
         private Graphics? _cachedGraphics;
+        private HttpClient? _httpClient;
 
         private const int GRAPHICS_CACHE_TIMEOUT_MS = 100;
         private DateTime _lastGraphicsCreated = DateTime.MinValue;
@@ -126,15 +127,15 @@ namespace MultiHtmlCraft.WinFormsControl
 
             if (___multiversalWindow.hasHttpClient == false)
             {
-                HttpClient ___httpClient = new HttpClient(httpclientHandler);
-                
-
-                commonHTML.setHttpClientDefalutRequestHeaders(___httpClient);
+                _httpClient = new HttpClient(httpclientHandler);
 
 
+                commonHTML.setHttpClientDefalutRequestHeaders(_httpClient);
 
-                ___httpClient.Timeout = TimeSpan.FromMilliseconds(30000);
-                MultiHtmlCraft.Core.CHtmlMultiversalWindow.setHttpClient(___httpClient);
+
+
+                _httpClient.Timeout = TimeSpan.FromMilliseconds(30000);
+                MultiHtmlCraft.Core.CHtmlMultiversalWindow.setHttpClient(_httpClient);
             }
             this.___multiversalWindow.___URL_Request_Current = URL;
 #if DEBUG
@@ -1184,6 +1185,12 @@ namespace MultiHtmlCraft.WinFormsControl
                 if (components != null)
                 {
                     components.Dispose();
+                }
+                if (_httpClient != null)
+                {
+                    _httpClient.Dispose();
+                    _httpClient = null;
+                    MultiHtmlCraft.Core.CHtmlMultiversalWindow.setHttpClient(null);
                 }
             }
             if (disposing && (components != null))

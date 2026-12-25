@@ -1,4 +1,4 @@
-using System;
+Ôªøusing System;
 using System.Drawing;
 using System.Reflection;
 using System.Collections;
@@ -171,6 +171,109 @@ namespace MultiHtmlCraft.Core
 
             return true;
 
+        }
+        /// <summary>
+        /// Indexer for dynamic property access from JavaScript
+        /// Supports both numeric and string-based index access for ClearScript interop
+        /// </summary>
+        public object this[object key]
+        {
+            get
+            {
+                if (key == null)
+                {
+                    return null;
+                }
+
+                // Handle numeric indices
+                if (key is int intKey)
+                {
+                    // For numeric index access, only support index 0 returning this
+                    if (intKey == 0)
+                    {
+                        return this;
+                    }
+                    return null;
+                }
+
+                // Handle string keys
+                if (key is string stringKey && !string.IsNullOrEmpty(stringKey))
+                {
+                    // Map common property names
+                    switch (stringKey.ToLowerInvariant())
+                    {
+                        case "type":
+                            return this.type;
+                        case "keycode":
+                            return this.keyCode;
+                        case "altkey":
+                            return this.altKey;
+                        case "shiftkey":
+                            return this.shiftKey;
+                        case "ctrlkey":
+                            return this.ctrlKey;
+                        case "button":
+                            return this.button;
+                        case "clientx":
+                            return this.clientX;
+                        case "clienty":
+                            return this.clientY;
+                        case "keychar":
+                            return this.keyChar;
+                        case "which":
+                            return this.which;
+                        case "key":
+                            return this.key;
+                        default:
+                            return null;
+                    }
+                }
+
+                return null;
+            }
+            set
+            {
+                if (key == null || !(key is string stringKey) || string.IsNullOrEmpty(stringKey))
+                {
+                    return;
+                }
+
+                // Map common property names for setting
+                switch (stringKey.ToLowerInvariant())
+                {
+                    case "type":
+                        this.type = value as string;
+                        break;
+                    case "keycode":
+                        if (value is int intVal)
+                            this.keyCode = intVal;
+                        break;
+                    case "altkey":
+                        if (value is bool boolVal)
+                            this.altKey = boolVal;
+                        break;
+                    case "shiftkey":
+                        if (value is bool boolVal2)
+                            this.shiftKey = boolVal2;
+                        break;
+                    case "ctrlkey":
+                        if (value is bool boolVal3)
+                            this.ctrlKey = boolVal3;
+                        break;
+                    case "button":
+                        if (value is int intVal2)
+                            this.button = intVal2;
+                        break;
+                    case "clientx":
+                        if (value is int intVal3)
+                            this.clientX = intVal3;
+                        break;
+                    case "clienty":
+                        if (value is int intVal4)
+                            this.clientY = intVal4;
+                        break;
+                }
+            }
         }
         private bool _altKey = false;
 
@@ -808,7 +911,7 @@ namespace MultiHtmlCraft.Core
         {
             return this.ToString();
         }
-        #region IPropertBox ÉÅÉìÉo
+        #region IPropertBox „É°„É≥„Éê
 
         public void ___setPropertyByName(string ___name, object val)
         {
@@ -1557,3 +1660,4 @@ namespace MultiHtmlCraft.Core
 	
 	}
 }
+
