@@ -121,6 +121,11 @@ namespace MultiHtmlCraft.Core
         {
             get
             {
+                if(commonLog.LoggingEnabled && commonLog.LogLevel >7)
+                { 
+                    commonLog.LogEntry($"{this} lengthComputable returns {___lengthComputable}");
+
+                }
                 return ___lengthComputable;
             }
         }
@@ -165,6 +170,10 @@ namespace MultiHtmlCraft.Core
         {
             get
             {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+                {
+                    commonLog.LogEntry($"{this} loaded return : {___loaded}");
+                }
                 return ___loaded;
             }
 
@@ -174,6 +183,10 @@ namespace MultiHtmlCraft.Core
         {
             get
             {
+                if(commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+                {
+                    commonLog.LogEntry($"{this} total return : {___total}");
+                }
                 return ___total;
             }
         }
