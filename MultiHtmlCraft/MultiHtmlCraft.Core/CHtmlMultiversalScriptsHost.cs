@@ -83,8 +83,8 @@ namespace MultiHtmlCraft.Core
                             v8Scope.AddHostType("HTMLBodyElement", typeof(CHtmlElement));
                             v8Scope.AddHostType("HTMLIFrameElement", typeof(CHtmlElement));
                             v8Scope.AddHostType("AudioContext", typeof(CHtmlAudioContext));
-                            v8Scope.AddHostType("XMLHttpRequest", typeof(CHtmlXMLHttpRequest));
-                            v8Scope.AddHostType("DOMParser", typeof(CHtmlDOMParser));
+                            //v8Scope.AddHostType("XMLHttpRequest", typeof(CHtmlXMLHttpRequest)); // Comment out in order to call CHtmlMultiversalWindow.___createObject()
+                            //v8Scope.AddHostType("DOMParser", typeof(CHtmlDOMParser));v   // Comment out in order to call CHtmlMultiversalWindow.___createObject()
                             v8Scope.AddHostType("Response", typeof(CHtmlFetchResponse));
                             v8Scope.AddHostType("WebSocket", typeof(CHtmlWebSocket));
                             v8Scope.AddHostType("HTMLVideoElement", typeof(CHtmlVideoElement));

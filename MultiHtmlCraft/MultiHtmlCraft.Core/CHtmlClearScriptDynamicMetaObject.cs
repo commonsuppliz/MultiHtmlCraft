@@ -1005,13 +1005,14 @@ namespace MultiHtmlCraft.Core
             {
                 switch (this.Value)
                 {
+
                     case CHtmlAudioContext audioContext:
                         {
                             var props = CHtmlAudioContext.CHtmlAudioContextProperties.Keys ?? Enumerable.Empty<string>();
                             var methods = CHtmlAudioContext.CHtmlAudioContextMethods.Keys ?? Enumerable.Empty<string>();
                             return props.Concat(methods);
                         }
-                    case CHtmlWindowEvent evt:
+                    case CHtmlWindowEvent winEvent:
                         {
 
                             var props = CHtmlWindowEvent.CHtmlWindowEventProperties.Keys ?? Enumerable.Empty<string>();
@@ -1111,6 +1112,7 @@ namespace MultiHtmlCraft.Core
                             return props.Concat(methods);
 
                         }
+
                     case CHtmlNativeArray nativeArray:
                         {
                             var props = CHtmlNativeArray.CHtmlNativeArrayProperties?.Keys ?? Enumerable.Empty<string>();
@@ -1250,8 +1252,7 @@ namespace MultiHtmlCraft.Core
                         {
                             var self = window;
 
-                            if (binder.Name == "Image" || binder.Name == "Audio" || binder.Name == "Video" ||
-                                binder.Name == "XMLHttpRequest" || binder.Name == "DOMParser" || binder.Name == "MessageChannel" || binder.Name == "MessagePort" || binder.Name == "MessageEvent" || binder.Name == "Message" || binder.Name == "Blob" || binder.Name == "FileReader")
+                            if (CHtmlMultiversalWindow.CHtmlMultisalWindowCreateObjectNameList.ContainsKey(binder.Name))
                             {
 
                                 Func<object, object, object> factoryCtor = (arg1, arg2) =>
@@ -1266,7 +1267,7 @@ namespace MultiHtmlCraft.Core
                                 );
                             }
 
-                            // 既存のメンバ（document, console, location等）の解決
+                           
                             if (binder.Name == "document")
                             {
                                 return new DynamicMetaObject(
@@ -1417,18 +1418,36 @@ namespace MultiHtmlCraft.Core
                                     break;
                                 case "addEventListener":
                                     {
-                                        Func<object, object, object> addEventListenerDel = (eventArg, handlerArg) =>
+                                        Func<object[], object?> addEventListenerDel = (args) =>
                                         {
                                             try
                                             {
-                                                var eventName = UnwrapValue(eventArg)?.ToString() ?? string.Empty;
-                                                var handler = UnwrapValue(handlerArg);
-                                                self.addEventListener(eventName, handler);
+                                                if (args is null || args.Length < 2)
+                                                {
+                                                    throw new ArgumentException("addEventListener requires at least 2 arguments.");
+                                                }
+
+                                                var eventName = UnwrapValue(args[0])?.ToString() ?? string.Empty;
+                                                var handler = UnwrapValue(args[1]);
+                                                var options = args.Length >= 3 ? UnwrapValue(args[2]) : null;
+
+                                                self.addEventListener(eventName, handler, options);
                                             }
-                                            catch { }
-                                            return null!;
+                                            catch (Exception ex)
+                                            {
+                                                
+                                                System.Diagnostics.Debug.WriteLine($"addEventListener error: {ex}");
+                                                throw;
+                                            }
+
+                                            return null;
                                         };
-                                        return new DynamicMetaObject(Expression.Constant(addEventListenerDel), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+
+                                        var restrictions = BindingRestrictions.GetTypeRestriction(
+                                            this.Expression,
+                                            this.Value?.GetType() ?? this.LimitType);
+
+                                        return new DynamicMetaObject(Expression.Constant(addEventListenerDel), restrictions);
                                     }
                                     break;
                                 case "removeEventListener":
@@ -4166,8 +4185,15 @@ namespace MultiHtmlCraft.Core
                                     var dynKey = self.key;
                                     return new DynamicMetaObject(Expression.Constant(dynKey, typeof(string)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
 
-
-
+                                case "lengthComputable":
+                                    var dynlengthComputable = self.lengthComputable;
+                                    return new DynamicMetaObject(Expression.Constant(dynlengthComputable, typeof(bool)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                case "percentage":
+                                    var dynPercentage = self.percentage;
+                                    return new DynamicMetaObject(Expression.Constant(dynPercentage, typeof(double)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
+                                case "loaded":
+                                    var dynLoaded = self.percentage;
+                                    return new DynamicMetaObject(Expression.Constant(dynLoaded, typeof(double)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
                             }
                         }
                         break;

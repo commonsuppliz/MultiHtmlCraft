@@ -476,15 +476,8 @@ public int ELEMENT_NODE
             throw new NotImplementedException();
         }
 
-        void ICHtmlEventTarget.AddEventListener(string type, Action<ICHtmlEvent> listener, bool useCapture)
-        {
-            throw new NotImplementedException();
-        }
 
-        void ICHtmlEventTarget.RemoveEventListener(string type, Action<ICHtmlEvent> listener, bool useCapture)
-        {
-            throw new NotImplementedException();
-        }
+
         #endregion
     }
 }

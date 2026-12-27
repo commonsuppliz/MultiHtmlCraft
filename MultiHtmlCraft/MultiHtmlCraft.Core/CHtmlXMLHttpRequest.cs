@@ -2,9 +2,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Dynamic;
 using System.Diagnostics;
+using System.Dynamic;
 using System.IO;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Net;
 using System.Net.Http;
@@ -48,6 +49,7 @@ namespace MultiHtmlCraft.Core
         { "getAllResponseHeaders", 1 },
         { "getResponseHeader", 1 },
         { "addEventListener", 1 },
+        { "removeEventListener", 1 },
         { "dispatchEvent", 1 }
     };
         }
@@ -283,14 +285,26 @@ namespace MultiHtmlCraft.Core
         {
             return String.Empty;
         }
-        public void addEventListener(object ___nameObj, object ___objFunction, object ___objParam)
+        /*
+        public void addEventListener(params object[] args)
+        {
+            if (args == null)
+                return;
+            if (args.Length == 2)
+            {
+                this.___addEventListener_inner(args[0], args[1], null);
+            }
+            else
+            {
+                this.___addEventListener_inner(args[0], args[1], args[2]);
+            }
+        }
+        */
+        public void addEventListener(object ___nameObj, object ___objFunction, object? ___objParam = null)
         {
             this.___addEventListener_inner(___nameObj, ___objFunction, ___objParam);
         }
-        public void addEventListener(object ___nameObj, object ___objFunction)
-        {
-            this.___addEventListener_inner(___nameObj, ___objFunction, null);
-        }
+
 
         public void removeEventListener(string ___otype,object ___olistener,object ___ouseCapture)
         {
@@ -367,7 +381,7 @@ namespace MultiHtmlCraft.Core
             }
             return false;
         }
-        private void ___addEventListener_inner(object ___nameObj, object ___objFunction, object ___objParam)
+        private void ___addEventListener_inner(object ___nameObj, object ___objFunction, object? ___objParam = null)
         {
             if (commonLog.LoggingEnabled &&commonLog.LogLevel >= 10)
             {
@@ -397,9 +411,20 @@ namespace MultiHtmlCraft.Core
                     case "Readystatechange":
                         this.onreadystatechange = ___objFunction;
                         return;
+                    case "onloadstart":
+                        this.onloadstart = ___objFunction;
+                        return;
+
                     case "onloadend":
+                    case "loadend":
                         this.onloadend = ___objFunction;
                         return;
+
+                        /*
+                    case "abort":
+                        this.abort = ___objFunction;
+                        return;
+                        */
                     default:
                         if (commonLog.LoggingEnabled &&commonLog.LogLevel >= 10)
                         {
@@ -490,7 +515,7 @@ namespace MultiHtmlCraft.Core
         {
             if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
             {
-                commonLog.LogEntry($"{this} entering send({string.Join(", ", sendDataArgs ?? new object[0])})");
+                commonLog.LogEntry($"{this} entering send({string.Join(", ", sendDataArgs ?? new object[0])}) URL:{this.___url} baseThreadUrl:{this.___baseThreadURL}");
             }
             if(___httpClient==null) {
                 var handler = new HttpClientHandler
@@ -633,10 +658,14 @@ namespace MultiHtmlCraft.Core
             }
             return;
         }
-
+        private object? ___abortFunction;
         public void abort()
         {
-         
+            if(commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+            {
+                commonLog.LogEntry($"TODO : {this}.abort() is enter");
+            }
+            return;
         }
 
         /**
@@ -1147,9 +1176,34 @@ namespace MultiHtmlCraft.Core
 
                 case "addEventListener":
                     {
-                        Action<object, object, object> addEventListener =
+
+                        /*
+                        Action<object, object, object?> addEventListener =
                             (eventName, handler, options) =>
                                 this.addEventListener(eventName, handler, options);
+
+                        return addEventListener;
+                        */
+                        /*
+                        Action<object, object> addEventListener =
+            (eventName, handler) =>
+                this.addEventListener(eventName, handler, null);
+
+                        return addEventListener;
+                        */
+                        Action<object, object> addEventListener = (eventName, handler) =>
+                        {
+                            System.Diagnostics.Debug.WriteLine($"[XHR] addEventListener called: {eventName}, handler={handler?.GetType().FullName}");
+                            try
+                            {
+                                this.addEventListener(eventName, handler, null);
+                            }
+                            catch (Exception ex)
+                            {
+                                System.Diagnostics.Debug.WriteLine($"[XHR] addEventListener threw: {ex}");
+                                throw;
+                            }
+                        };
 
                         return addEventListener;
                     }

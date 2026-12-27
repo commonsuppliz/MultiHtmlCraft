@@ -113,6 +113,7 @@ namespace MultiHtmlCraft.Interfaces
         Range,
         RangeError,
         Promise,
+        ProgressEvent,
         Plugin,
         PluginArray,
         MimeTypeArray,
@@ -121,7 +122,7 @@ namespace MultiHtmlCraft.Interfaces
         PerformanceEntry,
         PerformanceNavigation,
         PerformanceTiming,
-        ProgressEvent,
+
         Path2D,
         Clipboard,
         CDATASection,

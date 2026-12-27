@@ -1176,7 +1176,7 @@ namespace ClearScriptProcessor
             this[className] = ctor; 
         }
 
-        // _classNames の長さを安全に取得
+        
         var len = 0;
         try {
             if (_classNames && typeof _classNames.Length === 'number') len = _classNames.Length;

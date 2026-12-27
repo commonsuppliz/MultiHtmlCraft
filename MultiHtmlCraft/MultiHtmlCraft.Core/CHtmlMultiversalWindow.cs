@@ -48,7 +48,7 @@ namespace MultiHtmlCraft.Core
         internal static readonly Dictionary<string, int> CHtmlMultiversalWindowProperties = InitializeCHtmlMultiversalWindowProperties();
         internal static readonly Dictionary<string, int> CHtmlMultiversalWindowMethods = InitializeCHtmlMultiversalWindowMethods();
 
-        internal static readonly Dictionary<string, int> CHtmlMultiversalWindow___createObjectCallableObjectClassNames = InitializeCHtmlMultiversalWindow___createObjectCallableObjectClassNames();
+        internal static readonly Dictionary<string, int> CHtmlMultisalWindowCreateObjectNameList = InitializeCHtmlMultiversalWindow___createObjectCallableObjectClassNames();
 
         private static Dictionary<string, int> InitializeCHtmlMultiversalWindowProperties()
         {
@@ -8657,7 +8657,7 @@ if (cHtmlMultiversalControl != null)
             switch(sender)
             {
                 case CHtmlXMLHttpRequest _xhr:
-                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
                     {
                         commonLog.LogEntry("CHtmlXMLHttpRequest OnInstanceCreated...");
                     }

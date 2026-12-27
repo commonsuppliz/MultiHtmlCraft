@@ -17,8 +17,7 @@ namespace MultiHtmlCraft.Interfaces
         bool dispatchEvent(ICHtmlEvent @event);
 
         
-        void AddEventListener(string type, Action<ICHtmlEvent> listener, bool useCapture = false);
-        void RemoveEventListener(string type, Action<ICHtmlEvent> listener, bool useCapture = false);
+
 
 
 

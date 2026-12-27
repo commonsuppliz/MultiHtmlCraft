@@ -2,10 +2,11 @@
 using System.Drawing;
 using System.Reflection;
 using System.Collections;
-
+using Microsoft.ClearScript;
 using System.Runtime.InteropServices;
 using MultiHtmlCraft.Interfaces;
 using System.Collections.Generic;
+using System.Dynamic;
 namespace MultiHtmlCraft.Core
 {
     /// <summary>
@@ -13,7 +14,7 @@ namespace MultiHtmlCraft.Core
     /// </summary>
     [ComVisible(true)]
     
-    public class CHtmlWindowEvent : CHtmlNode, ICommonObjectInterface
+    public class CHtmlWindowEvent : CHtmlNode, ICommonObjectInterface, IDynamicMetaObjectProvider, IProgressEvent
     {
         public static Dictionary<string, int> CHtmlWindowEventProperties = createHtmlWindowEventPropertiesList();
         public static Dictionary<string, int> CHtmlWindowEventMethods = createHtmlWindowEventMethodsList();
@@ -51,6 +52,9 @@ namespace MultiHtmlCraft.Core
             list["eventPhase"] = 0;
             list["which"] = 0;
             list["key"] = 0;
+            list["lengthComputable"] = 0;
+            list["percentage"] = 0;
+            list["loaded"] = 0;
 
             return list;
         }
@@ -112,7 +116,23 @@ namespace MultiHtmlCraft.Core
             }
             set { this.___originWeakReference = new WeakReference(value, false); }
         }
-
+        internal bool ___lengthComputable = true;
+        public bool lengthComputable
+        {
+            get
+            {
+                return ___lengthComputable;
+            }
+        }
+        internal double ___percentage = 0;
+        
+        public double percentage
+        {
+            get
+            {
+                return ___percentage;
+            }
+        }
 
 
         internal bool ___IsPreventDefaultCalled = false;
@@ -138,6 +158,24 @@ namespace MultiHtmlCraft.Core
             this._offsetY = (int)e.Y;
 
 
+        }
+        internal double ___loaded = 0;
+
+        public double loaded
+        {
+            get
+            {
+                return ___loaded;
+            }
+
+        }
+        internal double ___total = 0;
+        public double total
+        {
+            get
+            {
+                return ___total;
+            }
         }
         public void ___initKeyboardEventArgs(CHtmlMultiversalKeyboardEventArgsSpec e)
         {
