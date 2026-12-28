@@ -10488,7 +10488,7 @@ namespace MultiHtmlCraft.Core
 
 
                                                                                                             }
-                                                                                                            if(___IsOnLoadWindowDocumentCompletedCalled == true)
+                                                                                                            if (___IsOnLoadWindowDocumentCompletedCalled == true)
                                                                                                             {
                                                                                                                 if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
                                                                                                                 {
@@ -10497,27 +10497,39 @@ namespace MultiHtmlCraft.Core
 
 
                                                                                                                 }
+                                                                                                                IMultiversalScriptProcessor ___processor = this.___getMultiversalWindow().___multiversalScriptsHost.GetMultiversalScriptProcessor("text/javascript");
+                                                                                                                if (___processor != null)
+                                                                                                                {
+                                                                                                                    if (!string.IsNullOrEmpty(deferScript.source.ToString()))
+                                                                                                                    {
+                                                                                                                        ___processor.execute(deferScript.source.ToString());
+
+                                                                                                                    }
+                                                                                                                    deferScript.IsCompiled = true;
+                                                                                                                }
+                                                                                                                isDeferScriptDownloaded = true;
+
+
                                                                                                             }
-                                                                                                            isDeferScriptDownloaded = true;
-                                                                                                            
-
                                                                                                         }
-                                                                                                    }
-                                                                                                    else if (isDeferScriptDownloaded == false)
-                                                                                                    {
-                                                                                                        if (!this.___EnqueuedScriptList.TryGetValue(__absScriptUrl, out var __deferScript))
+                                                                                                        else if (isDeferScriptDownloaded == false)
                                                                                                         {
-                                                                                                            var ex = t.Exception;
-                                                                                                        }
-                                                                                                        if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
-                                                                                                        {
+                                                                                                            if (!this.___EnqueuedScriptList.TryGetValue(__absScriptUrl, out var __deferScript))
+                                                                                                            {
+                                                                                                                var ex = t.Exception;
+                                                                                                            }
+                                                                                                            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 5)
+                                                                                                            {
 
-                                                                                                            commonLog.LogEntry("defer script {0} has not been downloaded", __absScriptUrl);
+                                                                                                                commonLog.LogEntry("defer script {0} has not been downloaded", __absScriptUrl);
+                                                                                                            }
                                                                                                         }
+
+
                                                                                                     }
-
- 
                                                                                                 });
+                                                                                                    
+                                                                                                   
 
                                                                                             
 

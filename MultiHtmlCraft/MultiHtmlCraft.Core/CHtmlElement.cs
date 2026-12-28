@@ -15397,6 +15397,7 @@ namespace MultiHtmlCraft.Core
                         return null;
                     case "width":
                     case "Width":
+                    
                         switch (this.___elementTagType)
                         {
                             case CHtmlElementType.CANVAS:
@@ -15433,6 +15434,7 @@ namespace MultiHtmlCraft.Core
                         }
                     case "height":
                     case "Height":
+                    case "natualHeight":
                         switch (this.___elementTagType)
                         {
                             case CHtmlElementType.CANVAS:

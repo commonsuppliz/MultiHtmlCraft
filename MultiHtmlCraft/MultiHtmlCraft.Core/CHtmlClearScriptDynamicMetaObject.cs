@@ -1601,6 +1601,17 @@ namespace MultiHtmlCraft.Core
                             var self = cssDeclaration;
                             switch(binder.Name)
                             {
+                                case "getPropertyValue":
+                                    Func<object, object> getPropertyValueDel = (arg) =>
+                                    {
+                                        try
+                                        {
+                                            var n = (UnwrapValue(arg) ?? arg)?.ToString() ?? string.Empty;
+                                            return self.getPropertyValue(n) ?? string.Empty;
+                                        }
+                                        catch { return string.Empty; }
+                                    };
+                                    return new DynamicMetaObject(Expression.Constant(getPropertyValueDel, typeof(Func<object, object>)), BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType));
 
                             }
                         }
@@ -4221,7 +4232,7 @@ namespace MultiHtmlCraft.Core
                         break;
                     case CHtmlClearScriptCanvasContextHostProxy proxyContext:
                         {
-                            // 主要APIは直接デリゲート返却
+                            
                             var name = binder.Name;
                             switch (name)
                             {

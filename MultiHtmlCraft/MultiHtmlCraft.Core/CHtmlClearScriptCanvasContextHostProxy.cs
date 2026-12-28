@@ -1,4 +1,5 @@
 using Microsoft.ClearScript;
+using NiL.JS.Statements;
 using System;
 using System.Diagnostics;
 using System.Linq;
@@ -1241,7 +1242,24 @@ namespace MultiHtmlCraft.Core
             }
         }
         [ScriptMember]
-
+        public void drawImage(object image, double sx, double sy, double sWidth, double sHeight, double dx, double dy, double dWidth, double dHeight)
+        { 
+            if(commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+            {
+                commonLog.LogEntry($"Proxy.drawImage(image, {sx}, {sy}, {sWidth}, {sHeight}, {dx}, {dy}, {dWidth}, {dHeight}) called");
+            }
+            try
+            {
+                var img = Unwrap(image) ?? image;
+                _canvas.drawImage(img, sx, sy, sWidth, sHeight, dx, dy, dWidth, dHeight);
+            }
+            catch (Exception ex)
+            {
+                try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.drawImage(object image, double sx, double sy, double sWidth, double  sHeight, double dx, double dy, double dWidth, double dHeight) exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
+            }
+      
+        }
+            [ScriptMember]
         public void drawImage(object image, double dx, double dy, double dw, double dh)
         {
             try
