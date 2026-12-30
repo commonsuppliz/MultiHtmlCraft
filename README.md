@@ -1,6 +1,7 @@
 # MultiHtmlCraft
-A lightweight, cross-platform HTML, CSS, and JavaScript engine written in C# (.NET 10 or later).  
-It shares a single core engine capable of running in **Headless Mode** (HTML parsing, DOM construction, and JavaScript execution without a display surface) as well as **GUI Rendered Mode** hosted inside **WinForms** control for Windows OS and **Avalonia UI** control for Windows, Linux , MacOS.
+A lightweight, cross-platform HTML, CSS in C# (.NET 10 or later).  
+
+It shares a single core engine capable of running in **Headless Mode** (HTML parsing, DOM construction, and JavaScript (ClearScript V8 Script Engine, NiL.Js) execution without a display surface) as well as **GUI Rendered Mode** hosted inside **WinForms** control for Windows OS and **Avalonia UI** control for Windows, Linux , MacOS with javascipt  and etc.
 
  
 <p align="center">

@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview",
-      "RelativeMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
       "RelativeMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview",
+      "RelativeMoniker": "D:0:0:{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|\u30BD\u30EA\u30E5\u30FC\u30B7\u30E7\u30F3\u9805\u76EE{46EB2EB3-21B5-4D9D-B352-603C488F48DD}|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview"
     },
     {
       "AbsoluteMoniker": "D:0:0:{683E233C-A34C-A6D0-1FC6-BEBC9BBF83F5}|MultiHtmlCraft_AvaloniaControl_Form_Test\\MultiHtmlCraft.AvaloniaControl_Form_Test.csproj|c:\\users\\user\\source\\repos\\multihtmlcraft\\multihtmlcraft_avaloniacontrol_form_test\\views\\mainwindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -97,7 +97,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 1872,
-          "SelectedChildIndex": 10,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Document",
@@ -173,13 +173,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "README.md",
               "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md",
               "RelativeDocumentMoniker": "README.md",
               "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md",
               "RelativeToolTip": "README.md",
-              "ViewState": "AgIAACkAAAAAAAAAAAAAADAAAAB0AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAACEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
               "WhenOpened": "2026-08-08T20:26:57.953Z",
               "EditorCaption": "",
@@ -187,7 +187,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "README.md [\u30D7\u30EC\u30D3\u30E5\u30FC]",
               "DocumentMoniker": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md",
               "RelativeDocumentMoniker": "README.md",
@@ -414,7 +414,15 @@
           "Children": [
             {
               "$type": "Bookmark",
+              "Name": "ST:0:0:{4a9b7e51-aa16-11d0-a8c5-00a0c921a4d2}"
+            },
+            {
+              "$type": "Bookmark",
               "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{605322a2-17ae-43f4-b60f-766556e46c87}"
             }
           ]
         },
