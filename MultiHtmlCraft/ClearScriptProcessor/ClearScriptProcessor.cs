@@ -294,6 +294,13 @@ namespace ClearScriptProcessor
                         commonLog.LogEntry("V8ObjectImpl Invoke inner: " + (tie.InnerException?.Message ?? tie.Message));
                     }
                     return null;
+                }catch(Exception ex)
+                {
+                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 10)
+                    {
+                        commonLog.LogEntry("V8ObjectImpl Invoke inner: " + (ex.InnerException?.Message ?? ex.Message));
+                    }
+                    return null;
                 }
 
             }
@@ -330,8 +337,7 @@ namespace ClearScriptProcessor
                     }
                     catch (TargetParameterCountException)
                     {
-                        // CLR delegate を V8 が ScriptObject としてラップした場合、
-                        // Func<object[], ...> は引数配列1個を要求する
+             
                         try
                         {
                             object[] actualArgs = args ?? Array.Empty<object>();

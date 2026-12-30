@@ -1021,7 +1021,7 @@ namespace MultiHtmlCraft.Core
                 case "load":
                     return new Action(this.load);
                 case "stop":
-                    return new Action(this.stop);
+                    return new Func<Task>(this.stop);
                 case "addTextTrack":
                     return new Func<object, object, object, CHtmlMediaElement>(this.addTextTrack);
                 default:

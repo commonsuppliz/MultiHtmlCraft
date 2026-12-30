@@ -136,10 +136,10 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 //  txt.Text = "http://localhost/html/HTMLVideoElementTest1.html"; // HTML Video Element Test 1 Basic ok
                 // txt.Text = "http://localhost/canvas/phaser/Gamedev-Phaser-Content-Kit-gh-pages/demos/lesson16.html"; // Phaser Game Text Test 1
 
-                //txt.Text = "http://localhost/canvas/phaser/phaser-games-collection-master/games-master/learn3/index.html"; //Phase Game Collection Test 1
+                // txt.Text = "http://localhost/canvas/phaser/phaser-games-collection-master/games-master/learn3/index.html"; //Phase Game Collection Test 1
                 //
                 //
-                txt.Text = "http://localhost/canvas/phaser/phaser-4-planet-defense-main/index.html";
+                // txt.Text = "http://localhost/canvas/phaser/phaser-4-planet-defense-main/index.html";
                 //txt.Text = "http://localhost/jstest/VideoElementPrototypeCheck.html"; // Video Element Prototype Check Test 1
                 // txt.Text = "http://localhost/jstest/VideoElementPrototypeCheck3.html";
                 //txt.Text = "http://localhost/canvas/GetComputedStyleTest1.html"; // GetComputedStyle Test 1
@@ -180,7 +180,7 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 // txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini5.html"; // Xevious Test From Gemini Test 4 Fuurefix suggested by Gemini, Not OK, Ground is Not Plr
                 // txt.Text = "http://localhost/canvas/Xevius_Only_GroundDrawingNaskaTest4.html"; // Xevious Only Drawing Background 2
                 ///
-                //txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini5.html"; // Camvas Translate and Scale Test 1
+                txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini5.html"; // Camvas Translate and Scale Test 1
 
 
                 //txt.Text = "http://localhost/jstest/XMLHttpResponseXMLTest1.html";// 
@@ -192,8 +192,9 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 //txt.Text = "http://localhost/jstest/PhaserJSFunctionTest1.html"; // Phaser 421 Test
                 //txt.Text = "http://localhost/canvas/CanvasShadowTest1.html";// Canvas.shadow Test
                 //txt.Text = "http://localhost/jstest/XMLHttprequestEventTest1.html"; //XHR ProgressEvent Text  1
-                txt.Text = "http://localhost/canvas/CanvasDrawImagewith9params.html";// DrawImage with 9 params
+                //txt.Text = "http://localhost/canvas/CanvasDrawImagewith9params.html";// DrawImage with 9 params
                 //txt.Text = "http://localhost/jstest/ZZZ.html"; // ZZZ Test OK
+                //txt.Text = "http://localhost/jstest/MediaElementAuidoTest1.html"; // MediaElement Start Stop Test1
 
             }
 

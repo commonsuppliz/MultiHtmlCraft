@@ -2074,6 +2074,16 @@ namespace MultiHtmlCraft.Core
                                         );
                                     }
                                     break;
+                                case "stop":
+                                    {
+                                        Func<Task> mediaStopDelegate = self.stop;
+
+                                        return new DynamicMetaObject(
+                                            Expression.Constant(mediaStopDelegate, typeof(Func<Task>)),
+                                            BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
+                                        );
+                                    }
+                                    break;
                                 case "pause":
                                     {
                                         Action pauseDel = () =>

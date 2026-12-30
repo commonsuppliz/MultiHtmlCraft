@@ -179,7 +179,7 @@
               "RelativeDocumentMoniker": "README.md",
               "ToolTip": "C:\\Users\\USER\\source\\repos\\MultiHtmlCraft\\README.md",
               "RelativeToolTip": "README.md",
-              "ViewState": "AgIAACkAAAAAAAAAAAAAADAAAAB0AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
               "WhenOpened": "2026-08-08T20:26:57.953Z",
               "EditorCaption": "",
@@ -414,7 +414,15 @@
           "Children": [
             {
               "$type": "Bookmark",
+              "Name": "ST:0:0:{4a9b7e51-aa16-11d0-a8c5-00a0c921a4d2}"
+            },
+            {
+              "$type": "Bookmark",
               "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{605322a2-17ae-43f4-b60f-766556e46c87}"
             }
           ]
         },

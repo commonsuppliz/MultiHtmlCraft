@@ -1,3 +1,8 @@
+# MultiHtmlCraft
+A lightweight, cross-platform HTML, CSS, and JavaScript rendering engine written in C# (.NET).  
+It shares a single core engine capable of running in **Headless Mode** (HTML parsing, DOM construction, and JavaScript execution without a display surface) as well as **GUI Rendered Mode** hosted inside **WinForms** and **Avalonia UI** controls.
+
+
 <p align="center">
    <img src="MultiHtmlCraftologo6.png" alt="MultiHtmlCraftProject Logo" width="300" height="300" />
 </p>

@@ -26,6 +26,7 @@ namespace MultiHtmlCraft.Core
         internal string ___mediaLocalCacheDataPatth = null;
         internal byte[]? ___audioBytes = null;
         internal byte[]? ___videoBytes = null;
+        internal int? ___managedBossHandle;
 
 
         internal static Type WindowsIntegrationElementHostType = null;
@@ -981,8 +982,8 @@ namespace MultiHtmlCraft.Core
         private static bool ___mediaElementAquiredLock = false;
         public async Task play()
         {
-            Monitor.TryEnter(___mediaElementLock, 10000, ref ___mediaElementAquiredLock);
-
+          
+            /*
             if (!___mediaElementAquiredLock)
             {
                 if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
@@ -992,6 +993,7 @@ namespace MultiHtmlCraft.Core
                 
                 return;
             }
+            */
 
             if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
             {
@@ -1097,7 +1099,7 @@ namespace MultiHtmlCraft.Core
                 }
             }
        
-            Monitor.Exit(___mediaElementLock);
+          
             if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
             {
                 commonLog.LogEntry($"{this}.play() completed. src: {this.src} currentSrc: {this.currentSrc}");
@@ -1121,30 +1123,123 @@ namespace MultiHtmlCraft.Core
 
         // クリーンアップ処理
 
-        public new void stop()
+        public async Task stop()
         {
-            if (this.___ismediaWPFElementObjecttLive() == true)
+            /*
+            Monitor.TryEnter(___mediaElementLock, 10000, ref ___mediaElementAquiredLock);
+          
+
+            if (!___mediaElementAquiredLock)
             {
-                try
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
                 {
-                    if (___wpfStopFunction == null)
-                    {
-                        ___wpfStopFunction = (___wpfVoidDelegate)Delegate.CreateDelegate(typeof(___wpfVoidDelegate), this.___mediaWPFElementObject, this.___mediaWPFElementObject.GetType().GetMethod("Stop"));
-                    }
-                    /*
-                    this.___mediaWPFElementObject.GetType().InvokeMember("Stop", System.Reflection.BindingFlags.InvokeMethod | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public, null, this.___mediaWPFElementObject, null);
-                    */
-                    ___wpfStopFunction.Invoke();
-
+                    commonLog.LogEntry($"{this}.stop() called. but play is currently executing");
                 }
-                catch (Exception ex)
+
+                return;
+            }
+            */
+
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+            {
+                commonLog.LogEntry($"{this}.stop() called. src: {this.src} currentSrc: {this.currentSrc}");
+            }
+            try
+            {
+
+                    if (this.___ismediaWPFElementObjecttLive() == true)
+                    {
+                        try
+                        {
+                            if (___wpfStopFunction == null)
+                            {
+                                ___wpfStopFunction = (___wpfVoidDelegate)Delegate.CreateDelegate(typeof(___wpfVoidDelegate), this.___mediaWPFElementObject, this.___mediaWPFElementObject.GetType().GetMethod("Stop"));
+                            }
+                            /*
+                            this.___mediaWPFElementObject.GetType().InvokeMember("Play", System.Reflection.BindingFlags.InvokeMethod | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public, null, this.___mediaWPFElementObject, null);
+                            */
+                            ___wpfStopFunction.Invoke();
+
+                        }
+                        catch (Exception ex)
+                        {
+                            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                            {
+                                commonLog.LogEntry("load_MediaElement_src_inner", ex);
+                            }
+
+                        }
+                    }
+                    else
+                    {
+                        switch (commonHTML.GraphicApiType)
+                        {
+                            case CHtmlGraphicAPIType.Avalonia:
+                            case CHtmlGraphicAPIType.SkiaSharp:
+                                if (this.___elementTagType == CHtmlElementType.AUDIO)
+                                {
+                                    string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+                                    if (string.IsNullOrEmpty(baseDir))
+                                    {
+                                        
+                                        baseDir = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
+                                    }
+
+                                    
+                                    //SetDllDirectory(baseDir);
+                                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                                    {
+                                        commonLog.LogEntry($"{this}.stop() called. baseDir: {baseDir}");
+                                    }
+
+
+                                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8 && ___audioBytes != null)
+                                    {
+                                        commonLog.LogEntry($"{this}.stop() called with {___audioBytes.Length}: bytes of audio data. src: {this.src} currentSrc: {this.currentSrc}");
+                                    }
+                                    ___audioStreamHandle = Bass.CreateStream(___audioBytes, 0, ___audioBytes.Length, 0);
+                                    Bass.ChannelSetSync(___audioStreamHandle, SyncFlags.End, 0, BassEndSyncProc, IntPtr.Zero);
+                                    if (___audioStreamHandle == 0)
+                                    {
+                                        if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                                        {
+                                            commonLog.LogEntry($"{this}.play() failed to create audio stream with error code {Bass.LastError}");
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Bass.ChannelStop(___audioStreamHandle);
+
+
+
+                                    }
+
+                                }
+                                else if (this.___elementTagType == CHtmlElementType.VIDEO)
+                                {
+                                    if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+                                    {
+                                        commonLog.LogEntry($"{this}.stop() called with {___videoBytes.Length}: bytes of video data. src: {this.src} currentSrc: {this.currentSrc}");
+                                    }
+                                }
+                                break;
+                        }
+                    }
+
+                
+            }
+            catch (Exception ex2)
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
                 {
-                    if (commonLog.LoggingEnabled &&commonLog.LogLevel >= 8)
-                    {
-                       commonLog.LogEntry("load_MediaElement_src_inner", ex);
-                    }
-
+                    commonLog.LogEntry("load_MediaElement_src_inner exception final stage", ex2);
                 }
+            }
+
+        
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+            {
+                commonLog.LogEntry($"{this}.stop() completed. src: {this.src} currentSrc: {this.currentSrc}");
             }
         }
         public void pause()
@@ -2060,7 +2155,7 @@ namespace MultiHtmlCraft.Core
                 case "load":
                     return new Action(this.load);
                 case "stop":
-                    return new Action(this.stop);
+                    return new Func<Task>(this.stop);
                 case "addTextTrack":
                     return new Func<object, object, object, CHtmlMediaElement>(this.addTextTrack);
                 default:
