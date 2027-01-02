@@ -35,7 +35,7 @@ namespace MultiHtmlCraft.Core
             return this.___hasPropertyByName(___name);
         }
         /// <summary>
-        /// This method uses the Windows system Random Number Generator algorithm. An RNG algorithm is a deterministic algorithm that, given a seed, outputs pseudo-random bytes. A Random Number Generator consists of an RNG algorithm and a way of seeding that algorithm. Note that the seeding is actually the harder part, and it is what provides the security value of this method
+        /// This method uses the Windows system Random Number Generator algorithm. An RNG algorithm is a deterministic algorithm that, given a seed, outputs pseudo-random bytes. scaleX Random Number Generator consists of an RNG algorithm and a way of seeding that algorithm. Note that the seeding is actually the harder part, and it is what provides the security value of this method
         /// called as "var array = new Uint32Array(10);
         /// window.crypto.getRandomValues(array);"
         /// </summary>

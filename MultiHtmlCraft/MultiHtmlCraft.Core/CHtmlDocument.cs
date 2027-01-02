@@ -10227,8 +10227,8 @@ namespace MultiHtmlCraft.Core
                                                     {
                                                         if (tagElement.___attributes.ContainsKey("name") == true)
                                                         {
-                                                            int __nextAStart = this.GetStringPositionInHtmlBuilder("<A", this.___curHTMLParsePosition);
-                                                            int __nextAEnd = this.GetStringPositionInHtmlBuilder("</A", this.___curHTMLParsePosition);
+                                                            int __nextAStart = this.GetStringPositionInHtmlBuilder("<scaleX", this.___curHTMLParsePosition);
+                                                            int __nextAEnd = this.GetStringPositionInHtmlBuilder("</scaleX", this.___curHTMLParsePosition);
 
                                                             if (__nextAStart > 0 && __nextAEnd < __nextAStart)
                                                             {
@@ -10920,7 +10920,7 @@ namespace MultiHtmlCraft.Core
                                                                 Array.Reverse(csSymolArray);
 
                                                                 // ==========================================================
-                                                                // D
+                                                                // scaleY
                                                                 // ==========================================================
                                                                 string strSymbol = new string(csSymolArray);
 
@@ -12722,18 +12722,63 @@ namespace MultiHtmlCraft.Core
                 });
             });
         }
+        private static string ___streamToString(Stream stream, bool leaveOpen = false)
+        {
+            if (stream.CanSeek)
+            {
+                stream.Position = 0; 
+            }
+
+            using var reader = new StreamReader(
+                stream,
+                encoding: Encoding.UTF8,
+                detectEncodingFromByteOrderMarks: true,
+                leaveOpen: leaveOpen);
+
+            return reader.ReadToEnd();
+        }
 
         internal void ___downloadContentAsyncCompleted(string ___url, CHtmlElement? ___tagElement, Stream? stream, Exception? ex, String _contentType)
         {
-
-            if (stream != null)
+            if (___tagElement == null || stream == null)
             {
                 if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
                 {
-                    commonLog.LogEntry("___downloadContentAsyncCompleted success {0} {1}", ___url, ___tagElement.toLogString());
+                    commonLog.LogEntry("___downloadContentAsyncCompleted error {0} {1}", ___url, ___tagElement.toLogString());
                 }
-                if (___tagElement != null && ___tagElement.___elementTagType == CHtmlElementType.IMG)
-                {
+                return;
+            }
+               
+
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
+            {
+                commonLog.LogEntry("___downloadContentAsyncCompleted success {0} {1}", ___url, ___tagElement.toLogString());
+            }
+            switch (___tagElement.___elementTagType)
+            {
+          
+                case CHtmlElementType.SCRIPT:
+                    var stringText = ___streamToString(stream, false);
+                    if(commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+                    {
+                        commonLog.LogEntry($"{this}  ___downloadContentAsyncCompleted with SCRIPT : {stringText}");
+                    }
+                    try
+                    {
+                        var processor
+                                = this.___getMultiversalWindow().___multiversalScriptsHost.GetMultiversalScriptProcessor("text/javascript");
+                       processor.execute(stringText);
+                    }
+                    catch (Exception exx)
+                    {
+                        if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+                        {
+                            commonLog.LogEntry($"TODO ___downloadContentAsyncCompleted error : {exx}");
+                        }
+                    }
+
+                        break;
+                case CHtmlElementType.IMG:
 #if WINDOWS
                     if (commonHTML.GraphicApiType == CHtmlGraphicAPIType.WinformsGDI)
                     {
@@ -12785,20 +12830,20 @@ namespace MultiHtmlCraft.Core
                                 }
                                 else if (commonHTML.IsContentTypeSVG(_contentType))
                                 {
-                                /*
-                                    var svg = new SkiaSharp.Extended.Svg.SKSvg();
-                                    svg.Load(stream);
-                                    var picture = svg.Picture;
-                                    if (picture != null)
-                                    {
-                                        skBitmap = new SKBitmap((int)picture.CullRect.Width, (int)picture.CullRect.Height);
-                                        using (var canvas = new SKCanvas(skBitmap))
+                                    /*
+                                        var svg = new SkiaSharp.Extended.Svg.SKSvg();
+                                        svg.Load(stream);
+                                        var picture = svg.Picture;
+                                        if (picture != null)
                                         {
-                                            canvas.Clear(SKColors.Transparent);
-                                            canvas.DrawPicture(picture);
+                                            skBitmap = new SKBitmap((int)picture.CullRect.Width, (int)picture.CullRect.Height);
+                                            using (var canvas = new SKCanvas(skBitmap))
+                                            {
+                                                canvas.Clear(SKColors.Transparent);
+                                                canvas.DrawPicture(picture);
+                                            }
                                         }
-                                    }
-                                    */
+                                        */
                                 }
                                 if (skBitmap != null)
                                 {
@@ -12817,20 +12862,17 @@ namespace MultiHtmlCraft.Core
                                 return;
                             }
                             break;
-                    }           
+                    }
 #endif
-                }
-            }
-            else
-            {
-                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
-                {
-                    commonLog.LogEntry("__downloadContentAsyncCompleted Download Error {0} {1}", ___url, ___tagElement.toLogString());
-                }
-                ___tagElement.___style.___IMG_FullURL = ___url;
-            }
+                    break;
 
+                default:
+                    break;
+            }
         }
+
+
+        
 
 
         /* Original Signiture
@@ -13208,7 +13250,7 @@ namespace MultiHtmlCraft.Core
                             // -[Block]------+---[P]
                             //               |  
                             //               +--[#TEXT] or [SPAN]
-                            //               +--[A]    ---+[#TEXT]
+                            //               +--[scaleX]    ---+[#TEXT]
                             //                     
                             //
                             if (___LookupDownChild.___ChildNodeIndex == -1)
@@ -24442,8 +24484,8 @@ namespace MultiHtmlCraft.Core
                 // "dir", "div", "fieldset", "footer", "form", "h1", "h2", "h3",
                 // "h4", "h5", "h6", "header", "hgroup", "hr", "menu", "nav",
                 // "ol", "p", "pre", "section", "table", "ul"};
-                //   �����ꂽ�ꍇ�A�I���^�O��I�����邱�Ƃ��\�ł��B
-                // �܂��A���̗v�f���A�e�v�f�̍Ō�ɔz�u�����ꍇ��ȗ����邱��
+                //   �����ꂽ�ꍇ�scaleX�I���^�O��I�����邱�Ƃ��\�ł��B
+                // �܂��scaleX���̗v�f���scaleX�e�v�f�̍Ō�ɔz�u�����ꍇ��ȗ����邱��
                 // ���ł��܂��B
                 // ================================================================
                 if (__ClosingElement.___parentWeakRef != null && __ClosingElement.___getParentElement().___elementTagType == CHtmlElementType.P && commonHTML.elementTagTypesPTagPossilbeClosingTagSortedList.ContainsKey(__ClosingElement.___elementTagType) == true)
@@ -28121,7 +28163,7 @@ namespace MultiHtmlCraft.Core
                 case CHtmlElementType.SPAN:
                     if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
                     {
-                        commonLog.LogEntry($"D ___drawElement Span Element Start : {elementBounds} ...");
+                        commonLog.LogEntry($"scaleY ___drawElement Span Element Start : {elementBounds} ...");
                     }
                     break;
             }

@@ -91,55 +91,55 @@ namespace MultiHtmlCraft.Core
         public bool ___HasEmptyPseudoClass = false;
         public bool ___HasSelectionPseudoClass = false;
         /// <summary>
-        /// E:placeholder, E:-moz-placeholder
+        /// translateX:placeholder, translateX:-moz-placeholder
         /// </summary>
         public bool ___HasPlaceHolderPseudoClass = false;
         /// <summary>
-        /// E:not(xyx)
+        /// translateX:not(xyx)
         /// </summary>
         public bool ___HasNotConditionPseudoClass = false;
         /// <summary>
-        /// E:matches(xyx)
+        /// translateX:matches(xyx)
         /// </summary>
         public bool ___HasMatchesConditionPseudoClass = false;
         /// <summary>
-        /// E:nth-child(n)
+        /// translateX:nth-child(n)
         /// </summary>
         public bool ___HasNthChildPseudoClass = false;
         /// <summary>
-        /// E:nth-last-child(n)
+        /// translateX:nth-last-child(n)
         /// </summary>
         public bool ___HasNthLastChildPseudoClass = false;
 
         /// <summary>
-        /// E:nth-of-type(n)
+        /// translateX:nth-of-type(n)
         /// </summary>
         public bool ___HasNthOfTypePseudoClass = false;
 
 
         /// <summary>
-        /// E:first-of-type(n)
+        /// translateX:first-of-type(n)
         /// </summary>
         public bool ___HasFirstOfTypePseudoClass = false;
 
         /// <summary>
-        /// E:last-of-type(n)
+        /// translateX:last-of-type(n)
         /// </summary>
         public bool ___HasLastOfTypePseudoClass = false;
 
         /// <summary>
-        /// E:only-of-type(n)
+        /// translateX:only-of-type(n)
         /// </summary>
         public bool ___HasOnlyOfTypePseudoClass = false;
 
 
         /// <summary>
-        /// E:only-child(n)
+        /// translateX:only-child(n)
         /// </summary>
         public bool ___HasOnlyChildPseudoClass = false;
 
         /// <summary>
-        /// E:nth-last-of-type(n)
+        /// translateX:nth-last-of-type(n)
         /// </summary>
         public bool ___HasNthLastOfTypePseudoClass = false;
 

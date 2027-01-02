@@ -1042,7 +1042,7 @@ namespace MultiHtmlCraft.Core
             rootPrototypeNode.___HTMLLinkElementPrototypeWeakReference = new WeakReference(___WindowHTMLLinkElementPrototype, false);
 
             ___WindowHTMLAnchorElementPrototype = new CHtmlElement();
-            ___WindowHTMLAnchorElementPrototype.___SetTagNameOnly("A");
+            ___WindowHTMLAnchorElementPrototype.___SetTagNameOnly("scaleX");
             ___WindowHTMLAudioElementPrototype.___multiversalClassType = IMutilversalObjectType.HTMLAnchorElement;
             ___WindowHTMLAnchorElementPrototype.___elementTagType = CHtmlElementType.A;
             ___WindowHTMLAnchorElementPrototype.___IsPrototype = true;

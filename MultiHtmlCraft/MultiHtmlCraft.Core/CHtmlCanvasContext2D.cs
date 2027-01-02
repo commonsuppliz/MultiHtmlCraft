@@ -422,11 +422,12 @@ namespace MultiHtmlCraft.Core
                     {
                         paint.Color = paint.Color.WithAlpha((byte)(this.___contextGlobalAlpha * originalAlpha));
                     }
-
+                    
                     paint.Style = SKPaintStyle.Fill;
+                     ___setSkiaCanvasInstructionProperties(skCanvas);
                     skCanvas.DrawRect((float)x, (float)y, (float)w, (float)h, paint);
-
-                    if (this.___contextGlobalAlpha < 1)
+                        ___CanvasInstructionsList.Clear();
+                        if (this.___contextGlobalAlpha < 1)
                     {
                         paint.Color = paint.Color.WithAlpha(originalAlpha);
                     }
@@ -2492,7 +2493,7 @@ namespace MultiHtmlCraft.Core
                                     break;
                                 case 3:
                                     /// ====================================================================
-                                    //  C# Reference
+                                    //  skewX# Reference
                                     // public void DrawImage(
                                     // Image image,
                                     // Rectangle destRect,
@@ -3257,17 +3258,20 @@ namespace MultiHtmlCraft.Core
                         case CanvasInstructionType.SetTransform:
                             if (___instruct.matrix != null)
                             {
-                                float a = (float)___instruct.matrix.A; // ScaleX
-                                float b = (float)___instruct.matrix.B; // SkewY
-                                float c = (float)___instruct.matrix.C; // SkewX
-                                float d = (float)___instruct.matrix.D; // ScaleY
-                                float e = (float)___instruct.matrix.E; // TransX
-                                float f = (float)___instruct.matrix.F; // TransY
-
+                                float a = (float)___instruct.matrix.scaleX; // ScaleX
+                                float b = (float)___instruct.matrix.skewY; // SwY
+                                float c = (float)___instruct.matrix.skewX; // SkewX
+                                float d = (float)___instruct.matrix.scaleY; // ScaleY
+                                float e = (float)___instruct.matrix.translateX; // TransX
+                                float f = (float)___instruct.matrix.translateY; // TransY
+#if DEBUG
+                                System.Diagnostics.Debug.WriteLine(
+                    $"[SK_MTX] ic={ic} type={___instruct.InstructionType} a={a:F2} b={b:F2} c={c:F2} d={d:F2} e={e:F1} f={f:F1}");
+#endif
                                 if (!float.IsNaN(a) && !float.IsNaN(b) && !float.IsNaN(c) &&
                                     !float.IsNaN(d) && !float.IsNaN(e) && !float.IsNaN(f))
                                 {
-                                    // SkiaSharp SKMatrix は行優先: [ScaleX, SkewX, TransX, SkewY, ScaleY, TransY, 0, 0, 1]
+                                  
                                     SKMatrix skMatrix = new SKMatrix(
                                         a, c, e,
                                         b, d, f,
@@ -3283,6 +3287,7 @@ namespace MultiHtmlCraft.Core
                                     }
                                 }
                             }
+
                             continue;
 
                         case CanvasInstructionType.Clip:
@@ -3803,7 +3808,7 @@ namespace MultiHtmlCraft.Core
         {
             if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8)
             {
-                commonLog.LogEntry($"entering {this}.rotate({angle}");
+                commonLog.LogEntry($"entering {this}.rotate({angle})");
             }
             this.___CanvasRotateAngle = (float)angle;
             this.___CanvasInstructionsList.Add(new CHtmlCanvasContextInstruction { InstructionType = CanvasInstructionType.Rotate, floatValue = (float)(angle * 180 / Math.PI) });
@@ -4445,7 +4450,10 @@ namespace MultiHtmlCraft.Core
 
         public void transform(double a, double b, double c, double d, double e, double f)
         {
-
+            if (commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+            {
+                commonLog.LogEntry($"{this} transform is called");
+            }
             var matrix = new CHtmlCanvasInstructionMatrix(a, b, c, d, e, f);
             this.___CanvasInstructionsList.Add(new CHtmlCanvasContextInstruction
             {
@@ -4455,6 +4463,10 @@ namespace MultiHtmlCraft.Core
         }
         public void setTransform(double a, double b, double c, double d, double e, double f)
         {
+            if(commonLog.LoggingEnabled && commonLog.LogLevel >= 7)
+            {
+                commonLog.LogEntry($"{this} setTransform is called");
+            }
             var matrix = new CHtmlCanvasInstructionMatrix(a, b, c, d, e, f);
             this.___CanvasInstructionsList.Add(new CHtmlCanvasContextInstruction
             {

@@ -192,7 +192,7 @@ namespace MultiHtmlCraft.Core
 					b2 = bytes[i + 1]; b3 = bytes[i + 2]; b4 = bytes[i + 3];
 
 					if (b1 == 0x1B && b2 == 0x24 && b3 == 0x28 && b4 == 0x44)
-						return true;    // ESC $ ( D  : JIS X 0212-1990（JIS_hojo_kanji）
+						return true;    // ESC $ ( scaleY  : JIS X 0212-1990（JIS_hojo_kanji）
 				}
 				else if (i < len - 5)
 				{

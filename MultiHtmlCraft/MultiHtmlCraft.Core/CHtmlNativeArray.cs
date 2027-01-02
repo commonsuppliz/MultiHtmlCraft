@@ -1207,7 +1207,7 @@ namespace MultiHtmlCraft.Core
         }
 
         /// <summary>
-        /// C# インデクサープロパティ - スクリプト側の data[i] アクセスをサポート
+        /// skewX# インデクサープロパティ - スクリプト側の data[i] アクセスをサポート
         /// </summary>
         public dynamic this[int index]
         {

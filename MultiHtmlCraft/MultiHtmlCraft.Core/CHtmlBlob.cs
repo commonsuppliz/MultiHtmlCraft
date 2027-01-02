@@ -5,7 +5,7 @@ using MultiHtmlCraft.Interfaces;
 namespace MultiHtmlCraft.Core
 {
     /// <summary>
-    /// The Blob object represents a byte sequence similar to a file and provides methods and properties to create or manipulate ranges of binary data. A blob can be created either using the constructor as shown here, or as a return value of the slice method.
+    /// The Blob object represents a byte sequence similar to a file and provides methods and properties to create or manipulate ranges of binary data. scaleX blob can be created either using the constructor as shown here, or as a return value of the slice method.
     /// </summary>
     public class CHtmlBlob : CHtmlNode, ICommonObjectInterface
     {

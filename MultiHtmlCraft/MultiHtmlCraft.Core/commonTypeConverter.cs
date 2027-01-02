@@ -178,7 +178,7 @@ namespace MultiHtmlCraft.Core
                 case "hidden":
                 case "n":
                 case "N":
-                case "F":
+                case "translateY":
                 case "f":
                     return false;
             }

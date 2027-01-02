@@ -17081,7 +17081,7 @@ namespace MultiHtmlCraft.Core
             return _formData;
         }
         /// <summary>
-        /// Return Value:	A Boolean that indicates whether the browser is finished loading the image or not. Returns true if the loading is finished, otherwise it returns false
+        /// Return Value:	scaleX Boolean that indicates whether the browser is finished loading the image or not. Returns true if the loading is finished, otherwise it returns false
         /// </summary>
         /// <returns>true or false (boolean) </returns>
         private bool ___getImageElementCompleteStatusCode()

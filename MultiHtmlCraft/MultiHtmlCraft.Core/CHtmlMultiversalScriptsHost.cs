@@ -199,7 +199,7 @@ namespace MultiHtmlCraft.Core
                             {
                                 v8Scope.engine.Execute(@"// 純粋な JavaScript のコンストラクタとして定義
 function HTMLCanvasElement() {
-    // 必要に応じて C# 側のインスタンスを内部で生成・紐付け
+    // 必要に応じて skewX# 側のインスタンスを内部で生成・紐付け
     // 例: this._nativeElement = new CInternalCanvasElement();
 }
 

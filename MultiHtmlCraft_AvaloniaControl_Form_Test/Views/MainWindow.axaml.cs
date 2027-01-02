@@ -180,7 +180,7 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 // txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini5.html"; // Xevious Test From Gemini Test 4 Fuurefix suggested by Gemini, Not OK, Ground is Not Plr
                 // txt.Text = "http://localhost/canvas/Xevius_Only_GroundDrawingNaskaTest4.html"; // Xevious Only Drawing Background 2
                 ///
-                txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini5.html"; // Camvas Translate and Scale Test 1
+                ///txt.Text = "http://localhost/canvas/Xevious_Game_from_Gemini5.html"; // Camvas Translate and Scale Test 1
 
 
                 //txt.Text = "http://localhost/jstest/XMLHttpResponseXMLTest1.html";// 
@@ -195,7 +195,9 @@ namespace MultiHtmlCraft.AvaloniaControl_Form_Test.Views
                 //txt.Text = "http://localhost/canvas/CanvasDrawImagewith9params.html";// DrawImage with 9 params
                 //txt.Text = "http://localhost/jstest/ZZZ.html"; // ZZZ Test OK
                 //txt.Text = "http://localhost/jstest/MediaElementAuidoTest1.html"; // MediaElement Start Stop Test1
-
+                //txt.Text = "http://localhost/canvas/Pixy_JS_Test1.html";// Pixy Js Test 1
+                txt.Text = "http://localhost/canvas/Pixy_JS_Test2.html";// Pixy Js legacy script Test 2
+                //txt.Text = "http://localhost/canvas/Canvas_setTfansForm_transform_roate_traslateTest1.html"; //setTransform transform raote test
             }
 
 

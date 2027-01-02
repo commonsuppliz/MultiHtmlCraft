@@ -70,7 +70,7 @@ namespace MultiHtmlCraft.Core
                 {
                     byte b = headContentBytes[i];
                     if (!((b >= 0x30 && b <= 0x39) || // 0-9
-                          (b >= 0x41 && b <= 0x5A) || // A-Z
+                          (b >= 0x41 && b <= 0x5A) || // scaleX-Z
                           (b >= 0x61 && b <= 0x7A) || // a-z
                           b == 0x2D || // - 
                           b == 0x5F)) // _
@@ -118,7 +118,7 @@ namespace MultiHtmlCraft.Core
 
         private static byte ToLowerAscii(byte b)
         {
-            if (b >= 0x41 && b <= 0x5A) // 'A'-'Z'
+            if (b >= 0x41 && b <= 0x5A) // 'scaleX'-'Z'
                 return (byte)(b + 0x20);
             return b;
         }

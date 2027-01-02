@@ -73,7 +73,33 @@ namespace MultiHtmlCraft.Core
                 }
             }
         }
-        
+        [ScriptMember]
+        public void setTransform(double a, double b, double c, double d, double e, double f)
+        {
+            try
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry($"Proxy.setTransform called with ({a},{b},{c},{d},{e},{f})");
+                _canvas.setTransform(a, b, c, d, e, f);
+            }
+            catch (Exception ex)
+            {
+                try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.setTransform exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
+            }
+        }
+        [ScriptMember]
+        public void transform(double a, double b, double c, double d, double e, double f)
+        {
+            try
+            {
+                if (commonLog.LoggingEnabled && commonLog.LogLevel >= 8) commonLog.LogEntry($"Proxy.transform called with ({a},{b},{c},{d},{e},{f})");
+                _canvas.transform(a, b, c, d, e, f);
+            }
+            catch (Exception ex)
+            {
+                try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.transform exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
+            }
+        }
+
         [ScriptMember]
         public object? globalAlpha
         {
@@ -96,6 +122,30 @@ namespace MultiHtmlCraft.Core
                 catch (Exception ex)
                 {
                     try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.globalAlpha setter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
+                }
+            }
+        }
+        [ScriptMember]
+        public object? shadowBlur
+        {
+            get
+            {
+                try { return _canvas.shadowBlur; }
+                catch (Exception ex)
+                {
+                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.shadowBlur getter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
+                    return null;
+                }
+            }
+            set
+            {
+                try
+                {
+                    _canvas.shadowBlur = commonHTML.GetDoubleFromObject(value, 1);
+                }
+                catch (Exception ex)
+                {
+                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.shadowBlur setter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
                 }
             }
         }
@@ -485,7 +535,7 @@ namespace MultiHtmlCraft.Core
             }
             return null;
         }
-        
+        /*
         [ScriptMember]
         public void transform(double a, double b, double c, double d, double e, double f)
         {
@@ -496,6 +546,7 @@ namespace MultiHtmlCraft.Core
         { 
             _canvas.setTransform(a, b, c, d, e, f);
         }
+        */
         [ScriptMember]
         public void translate(double dx, double dy)
         {
@@ -970,29 +1021,9 @@ namespace MultiHtmlCraft.Core
                 }
             }
         }
-        [ScriptMember]
+        
 
-        public object? shadowBlur
-        {
-            get
-            {
-                try { return _canvas.shadowBlur; }
-                catch (Exception ex)
-                {
-                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.shadowBlur getter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
-                    return null;
-                }
-            }
-            set
-            {
-                 var val =commonHTML.GetDoubleFromObject(value, 0); // validate conversion but ignore result since underlying property accepts object
-                try { _canvas.shadowBlur = val; }
-                catch (Exception ex)
-                {
-                    try { if (commonLog.LoggingEnabled) commonLog.LogEntry("Proxy.shadowBlur setter exception: {0}\n{1}", ex.Message, ex.ToString()); } catch { }
-                }
-            }
-        }
+
         [ScriptMember]
         public object? shadowColor
         {

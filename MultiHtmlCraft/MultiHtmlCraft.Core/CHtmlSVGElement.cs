@@ -592,7 +592,7 @@ namespace MultiHtmlCraft.Core
 
                                 }
                             }
-                            // [C,c[6],S,s[4]] cubric Bezier : canvas.bezierCurveTo(20,100,200,100,200,20);
+                            // [skewX,c[6],S,s[4]] cubric Bezier : canvas.bezierCurveTo(20,100,200,100,200,20);
                             // [Q,q[4] ,T,t[2]] quadratic Beizer : quadraticCurveTo()
                             if(pathinfo.commandType == CanvasPathInstructionType.Q || pathinfo.commandType == CanvasPathInstructionType.q || pathinfo.commandType == CanvasPathInstructionType.T || pathinfo.commandType == CanvasPathInstructionType.t)
                             {
@@ -613,7 +613,7 @@ namespace MultiHtmlCraft.Core
                             if(datalistLen >= 7)
                             {
                                 /*
-                                    A rx ry 1? 2? 3? x y
+                                    scaleX rx ry 1? 2? 3? x y
 
                                         where
                                             rx,ry is the centerpoint of the arc

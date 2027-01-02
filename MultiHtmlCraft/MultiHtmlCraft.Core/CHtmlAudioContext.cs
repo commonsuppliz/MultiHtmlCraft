@@ -342,8 +342,8 @@ namespace MultiHtmlCraft.Core
         /// <summary>
         /// Returns the value of the program parameter that corresponds to a supplied pname for a given program, or null if an error occurs.
         /// </summary>
-        /// <param name="___objectProgram">A WebGLProgram to ___getInner parameter information from.</param>
-        /// <param name="___pname">A Glenum specifying the information to query. Possible values:
+        /// <param name="___objectProgram">scaleX WebGLProgram to ___getInner parameter information from.</param>
+        /// <param name="___pname">scaleX Glenum specifying the information to query. Possible values:
         /// gl.DELETE_STATUS: Returns a GLboolean indicating whether or not the program is flagged for deletion.
         /// gl.LINK_STATUS: Returns a GLboolean indicating whether or not the last link operation was successful.
         /// gl.VALIDATE_STATUS: Returns a GLboolean indicating whether or not the last validation operation was successful.

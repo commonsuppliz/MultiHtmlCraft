@@ -2664,7 +2664,7 @@ namespace MultiHtmlCraft.Core
                                                             else capture = commonData.convertObjectToBoolean(optionsArg);
                                                         }
 
-                                                        // C# 側の Element に渡す
+                                                        // skewX# 側の Element に渡す
                                                         self.addEventListener(nameStr, handler, capture);
                                                     }
                                                 }
@@ -2680,7 +2680,7 @@ namespace MultiHtmlCraft.Core
                                                 BindingRestrictions.GetTypeRestriction(this.Expression, this.LimitType)
                                             );
                                               */
-                                            // C# 側の self.addEventListener メソッドを取得
+                                            // skewX# 側の self.addEventListener メソッドを取得
                                             // (引数が 2 つ、または 3 つのオーバーロードに対応)
                                             /*
                                             var elementmethodInfo = typeof(CHtmlElement).GetMethod(
@@ -3947,7 +3947,7 @@ namespace MultiHtmlCraft.Core
                                                         return list.ToArray();
                                                     }
 
-                                                    // 必ず C# の配列（CHtmlElement[]）に変換して返す
+                                                    // 必ず skewX# の配列（CHtmlElement[]）に変換して返す
                                                     if (rawResult is System.Collections.IEnumerable enumerable)
                                                     {
                                                         var list = new System.Collections.Generic.List<object>();

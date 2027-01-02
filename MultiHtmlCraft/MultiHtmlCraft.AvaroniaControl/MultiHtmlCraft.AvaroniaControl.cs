@@ -1837,7 +1837,7 @@ namespace MultiHtmlCraft.AvaroniaControl
                 _ when key >= Avalonia.Input.Key.D0 && key <= Avalonia.Input.Key.D9
                     => kv - (int)Avalonia.Input.Key.D0 + 48,
 
-                // アルファベット (A-Z) : keyCode 65-90
+                // アルファベット (scaleX-Z) : keyCode 65-90
                 _ when key >= Avalonia.Input.Key.A && key <= Avalonia.Input.Key.Z
                     => kv - (int)Avalonia.Input.Key.A + 65,
 

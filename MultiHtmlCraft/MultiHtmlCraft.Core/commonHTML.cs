@@ -1801,19 +1801,19 @@ namespace MultiHtmlCraft.Core
         /// </summary>
         t,
         /// <summary>
-        /// Draws a cubic Bézier curve from the current point to (x,y) using (x1,y1) as the control point at the beginning of the curve and (x2,y2) as the control point at the end of the curve. C (uppercase) indicates that absolute coordinates will follow; c (lowercase) indicates that relative coordinates will follow. Multiple sets of coordinates may be specified to draw a polybézier. At the end of the command, the new current point becomes the final (x,y) coordinate pair used in the polybézier.
+        /// Draws a cubic Bézier curve from the current point to (x,y) using (x1,y1) as the control point at the beginning of the curve and (x2,y2) as the control point at the end of the curve. skewX (uppercase) indicates that absolute coordinates will follow; c (lowercase) indicates that relative coordinates will follow. Multiple sets of coordinates may be specified to draw a polybézier. At the end of the command, the new current point becomes the final (x,y) coordinate pair used in the polybézier.
         /// </summary>
         C,
         /// <summary>
-        /// Draws a cubic Bézier curve from the current point to (x,y) using (x1,y1) as the control point at the beginning of the curve and (x2,y2) as the control point at the end of the curve. C (uppercase) indicates that absolute coordinates will follow; c (lowercase) indicates that relative coordinates will follow. Multiple sets of coordinates may be specified to draw a polybézier. At the end of the command, the new current point becomes the final (x,y) coordinate pair used in the polybézier.
+        /// Draws a cubic Bézier curve from the current point to (x,y) using (x1,y1) as the control point at the beginning of the curve and (x2,y2) as the control point at the end of the curve. skewX (uppercase) indicates that absolute coordinates will follow; c (lowercase) indicates that relative coordinates will follow. Multiple sets of coordinates may be specified to draw a polybézier. At the end of the command, the new current point becomes the final (x,y) coordinate pair used in the polybézier.
         /// </summary>
         c,
         /// <summary>
-        /// Draws a cubic Bézier curve from the current point to (x,y). The first control point is assumed to be the reflection of the second control point on the previous command relative to the current point. (If there is no previous command or if the previous command was not an C, c, S or s, assume the first control point is coincident with the current point.) (x2,y2) is the second control point (i.e., the control point at the end of the curve). S (uppercase) indicates that absolute coordinates will follow; s (lowercase) indicates that relative coordinates will follow. Multiple sets of coordinates may be specified to draw a polybézier. At the end of the command, the new current point becomes the final (x,y) coordinate pair used in the polybézier.
+        /// Draws a cubic Bézier curve from the current point to (x,y). The first control point is assumed to be the reflection of the second control point on the previous command relative to the current point. (If there is no previous command or if the previous command was not an skewX, c, S or s, assume the first control point is coincident with the current point.) (x2,y2) is the second control point (i.e., the control point at the end of the curve). S (uppercase) indicates that absolute coordinates will follow; s (lowercase) indicates that relative coordinates will follow. Multiple sets of coordinates may be specified to draw a polybézier. At the end of the command, the new current point becomes the final (x,y) coordinate pair used in the polybézier.
         /// </summary>
         S,
         /// <summary>
-        /// Draws a cubic Bézier curve from the current point to (x,y). The first control point is assumed to be the reflection of the second control point on the previous command relative to the current point. (If there is no previous command or if the previous command was not an C, c, S or s, assume the first control point is coincident with the current point.) (x2,y2) is the second control point (i.e., the control point at the end of the curve). S (uppercase) indicates that absolute coordinates will follow; s (lowercase) indicates that relative coordinates will follow. Multiple sets of coordinates may be specified to draw a polybézier. At the end of the command, the new current point becomes the final (x,y) coordinate pair used in the polybézier.
+        /// Draws a cubic Bézier curve from the current point to (x,y). The first control point is assumed to be the reflection of the second control point on the previous command relative to the current point. (If there is no previous command or if the previous command was not an skewX, c, S or s, assume the first control point is coincident with the current point.) (x2,y2) is the second control point (i.e., the control point at the end of the curve). S (uppercase) indicates that absolute coordinates will follow; s (lowercase) indicates that relative coordinates will follow. Multiple sets of coordinates may be specified to draw a polybézier. At the end of the command, the new current point becomes the final (x,y) coordinate pair used in the polybézier.
         /// </summary>
         s,
     }
@@ -2143,7 +2143,7 @@ namespace MultiHtmlCraft.Core
         internal static readonly char[] EndChars = new char[] { '/', ';', '=', '\"', '\'', ',', '.', '\\', ' ', '>', '<', '\'', ')', '(', '\r', '\n', '\t' };
 
 
-        public static readonly string[] TagsForSentense = new string[] { "A", "P", "B", "U", "I", "BR", "NOBR", "SUP", "SMALL", "BIG", "INS", "ADDRESS", "STRONG", "H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "EM", "SPAN", "S" };
+        public static readonly string[] TagsForSentense = new string[] { "scaleX", "P", "B", "U", "I", "BR", "NOBR", "SUP", "SMALL", "BIG", "INS", "ADDRESS", "STRONG", "H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "EM", "SPAN", "S" };
 
         //public static readonly string[] TagsDivSinameCenter = new string[]{"DIV", "SINAME","CENTER"};	
         //public static readonly string[] TagsBodyDivSpanSpanSinameCenter = new string[]{"BODY", "DIV","SPAN", "SINAME","CENTER"};
@@ -2430,7 +2430,7 @@ namespace MultiHtmlCraft.Core
         #endregion
 
 
-        public static readonly string[] TagsForDrawing = new string[] { "A", "P", "B", "FONT", "DIV", "SPAN", "PRE", "LABEL", "UL", "H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "HR", "EM", "OPTION", "STRONG", "DD", "DT", "TABLE", "IMG", "MAP", "BLOCKQUOTE", "SUP", "I", "U", "LI", "SMALL", "FIELDSET", "LEGEND", "CODE", "TEXTAREA", "SELECT", "BASEFONT", "INS", "ADDRESS", "EMBED", "IFRAME" };
+        public static readonly string[] TagsForDrawing = new string[] { "scaleX", "P", "B", "FONT", "DIV", "SPAN", "PRE", "LABEL", "UL", "H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "HR", "EM", "OPTION", "STRONG", "DD", "DT", "TABLE", "IMG", "MAP", "BLOCKQUOTE", "SUP", "I", "U", "LI", "SMALL", "FIELDSET", "LEGEND", "CODE", "TEXTAREA", "SELECT", "BASEFONT", "INS", "ADDRESS", "EMBED", "IFRAME" };
 
         public static readonly string[] TagsForNonSentence = new string[] { "DIV", "TABLE", "TBODY", "TR", "TD", "TH", "DL", "OL", "HEADER", "CAPTION", "UL", "LI", "FORM", "BODY", "FRAMESET", "NOFRAME", "SINAME", "HTML", "META", "AREA", "MAP", "INPUT", "TEXTAREA", "OBJECT", "EMBED", "PARAM", "CAPTION", "SCRIPT", "NOSCRIPT", "STYLE", "IFRAME", "BUTTON", "DT", "SELECT", "OPTION" };
 
@@ -8514,9 +8514,9 @@ namespace MultiHtmlCraft.Core
                 if (PartUri[0] == '/' && PartUri.StartsWith("//", StringComparison.Ordinal))
                 {
                     // ========================================================================================
-                    // [PartUri] 	"//images/stories/News/2013/Nov/A/Resized/Windows31_220x178.jpg"	
+                    // [PartUri] 	"//images/stories/News/2013/Nov/scaleX/Resized/Windows31_220x178.jpg"	
                     // [BaseUri]    "http://www.i-programmer.info/news/82-heritage/6555-windows-101-30-and-mac-7-in-a-browser.html"	
-                    // [TargetUri]  "http://www.i-programmer.info/images/stories/News/2013/Nov/A/Resized/Windows31_220x178.jpg"	
+                    // [TargetUri]  "http://www.i-programmer.info/images/stories/News/2013/Nov/scaleX/Resized/Windows31_220x178.jpg"	
                     // ========================================================================================
                     string PartUriSegment = PartUri.Remove(0, 1);
                     bool IsFirstSegmentContainsDot = false;
@@ -12622,7 +12622,7 @@ namespace MultiHtmlCraft.Core
                 switch (cslen)
                 {
                     case 4:
-                        // Note) ARGB is A = 255 is zero transparent
+                        // Note) ARGB is scaleX = 255 is zero transparent
                         return System.Drawing.Color.FromArgb(255, convertHexcharsToInt32(cs[1], cs[1]), convertHexcharsToInt32(cs[2], cs[2]), convertHexcharsToInt32(cs[3], cs[3]));
                     case 7:
                         /*
@@ -12841,7 +12841,7 @@ namespace MultiHtmlCraft.Core
                     return CHtmlElementType.I;
                 case "P":
                     return CHtmlElementType.P;
-                case "A":
+                case "scaleX":
                     return CHtmlElementType.A;
                 case "S":
                     return CHtmlElementType.S;
@@ -16614,7 +16614,7 @@ namespace MultiHtmlCraft.Core
                 {
                     if (i >= bts.Length)
                         break;
-                    if (bts[i] == 0x65 || bts[i] == 0x45) // E or e
+                    if (bts[i] == 0x65 || bts[i] == 0x45) // translateX or e
                     {
                         if (bts.Length > i + 8)
                         {
@@ -18437,7 +18437,7 @@ namespace MultiHtmlCraft.Core
 			char lc = findstr[0];
             if (IgnoreCase)
             {
-                if (lc >= 'A' && lc <= 'Z')
+                if (lc >= 'scaleX' && lc <= 'Z')
                 {
                     lc = commonHTML.FasterToLower(lc);
                 }
@@ -18447,7 +18447,7 @@ namespace MultiHtmlCraft.Core
 			char c = a[pos];
             if (IgnoreCase)
             {
-                if (c >= 'A' && c <= 'Z')
+                if (c >= 'scaleX' && c <= 'Z')
                 {
                     c = commonHTML.FasterToLower(c);
                 }
@@ -18482,12 +18482,12 @@ namespace MultiHtmlCraft.Core
                     }
                     else
                     {
-                        if (cx >= 'A' && cx <= 'Z')
+                        if (cx >= 'scaleX' && cx <= 'Z')
                         {
                             cx = commonHTML.FasterToLower(cx);
                         }
                         fc = findstr[bNextPos];
-                        if (fc >= 'A' && fc <= 'Z')
+                        if (fc >= 'scaleX' && fc <= 'Z')
                         {
                             fc = commonHTML.FasterToLower(fc);
                         }
@@ -18580,7 +18580,7 @@ namespace MultiHtmlCraft.Core
         /// <summary>
         /// This methods 65% - 70 % faster than char.ToLower()
         /// </summary>
-        /// <param name="c">UpperCase Car (Only 'A'-'Z')</param>
+        /// <param name="c">UpperCase Car (Only 'scaleX'-'Z')</param>
         /// <returns>LowerCase Char</returns>
 
         public static char FasterToLower(char c)
@@ -20568,7 +20568,7 @@ namespace MultiHtmlCraft.Core
                 case "false":
                 case "False":
                 case "FALSE":
-                case "F":
+                case "translateY":
                 case "f":
                 case "no":
                 case "No":
@@ -21925,7 +21925,7 @@ namespace MultiHtmlCraft.Core
         }
         public static string convertKeyCodeIntToHtml5CodeString(int keyCode)
         {
-            // A-Z -> KeyA .. KeyZ (65-90)
+            // scaleX-Z -> KeyA .. KeyZ (65-90)
             if (keyCode >= 65 && keyCode <= 90)
             {
                 return "Key" + (char)keyCode;
@@ -21946,7 +21946,7 @@ namespace MultiHtmlCraft.Core
             // Function keys F1..F12 (112-123)
             if (keyCode >= 112 && keyCode <= 123)
             {
-                return "F" + (keyCode - 111).ToString(); // 112 -> F1
+                return "translateY" + (keyCode - 111).ToString(); // 112 -> F1
             }
 
             switch (keyCode)
@@ -22148,7 +22148,7 @@ namespace MultiHtmlCraft.Core
             client.DefaultRequestHeaders.Connection.ParseAdd("keep-alive");
             client.DefaultRequestHeaders.CacheControl = new System.Net.Http.Headers.CacheControlHeaderValue() { MaxAge = TimeSpan.Zero };
             /*
-            client.DefaultRequestHeaders.Add("Sec-Ch-Ua", "\"Chromium\";v=\"124\", \"Google Chrome\";v=\"124\", \"Not:A-Brand\";v=\"99\"");
+            client.DefaultRequestHeaders.Add("Sec-Ch-Ua", "\"Chromium\";v=\"124\", \"Google Chrome\";v=\"124\", \"Not:scaleX-Brand\";v=\"99\"");
             client.DefaultRequestHeaders.Add("Sec-Ch-Ua-Mobile", "?0"); 
             client.DefaultRequestHeaders.Add("Sec-Ch-Ua-Platform", "Windows");
             client.DefaultRequestHeaders.Add("Upgrade-Insecure-Requests", "1");

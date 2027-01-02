@@ -6,16 +6,16 @@ namespace MultiHtmlCraft.Core
 {
     public class CHtmlCanvasInstructionMatrix
     {
-        public double A { get; }
-        public double B { get; }
-        public double C { get; }
-        public double D { get; }
-        public double E { get; }
-        public double F { get; }
+        public double scaleX { get; }
+        public double skewY { get; }
+        public double skewX { get; }
+        public double scaleY { get; }
+        public double translateX { get; }
+        public double translateY { get; }
 
-        public CHtmlCanvasInstructionMatrix(double a, double b, double c, double d, double e, double f)
+        public CHtmlCanvasInstructionMatrix(double ___scaleX, double ___skewY, double ___skewX, double ___scaleY, double ___translateX, double ___translateY)
         {
-            A = a; B = b; C = c; D = d; E = e; F = f;
+            scaleX = ___scaleX; scaleY = ___skewY; this.skewX = ___skewX; scaleY = ___scaleY; translateX = ___translateX; translateY = ___translateY;
         }
     }
 }
